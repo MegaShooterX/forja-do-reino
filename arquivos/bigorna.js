@@ -151,27 +151,27 @@
   }
   function linhas(texto, largura) { const saida = ['']; for (const p of texto.split(' ')) { const t = (saida[saida.length - 1] + ' ' + p).trim(); if (f.measureText(t).width > largura && saida[saida.length - 1]) saida.push(p); else saida[saida.length - 1] = t; } return saida; }
   function pintaCarta() {
-    const SERIFA = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif", LETRA = "'Segoe UI', system-ui, Roboto, sans-serif";
-    f.fillStyle = '#17100a'; f.fillRect(0, 0, 1080, 1350);
+    const SERIFA = "'Forja Título', Georgia, serif", LETRA = "'Forja', 'Segoe UI', sans-serif";
+    f.fillStyle = '#2a1a11'; f.fillRect(0, 0, 1080, 1350);
     if (fundo && fundo.naturalWidth) { const e = 1350 / fundo.naturalHeight, l = fundo.naturalWidth * e; f.drawImage(fundo, 540 - l * 0.53, 0, l, 1350); }
-    const v = f.createLinearGradient(0, 0, 0, 1350); v.addColorStop(0, 'rgba(18,12,6,0.55)'); v.addColorStop(0.3, 'rgba(18,12,6,0.35)'); v.addColorStop(0.55, 'rgba(18,12,6,0.86)'); v.addColorStop(1, 'rgba(18,12,6,0.97)'); f.fillStyle = v; f.fillRect(0, 0, 1080, 1350);
-    f.strokeStyle = '#a98343'; f.lineWidth = 6; f.strokeRect(34, 34, 1012, 1282); f.lineWidth = 2; f.strokeRect(48, 48, 984, 1254);
+    const v = f.createLinearGradient(0, 0, 0, 1350); v.addColorStop(0, 'rgba(24,14,8,0.55)'); v.addColorStop(0.3, 'rgba(24,14,8,0.35)'); v.addColorStop(0.55, 'rgba(24,14,8,0.86)'); v.addColorStop(1, 'rgba(24,14,8,0.97)'); f.fillStyle = v; f.fillRect(0, 0, 1080, 1350);
+    f.fillStyle = '#ff9a3c'; f.fillRect(0, 1338, 1080, 12);
     if (letreiro && letreiro.naturalWidth) f.drawImage(letreiro, 330, 70, 420, 420 * letreiro.naturalHeight / letreiro.naturalWidth);
     f.textAlign = 'center';
     feitas.forEach((x, k) => {
       const cx = 230 + k * 310, i = imagem('item-' + x.item);
-      f.fillStyle = x.para === 'rei' ? 'rgba(122, 32, 24, 0.9)' : 'rgba(38, 74, 112, 0.92)'; f.strokeStyle = '#f0c257'; f.lineWidth = 6; f.beginPath(); f.arc(cx, 420, 122, 0, 7); f.fill(); f.stroke();
+      f.fillStyle = x.para === 'rei' ? 'rgba(122, 32, 24, 0.9)' : 'rgba(38, 74, 112, 0.92)'; f.strokeStyle = '#ff9a3c'; f.lineWidth = 6; f.beginPath(); f.arc(cx, 420, 122, 0, 7); f.fill(); f.stroke();
       if (i.naturalWidth) { const e = 150 / Math.max(i.naturalWidth, i.naturalHeight); f.drawImage(i, cx - i.naturalWidth * e / 2, 412 - i.naturalHeight * e / 2, i.naturalWidth * e, i.naturalHeight * e); }
-      f.fillStyle = '#f0c257'; f.font = `44px ${LETRA}`; f.fillText('★'.repeat(x.grau + 1), cx, 598);
-      f.fillStyle = '#f6ecd2'; f.font = `600 30px ${LETRA}`; f.fillText(x.para === 'rei' ? 'para o rei' : 'para o povo', cx, 642);
+      f.fillStyle = '#f5c955'; f.font = `44px sans-serif`; f.fillText('★'.repeat(x.grau + 1), cx, 598);
+      f.fillStyle = '#fbf0da'; f.font = `600 30px ${LETRA}`; f.fillText(x.para === 'rei' ? 'para o rei' : 'para o povo', cx, 642);
     });
     let y = 752;
-    if (nome.value.trim()) { f.fillStyle = '#f6ecd2'; f.font = `700 64px ${SERIFA}`; f.fillText(nome.value.trim(), 540, y); y += 92; } else y += 34;
-    f.fillStyle = '#f0c257'; f.font = `700 84px ${SERIFA}`; for (const l of linhas(titulo, 940)) { f.fillText(l, 540, y); y += 88; }
-    f.fillStyle = '#c9b891'; f.font = `600 40px ${LETRA}`; f.fillText(carta.dataset.mao, 540, y); y += 74;
-    f.fillStyle = '#f6ecd2'; f.font = `36px ${LETRA}`; for (const l of linhas(carta.dataset.texto || '', 860)) { f.fillText(l, 540, y); y += 48; }
-    f.fillStyle = '#f0c257'; f.font = `700 44px ${SERIFA}`; f.fillText(B.pergunta, 540, 1208);
-    f.fillStyle = '#c9b891'; f.font = `600 30px ${LETRA}`; f.fillText(B.site.replace(/^https?:\/\/|\/$/g, ''), 540, 1262);
+    if (nome.value.trim()) { f.fillStyle = '#fbf0da'; f.font = `700 64px ${SERIFA}`; f.fillText(nome.value.trim(), 540, y); y += 92; } else y += 34;
+    f.fillStyle = '#ff9a3c'; f.font = `700 84px ${SERIFA}`; for (const l of linhas(titulo, 940)) { f.fillText(l, 540, y); y += 88; }
+    f.fillStyle = '#d8c1a0'; f.font = `600 40px ${LETRA}`; f.fillText(carta.dataset.mao, 540, y); y += 74;
+    f.fillStyle = '#fbf0da'; f.font = `36px ${LETRA}`; for (const l of linhas(carta.dataset.texto || '', 860)) { f.fillText(l, 540, y); y += 48; }
+    f.fillStyle = '#fbf0da'; f.font = `700 44px ${SERIFA}`; f.fillText(B.pergunta, 540, 1208);
+    f.fillStyle = '#d8c1a0'; f.font = `600 30px ${LETRA}`; f.fillText(B.site.replace(/^https?:\/\/|\/$/g, ''), 540, 1262);
   }
   nome.addEventListener('input', pintaCarta);
   const arquivo = () => new Promise(ok => folha.toBlob(b => ok(new File([b], 'carta-do-ferreiro.png', { type: 'image/png' })), 'image/png'));
