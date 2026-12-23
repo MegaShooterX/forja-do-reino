@@ -825,7 +825,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 11:08)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 11:23)</p>
   </div>
 </div>
 
@@ -15164,12 +15164,21 @@ function desenhaFalas(c, agora, vista) {
   c.font = 'bold 11px "Segoe UI", sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
+  const postos = [], cheio = Math.min(1.25, 1 / cam.zoom) * 1.05;   // onde já há balão neste quadro, e o tamanho deles
   for (const b of baloes) {
     const p = lugarDoBalao(b);
     if (!p) { b.ate = 0; continue; }
     if (!b.linhas) { b.linhas = linhasDaFala(c, b.texto); b.largura = Math.max(...b.linhas.map(t => c.measureText(t).width)) + 12; }
-    const entra = Math.min(1, (agora - b.nasce) / 160), e = Math.min(1.25, 1 / cam.zoom) * 1.05 * (0.7 + 0.3 * entra), l = b.largura, alto = 17 + (b.linhas.length - 1) * 12;
-    const cor = COR_DO_BALAO[b.tom] || '#fbf3dc';
+    // Quem fala anda: se dois balões se encontram, o mais novo sobe até caber em cima do outro, com o bico esticado até a cabeça.
+    const meio = b.largura / 2 * cheio, h = (b.linhas.length * 12 + 7) * cheio;
+    let alvo = 0;
+    for (const o of postos) if (Math.abs(o.x - p.x) < o.meio + meio && p.y - alvo > o.y - o.h && o.y > p.y - alvo - h) alvo = Math.max(0, p.y - (o.y - o.h));
+    b.sobe = b.sobe === undefined ? alvo : b.sobe + (alvo - b.sobe) * 0.2;
+    postos.push({ x: p.x, y: p.y - alvo, meio, h, b, p });
+  }
+  for (const { b, p } of postos.reverse()) {               // do mais novo para o mais velho: o bico esticado passa por trás do balão de baixo
+    const entra = Math.min(1, (agora - b.nasce) / 160), e = cheio * (0.7 + 0.3 * entra), l = b.largura, alto = 17 + (b.linhas.length - 1) * 12;
+    const sobe = b.sobe / cheio, cor = COR_DO_BALAO[b.tom] || '#fbf3dc';
     c.save();
     c.translate(p.x, p.y);
     c.scale(e, e);                                       // o balão fica do mesmo tamanho na tela, com qualquer zoom
@@ -15177,10 +15186,10 @@ function desenhaFalas(c, agora, vista) {
     // o balão de medo treme, o de alegria balança
     if (b.tom === 'medo') c.translate(Math.sin(agora / 28) * 0.7, 0);
     else if (b.tom === 'feliz') c.translate(0, Math.sin(agora / 180) * 1.1);
-    caixa(c, -l / 2, -5.5 - alto, l, alto, 6); pinta(c, cor, TRACO, 1.2);
-    c.beginPath(); c.moveTo(-3, -6.1); c.lineTo(0, 0); c.lineTo(3.5, -6.1); c.fillStyle = cor; c.fill(); risca(c, TRACO, 1.2);
+    caixa(c, -l / 2, -5.5 - alto - sobe, l, alto, 6); pinta(c, cor, TRACO, 1.2);
+    c.beginPath(); c.moveTo(-3, -6.1 - sobe); c.lineTo(0, 0); c.lineTo(3.5, -6.1 - sobe); c.fillStyle = cor; c.fill(); risca(c, TRACO, 1.2);
     c.fillStyle = '#3a2a1c';
-    b.linhas.forEach((t, k) => c.fillText(t, 0, -13.6 - (b.linhas.length - 1 - k) * 12));
+    b.linhas.forEach((t, k) => c.fillText(t, 0, -13.6 - sobe - (b.linhas.length - 1 - k) * 12));
     c.restore();
   }
 }
@@ -15351,7 +15360,7 @@ const PECAS_ACESAS = new Set(['casa', 'armazem', 'forja', 'armaria', 'fornalha',
 function acertaSol() {
   const f = (tempo % TICKS_DA_ESTACAO) / TICKS_DA_ESTACAO;   // 0 amanhece, 0,31 meio-dia, 0,66 pôr do sol, 0,74 a 0,92 noite fechada
   luzDoSol.noite = f < 0.06 ? 0.35 * (1 - f / 0.06) : f < 0.62 ? 0 : f < 0.74 ? (f - 0.62) / 0.12 : f < 0.92 ? 1 : 1 - 0.65 * (f - 0.92) / 0.08;
-  luzDoSol.quente = Math.max(0, 1 - Math.abs(f - 0.66) / 0.09, 1 - Math.min(f, 1 - f) / 0.07);
+  luzDoSol.quente = Math.max(0, 1 - Math.abs(f - 0.66) / 0.09, 0.5 * (1 - Math.min(f, 1 - f) / 0.07));   // o amanhecer é mais leve: é a primeira coisa que se vê do jogo
   const longe = Math.min(1, Math.abs(f - 0.31) / 0.33);
   luzDoSol.comprido = 0.45 + 0.85 * longe * longe;
   luzDoSol.forca = 0.22 * (1 - 0.8 * luzDoSol.noite);

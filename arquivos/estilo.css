@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 var(--letra); overflow-x: hidden;
   user-select: none; -webkit-user-select: none; }
 body.leitura { user-select: text; -webkit-user-select: text; }      /* privacidade e contato são de ler e copiar */
-img, video { display: block; max-width: 100%; -webkit-user-drag: none; }
+img, video { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; }
 a { color: var(--ouro); text-decoration: none; -webkit-user-drag: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3, p, ul { margin: 0; }
@@ -39,7 +39,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ouro); 
 
 /* ---------- cabeçalho: transparente em cima do filme, sólido depois de rolar ---------- */
 .topo { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background 0.25s, box-shadow 0.25s; }
-.topo.rolou, .topo.aberto { background: rgba(23, 16, 10, 0.94); box-shadow: 0 1px 0 var(--fio); }
+.topo.rolou, .topo.aberto { background: rgba(23, 16, 10, 0.98); box-shadow: 0 1px 0 var(--fio); }
 .topo .miolo { display: flex; align-items: center; gap: 18px; min-height: 64px; }
 .topo .marca { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 700 19px var(--titulo); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ouro); }
 .topo .marca img { width: 36px; height: 36px; border-radius: 9px; }
@@ -51,7 +51,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ouro); 
 .topo .menu span::before { position: absolute; top: -6px; } .topo .menu span::after { position: absolute; top: 6px; }
 @media (max-width: 760px) {
   .topo .menu { display: inline-flex; }
-  .topo nav { display: none; position: absolute; inset: 64px 0 auto 0; flex-direction: column; gap: 0; padding: 6px var(--beira) 14px; background: rgba(23, 16, 10, 0.97); box-shadow: 0 1px 0 var(--fio); }
+  .topo nav { display: none; position: absolute; inset: 64px 0 auto 0; flex-direction: column; gap: 0; padding: 6px var(--beira) 14px; background: #17100a; box-shadow: 0 1px 0 var(--fio); }
   .topo.aberto nav { display: flex; }
   .topo nav a { padding: 12px 0; border-top: 1px solid var(--fio); font-size: 17px; }
   .topo .marca span { display: none; }
@@ -179,7 +179,7 @@ a.loja:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--ouro); }
 .folha .galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .folha .galeria .alto img { aspect-ratio: 9 / 16; }
 .folha table { margin-top: 14px; width: 100%; border-collapse: collapse; }
-.folha td { padding: 8px 10px; border-bottom: 1px solid var(--fio); vertical-align: top; }
+.folha td { padding: 8px 10px; border-bottom: 1px solid var(--fio); vertical-align: top; overflow-wrap: anywhere; }
 .folha td:first-child { color: var(--texto-suave); width: 34%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .celular img { animation: none; } .celular img:first-child { opacity: 1; } }
 
