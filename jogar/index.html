@@ -535,7 +535,7 @@
   .fila-da-bigorna { display: grid; gap: 4px; width: 100%; }
   .fila-da-bigorna > .botao { width: 100%; touch-action: manipulation; }
   .fila-da-bigorna > .botao.quieto { min-height: var(--alto-p); font-size: var(--l3); }
-  .cronica { width: 100%; max-height: 32vh; overflow: hidden auto; margin: 0; padding: 0 8px 0 18px; display: grid; gap: 6px; text-align: left; }
+  .cronica { width: 100%; max-height: 32vh; overflow: hidden auto; margin: 0; padding: 0 8px 20px 18px; mask-image: linear-gradient(#000 calc(100% - 28px), transparent); display: grid; gap: 6px; text-align: left; }
   .janela .cronica li { font-size: var(--l2); color: var(--suave); }
   /* a fundação: um cartão no pé da tela, com o mapa livre para o toque */
   #fundacao { position: fixed; left: 14px; bottom: 14px; width: min(360px, calc(100vw - 28px)); display: grid; gap: 10px; padding: 16px; border-image: var(--cantoneira) 36 / 36px / 5px stretch; }
@@ -704,7 +704,7 @@
     .pegador { display: block; height: 20px; margin: -6px 0 -8px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; }
     .pegador::before { content: ''; display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: rgba(36, 22, 12, 0.6); box-shadow: 0 1px 0 rgba(255, 220, 170, 0.25); }
 
-    .dica { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: calc(100% - 16px); max-width: none; margin: 0 8px 8px; padding: 9px 14px 0; border-bottom: 9px solid transparent; }   /* a folga de baixo é borda: dentro dela não aparece a ponta da terceira linha */
+    .dica { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; width: calc(100% - 16px); max-width: none; margin: 0 8px 8px; padding: 9px 14px 0; border-bottom: 9px solid transparent; }   /* a folga de baixo é borda: dentro dela não aparece a ponta da terceira linha */
     .hud:not(.gaveta):not(.com-folha):not(.colocando) .dica { margin-bottom: 40px; }   /* o botão de construir sobe um pouco da doca */
 
     /* o pé da tela: Pedidos, Construir no meio (a ação de toda hora, em brasa e maior) e Povoado. "Construir" abre uma gaveta
@@ -980,7 +980,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 19:17)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 20:16)</p>
   </div>
 </div>
 
@@ -1000,8 +1000,8 @@
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pergaminho"/></svg>Pedidos</summary><p>Em Pedidos fica o que o rei encomenda. Aceite, produza e <span class="no-dedo">toque</span><span class="no-rato">clique</span> na ficha acesa do mapa para entregar. Cada pedido paga ouro e prestígio, e é o prestígio que faz o povoado subir de nível e abrir peças novas. Prazo estourado custa multa e o favor do rei. Com bandido a caminho, mandar as armas embora custa apoio do povo: aí você decide se entrega ou guarda.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-marreta"/></svg>Construir</summary><p><span class="no-dedo">Escolha a peça na gaveta, toque no lugar e confirme. Dá para trocar de lugar antes de confirmar.</span><span class="no-rato">Escolha a peça na barra e clique no lugar, ou arraste a peça da barra e solte no mapa.</span> Peça com cadeado mostra o nível em que chega. Quem está livre busca o material e ergue a obra; sem ninguém livre, ela anda devagar.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-picareta"/></svg>Extrair</summary><p>O Lenhador vai na beira do mato: quanto mais árvores ao alcance, melhor. A Mina fica em cima de uma jazida. Árvores e jazidas acabam: o Colheitador replanta o mato, e a Picareta sonda a jazida antes de abrir a mina. Cada peça para sozinha quando o estoque já tem o bastante (Manter no estoque, no painel dela).</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-bigorna"/></svg>Forjar</summary><p>A Armaria já faz arcos e flechas só com madeira. Com a Mina e a Forja, o minério vira barra, e a barra, lança. Mais adiante vêm escudo, espada, cota e aço. Pedido aceito do rei passa na frente do que você escolheu. Quando o martelo aparece em cima da Armaria, você pode bater a arma: são quatro golpes, e golpe certo dá arma melhor.</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pessoa"/></svg>Gente</summary><p>Cada morador tem nome, traço, ânimo e quatro perícias que sobem com a prática. Toda peça precisa de um operador, e quem leva e traz são os carregadores (Povoado, em Gente). Casa nova traz gente, se houver comida. <span class="no-rato">Arraste um morador até uma peça para lhe dar a tarefa.</span><span class="no-dedo">Toque num morador e use Dar tarefa.</span></p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-bigorna"/></svg>Forjar</summary><p>A Armaria já faz arcos e flechas só com madeira. Com a Mina e a Forja, o minério vira barra, e a barra, lança. Mais adiante vêm escudo, espada, cota e aço. Pedido aceito do rei passa na frente do que você escolheu. Quando o martelo aparece em cima da Armaria, você pode bater a arma: são quatro golpes, e golpe certo dá arma melhor. Quanto mais o ferreiro sabe, mais os seus golpes rendem. Com muitas obras-primas ele vira lendário e, sozinho, faz mais que você com um ferreiro comum.</p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pessoa"/></svg>Gente</summary><p>Cada morador tem nome, traço, ânimo e quatro perícias que sobem com a prática. Toda peça precisa de um operador, e quem leva e traz são os carregadores (Povoado, em Gente). Casa nova traz gente, se houver comida. O tempo passa para todos: aos 60 a pessoa rende menos, e um dia morre de velha. Ponha um aprendiz na Armaria para o ofício não ir junto. <span class="no-rato">Arraste um morador até uma peça para lhe dar a tarefa.</span><span class="no-dedo">Toque num morador e use Dar tarefa.</span></p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-comida"/></svg>Comida e lenha</summary><p>Cada um come a cada <span id="ajudaRefeicao">80 s</span>; no inverno o povoado também queima madeira. A fazenda para no inverno: chegue nele com comida guardada. O Celeiro guarda comida; o Armazém, de tudo.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-defesa"/></svg>Defender</summary><p>Do Vilarejo em diante os bandidos aparecem. O Quartel arma moradores com o que a armaria fez; toque num soldado e depois no chão para posicioná-lo. A Paliçada fecha o povoado, e o sino arma todo mundo numa emergência. Obra-prima fica mais forte a cada ataque que segura: guarde a sua.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-castelo"/></svg>O rei e os quatro finais</summary><p>Toda primavera vem o cobrador. Pagar agrada o rei; recusar agrada o povo. Você pode virar cidade servindo o rei, vencer a guerra de independência, comprar a carta de foral ou unir as aldeias numa liga.</p></details>
@@ -1420,6 +1420,7 @@ function novoJogo(s, livre, centro) {
   comecaNarrador();
   colocaPeca('armazem', ARMAZEM.x, ARMAZEM.y);
   for (let k = 0; k < MORADORES_INICIAIS; k++) moradores.push(criaMorador());
+  chamaVelhoFerreiro();
   ofertas = [novaOferta('madeira'), novaOferta('comida'), novaOferta('arco')];   // as primeiras são sempre as mesmas: lenha, comida e a primeira arma
   leisFixas();
 }
@@ -1913,6 +1914,7 @@ function povoadoFechado() {
 function removePeca(peca) {
   if (peca.tipo === 'armazem') return false;
   if (peca.operador) liberta(peca.operador);
+  if (aprendizDe(peca)) liberta(aprendizDe(peca));
   for (const m of tropaDe(peca)) liberta(m);
   if (peca.carro) esvaziaCarro(peca);
   soltaTalhoes(peca);
@@ -2480,8 +2482,9 @@ function acabaUnidade(peca, nota) {
     if (cabe(t.bonus.item)) { guarda(t.bonus.item, 0); emite({ tipo: 'bonus', peca, item: t.bonus.item }); }
   }
   if (m) {
-    ganhaXp(m, t.oficio, 1);
+    ganhaXp(m, t.oficio, t.receitas ? (ENSINA[peca.receita] || 1) + (grau === 2 ? LICAO_DA_OBRA : 0) : 1);
     m.conta.produzidos++;
+    if (t.receitas) { ensinaOAprendiz(peca, m, peca.receita); viraLendario(m); }
   }
   emite({ tipo: 'produziu', peca });
   return grau;
@@ -2784,7 +2787,8 @@ const IMPOSTOS = {
 };
 const PORTOES = ['abertos', 'convite', 'fechados'];
 const AUSENCIAS = ['caravana', 'expedicao', 'servico'];   // trabalhos em que o morador está fora do povoado
-const CUSTO_DO_MESTRE = 80;
+const PRECO_DO_MESTRE = 100;                           // vezes o nível do povoado: quem cresce paga mais caro por quem já sabe
+function custoDoMestre() { return PRECO_DO_MESTRE * nivelVila; }
 const CUSTO_DOS_DIARISTAS = 70;                        // dois contratados por uma semana, ao soldo de um soldado (5 de ouro por dia cada um)
 const DIAS_DO_CONTRATO = 7;                             // cada estação é um dia: o sol nasce e se põe uma vez
 const TICKS_DO_CONTRATO = DIAS_DO_CONTRATO * TICKS_DA_ESTACAO;
@@ -2824,7 +2828,11 @@ function criaMorador() {
     vantagens: [],
     feitos: [],                                        // traços ganhos pelo que viveu
     titulo: '',                                        // só os campeões têm
+    nasceu: 0,                                         // o ano em que nasceu (quase sempre antes do ano 1): dele sai a idade
+    fraco: false,                                      // está no fim da vida: despede-se no próximo inverno
+    lendario: false,                                   // ferreiro lendário (sim-idade.js)
   };
+  m.nasceu = ano() - idadeAoChegar(m.id);
   m.nivel[OFICIOS[Math.floor(sorteia() * OFICIOS.length)]] = 2;   // cada um chega sabendo um pouco de um ofício
   return m;
 }
@@ -2870,7 +2878,7 @@ function empenho(m) {
 
 // Quem opera bem produz mais rápido: 8% a mais por nível.
 function ritmoDe(m, oficio) {
-  return (1 + 0.08 * (nivelEfetivo(m, oficio) - 1)) * empenho(m) * (herdeiroAjuda(oficio) ? 1.05 : 1);
+  return (1 + 0.08 * (nivelEfetivo(m, oficio) - 1)) * (ehVelho(m) ? PASSO_DE_VELHO : 1) * empenho(m) * (herdeiroAjuda(oficio) ? 1.05 : 1);
 }
 
 function vagas() {
@@ -2952,7 +2960,7 @@ function preencheVagas() {
 function poeOperador(peca, m) {
   const oficio = TIPOS[peca.tipo].oficio;
   if (!oficio || !pronta(peca)) return false;
-  m = m || melhorLivre(oficio);
+  m = m || aprendizDe(peca) || melhorLivre(oficio);   // a vaga da armaria é, antes de tudo, de quem aprende nela
   if (!m || m === peca.operador) return false;
   if (m.trabalho && !liberta(m)) return false;
   if (m.corpo) m.corpo.chegou = false;                  // ninguém aparece no posto: o corpo anda até lá, e só então a peça trabalha
@@ -3111,10 +3119,11 @@ function chegada() {
 
 // Por ouro, um mestre de outro lugar vem morar no povoado.
 function chamaMestre(oficio) {
-  if (!OFICIOS.includes(oficio) || ouro < CUSTO_DO_MESTRE || residentes().length >= vagas()) return null;
-  ouro -= CUSTO_DO_MESTRE;
+  if (!OFICIOS.includes(oficio) || ouro < custoDoMestre() || residentes().length >= vagas()) return null;
+  ouro -= custoDoMestre();
   const m = criaMorador();
   m.nivel[oficio] = Math.max(m.nivel[oficio], 6);
+  m.nasceu = ano() - 54 - Math.floor(sinaDe(m.id, 3) * 7);   // quem já sabe tanto não é moço: vem trabalhar e ensinar
   m.prefere = oficio;
   moradores.push(m);
   emite({ tipo: 'chegou', morador: m });
@@ -5293,10 +5302,13 @@ function acasoDoCorpo(m, n) { const v = Math.sin(m.id * 12.9898 + n * 78.233) * 
 
 // Onde nasce o corpo de quem ainda não tem: no começo do jogo (ou de um save), cada um já no seu lugar; depois disso,
 // gente nova chega andando pela estrada do reino.
+function lugarDoAprendiz(p) { return { x: p.x + 0.97, y: p.y + 0.98 }; }   // dentro da célula da peça, no canto da direita
+
 function nasceCorpo(m) {
   const t = m.trabalho;
   if (!corposNovos) return novoCorpo(LARGURA - 0.5, ARMAZEM.y + 0.5);
   if (t && t.tipo === 'peca') return novoCorpo(t.peca.x + 0.5, t.peca.y + 1.25);
+  if (t && t.tipo === 'aprende') { const p = lugarDoAprendiz(t.peca); return novoCorpo(p.x, p.y); }
   if (t && t.tipo === 'rota') { const p = pontoDoCarregador(t); return novoCorpo(p.x, p.y); }
   const k = moradores.indexOf(m);
   return novoCorpo(ARMAZEM.x + 0.5 + ((k % 5) - 2) * 0.55, ARMAZEM.y + 1.45 + (Math.floor(k / 5) % 3) * 0.45);   // com folga entre um e outro: ao abrir o jogo, o povo não é um bolo só
@@ -5391,7 +5403,7 @@ function bracoParado(m) {
   return ehProdutora(p.tipo) && metaBatida(p, produtoDe(p));
 }
 function podeErguer(m) { return !m.soldado && ativo(m) && (m.trabalho === null || bracoParado(m)); }
-function obreirosDe(p) { return moradores.filter(m => m.obra === p && !m.soldado); }
+function obreirosDe(p) { return moradores.filter(m => m.obra === p && !m.soldado && m.corpo); }
 function soltaDaObra(m) { m.obra = null; if (m.corpo) { m.corpo.fase = ''; m.corpo.carga = false; m.corpo.chegou = false; m.corpo.passeio = null; } }
 
 // A cada segundo: quem está livre é posto na obra mais perto que ainda quer gente (até três por obra); quem arranjou
@@ -5470,6 +5482,13 @@ function moveCorpos() {
       const p = t.peca, perto = Math.hypot(p.x + 0.5 - c.x, p.y + 0.5 - c.y) <= AO_PE_DA_PECA + 0.35;
       if (perto) { c.chegou = true; c.anda = false; c.caminho = null; }
       else { c.chegou = false; andaCorpo(c, { x: p.x, y: p.y }, p.x + 0.5, p.y + 0.5, PASSO_DO_CORPO, true); }
+      continue;
+    }
+    if (t && t.tipo === 'aprende') {                                        // o aprendiz fica ao lado da bigorna, vendo fazer
+      const p = t.peca, { x, y } = lugarDoAprendiz(p), perto = Math.hypot(x - c.x, y - c.y) <= 0.12;
+      c.passeio = null;
+      if (perto) { c.chegou = true; c.anda = false; c.caminho = null; }
+      else { c.chegou = false; if (!andaCorpo(c, { x: p.x, y: p.y }, x, y, PASSO_DO_CORPO, true)) { c.x = x; c.y = y; } }
       continue;
     }
     // livre: passeia
@@ -5842,13 +5861,16 @@ function chancesDeGrau(item, m) {
   if (maestria[item] >= 25) boa *= 1.25;               // marcos de maestria: mais peça boa e, depois, mais obra-prima
   if (maestria[item] >= 50) obraPrima *= 1.4;
   if (m && ehMestre(m, 'forjar')) { obraPrima += 0.05; boa += 0.1; }
+  if (m && m.lendario) { obraPrima += 0.15; boa = 1; }   // da mão do lendário não sai peça comum
   return { obraPrima, boa };
 }
 
-// A mão do jogador soma às chances do ferreiro: golpe certo dá peça boa quase sempre e, acima de 0,6 de nota, obra-prima às vezes.
+// A mão do jogador soma às chances do ferreiro: golpe certo dá peça boa quase sempre e, acima de 0,6 de nota, obra-prima às
+// vezes. Quem segura o ferro conta: com um novato, o golpe perfeito rende um terço do que rende com um ferreiro de nível 10.
+function guiaDoFerreiro(m) { return 0.25 + 0.075 * Math.min(NIVEL_MAXIMO, m ? nivelEfetivo(m, 'forjar') : 1); }
 function chancesComAMao(item, m, nota) {
   const { obraPrima, boa } = chancesDeGrau(item, m);
-  return nota === undefined ? { obraPrima, boa } : { obraPrima: obraPrima + Math.max(0, nota - 0.6) * 0.7, boa: boa + 0.5 * nota };
+  return nota === undefined ? { obraPrima, boa } : { obraPrima: obraPrima + Math.max(0, nota - 0.6) * 0.7 * guiaDoFerreiro(m), boa: boa + 0.5 * nota };
 }
 
 function rolaGrau(peca, m, nota) {
@@ -6211,6 +6233,123 @@ function seguradosNaEstrada(quantos) {
 }
 
 // ============================================================
+// IDADE: a velhice, o ferreiro lendário e o aprendiz da armaria
+// ============================================================
+
+// Um ano do jogo é um ano de vida. Aos 60 as mãos pesam: a pessoa rende menos, mas o que ela sabe continua igual. No fim da
+// vida ela avisa na primavera e se despede quando chega o inverno: dá tempo de passar o ofício adiante.
+const IDADE_DE_VELHO = 60;
+const PASSO_DE_VELHO = 0.85;
+const VIDA_MINIMA = 64, VIDA_A_MAIS = 8;               // cada um chega a uma idade entre 64 e 71
+const IDADE_DO_FUNDADOR = 58, NIVEL_DO_FUNDADOR = 3;    // um dos quatro do começo é um ferreiro velho: a primeira despedida vem lá pelo ano 10
+
+// O lendário: nível 10 e dez obras-primas. Sozinho, ele faz mais obra-prima que o jogador batendo com um ferreiro comum.
+const OBRAS_DO_LENDARIO = 10;
+// Peça difícil ensina mais (a quem faz e a quem olha), e a obra-prima ensina mais ainda a quem a fez.
+const ENSINA = { flechas: 0.5, espada: 2, cota: 2 };
+const LICAO_DA_OBRA = 3;
+// O que o aprendiz aprende por peça que vê sair, conforme quem ensina. Nunca passa do mestre dele enquanto aprende.
+const LICAO = { comum: 1, mestre: 2, lendario: 3 };
+
+// Um número de 0 a 1 que é sempre o mesmo para a mesma pessoa. Não gasta os sorteios do povoado.
+function sinaDe(id, sal) {
+  let h = Math.imul((id | 0) + sal * 7919, 2654435761) ^ semente;
+  h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function idadeAoChegar(id) { return 17 + Math.floor(Math.pow(sinaDe(id, 1), 1.5) * 36); }   // quase todos chegam moços; alguns, com mais de 40
+// O ferreiro que veio com o povoado: já passou o ofício da vida inteira na bigorna, e não tem muitos anos pela frente.
+function chamaVelhoFerreiro() {
+  const m = moradores.reduce((a, b) => (b.traco === 'habilidoso' && a.traco !== 'habilidoso' ? b : a));
+  m.nasceu = ano() - IDADE_DO_FUNDADOR;
+  m.nivel.forjar = NIVEL_DO_FUNDADOR;
+  m.prefere = 'forjar';                                // fica à espera da bigorna em vez de ir para o mato no primeiro minuto
+}
+function idadeDe(m) { return ano() - m.nasceu; }
+function ehVelho(m) { return idadeDe(m) >= IDADE_DE_VELHO; }
+function vidaDe(m) { return VIDA_MINIMA + Math.floor(sinaDe(m.id, 2) * VIDA_A_MAIS); }
+
+// ---------- o aprendiz ----------
+
+function aprendizDe(peca) { return moradores.find(m => m.trabalho !== null && m.trabalho.tipo === 'aprende' && m.trabalho.peca === peca) || null; }
+
+// Quem dá o melhor aprendiz entre os livres: mão boa, vontade de aprender e anos pela frente.
+function melhorAprendiz() {
+  let melhor = null, nota = -Infinity;
+  for (const m of moradores) {
+    if (m.trabalho !== null || m.soldado || m.temporario || !ativo(m) || ehVelho(m)) continue;
+    const n = 2 * m.nivel.forjar + (m.traco === 'habilidoso' ? 4 : m.traco === 'dedicado' ? 5 : 0) + (m.prefere === 'forjar' ? 50 : m.prefere ? -20 : 0) - idadeDe(m) / 8;
+    if (n > nota) { nota = n; melhor = m; }
+  }
+  return melhor;
+}
+
+function poeAprendiz(peca, m) {
+  if (peca.tipo !== 'armaria' || !pronta(peca) || !peca.operador || aprendizDe(peca)) return false;
+  m = m || melhorAprendiz();
+  if (!m || m === peca.operador || m.temporario || (m.trabalho && !liberta(m))) return false;
+  m.trabalho = { tipo: 'aprende', peca };
+  if (m.corpo) m.corpo.chegou = false;
+  return true;
+}
+
+// Uma peça saiu da bigorna: o aprendiz viu como se faz.
+function ensinaOAprendiz(peca, m, item) {
+  const a = aprendizDe(peca);
+  if (!a || !m || !ativo(a) || a.nivel.forjar >= m.nivel.forjar) return;
+  ganhaXp(a, 'forjar', (m.lendario ? LICAO.lendario : ehMestre(m, 'forjar') ? LICAO.mestre : LICAO.comum) * (ENSINA[item] || 1));
+}
+
+// ---------- o lendário ----------
+
+function viraLendario(m) {
+  if (m.lendario || m.nivel.forjar < NIVEL_MAXIMO || m.conta.obras < OBRAS_DO_LENDARIO) return;
+  m.lendario = true;
+  escreveDiario(`${m.nome} virou ferreiro lendário: ${m.conta.obras} obras-primas.`);
+  emite({ tipo: 'lendario', morador: m });
+}
+
+// ---------- o fim da vida ----------
+
+// A cada estação. Na primavera todo mundo faz anos; no inverno se despede quem avisou.
+function passaOTempo() {
+  if (estacao() === 0) {
+    for (const m of moradores) {
+      if (m.temporario) continue;
+      if (idadeDe(m) === IDADE_DE_VELHO) emite({ tipo: 'envelheceu', morador: m });
+      if (!m.fraco && idadeDe(m) >= vidaDe(m)) { m.fraco = true; emite({ tipo: 'fraquejou', morador: m }); }
+    }
+  } else if (estacao() === 3) despedeVelhos();
+}
+
+// No meio de um ataque ninguém se despede: a cada minuto do inverno se olha de novo.
+function despedeVelhos() {
+  if (!invasores.length) for (const m of moradores.slice()) if (m.fraco) morreDeVelho(m);
+}
+
+function morreDeVelho(m) {
+  const t = m.trabalho;
+  if (t && AUSENCIAS.includes(t.tipo)) return false;    // está na estrada: espera voltar para casa
+  const p = t && t.tipo === 'peca' ? t.peca : null, herda = p ? aprendizDe(p) : null, oficio = OFICIOS.reduce((a, b) => (m.nivel[b] > m.nivel[a] ? b : a));
+  const mestre = ehMestre(m, oficio) ? oficio : '';
+  if (!herda) abreVaga(m);
+  liberta(m);
+  lapides[m.nome] = { ano: ano(), abates: m.conta.abates, classe: '', titulo: m.titulo, velho: true, idade: idadeDe(m), mestre, lendario: !!m.lendario };
+  moradores.splice(moradores.indexOf(m), 1);
+  memorial.push(m.nome);
+  if (herdeiro === m.id) herdeiro = 0;
+  comove(-2);
+  let licao = false;
+  if (herda) {                                          // o aprendiz pega o martelo, e com ele a última lição do mestre
+    if (mestre === 'forjar' && herda.nivel.forjar < NIVEL_MAXIMO) { herda.nivel.forjar++; licao = true; }
+    poeOperador(p, herda);
+  }
+  escreveDiario(`${m.nome} morreu de velho, aos ${idadeDe(m)} anos.` + (herda ? ` ${herda.nome} assumiu a bigorna.` : ''));
+  emite({ tipo: 'morreu-de-velho', nome: m.nome, idade: idadeDe(m), mestre, lendario: !!m.lendario, herda, licao });
+  return true;
+}
+
+// ============================================================
 // GUERRA: soldados, milícia, invasores, torres, promoções e esquadrões
 // ============================================================
 
@@ -6238,7 +6377,13 @@ const INVASORES = {
   cavaleiro: { classe: 'cavaleiro',  vida: 44, dano: 3.2, alcance: 1.25, recarga: 46, armadura: 0.35, passo: 1 / 20, saque: 15 },
   lobo:      { classe: 'fera',       vida: 8,  dano: 1,   alcance: 1.25, recarga: 50, armadura: 0,    passo: 1 / 16, saque: 0 },
 };
-const ONDAS_DA_GUERRA = [5, 8, 12];
+// A guerra de independência: três ondas, do tamanho do povoado que se rebelou (uma parte dos moradores), nunca menos que "minimo".
+const ONDAS_DA_GUERRA = [{ minimo: 5, parte: 0.22 }, { minimo: 8, parte: 0.32 }, { minimo: 12, parte: 0.42 }];
+const MAIOR_ONDA = 26;
+function tropaDaOnda(onda) {
+  const o = ONDAS_DA_GUERRA[onda - 1], armadas = aliadas().filter(a => a.armas >= 3).length;   // cada aldeia aliada e armada segura dois soldados do rei na estrada
+  return Math.max(3, Math.min(MAIOR_ONDA, Math.max(o.minimo, Math.round(o.parte * moradores.length))) - 2 * armadas);
+}
 const SAQUES_PARA_RENDER = 12;
 const VISAO_DO_SOLDADO = 10, RAIO_DA_MILICIA = 7;
 const FLECHAS_POR_FEIXE = 12;
@@ -6580,7 +6725,7 @@ function tocaSino(liga) {
     let k = 0;
     for (const m of moradores) {
       const t = m.trabalho;
-      if (m.soldado || !ativo(m) || (t && AUSENCIAS.includes(t.tipo))) continue;
+      if (m.soldado || !ativo(m) || (t && AUSENCIAS.includes(t.tipo)) || ehVelho(m)) continue;   // quem passou dos 60 não pega em lança
       if (t && t.tipo === 'peca' && t.peca.tipo === 'torre' && pronta(t.peca)) continue;   // o vigia fica na torre: ela atira melhor do que ele luta
       const onde = ondeEsta(m);
       m.soldado = novoCombatente('miliciano', null, onde.x, onde.y, postos[k++ % postos.length] || { x: ARMAZEM.x, y: ARMAZEM.y + 1 }, 'avancar');
@@ -6679,6 +6824,14 @@ function atualizaSoldado(m) {
       if (s.milicia && d > 4.5 && distancia(inv, centro) > RAIO_DA_MILICIA) continue;
       if (d < menor && inv.vida > 0) { menor = d; alvo = inv; }
     }
+    // Inimigo perto do Centro é com todo mundo: quem tem ordem de avançar larga o posto e vai, mesmo que o posto fique longe
+    if (!alvo && !s.milicia && s.postura === 'avancar') {
+      menor = Infinity;
+      for (const inv of invasores) {
+        const d = distancia(s, inv);
+        if (d < menor && inv.vida > 0 && !cobradorEmPaz(inv) && distancia(inv, centro) <= VISAO_DO_SOLDADO) { menor = d; alvo = inv; }
+      }
+    }
   }
   if (alvo) {
     if (menor > alcance) { andaAte(s, celulaDe(alvo), passoDe(m)); return; }
@@ -6740,7 +6893,7 @@ function atualizaTorre(p) {
 
 function criaInvasor(tipo, x, y) {
   const d = INVASORES[tipo], bando = tipo === 'bandido' || tipo === 'salteador', vida = d.vida + (bando ? 2 * (ano() - 1) : 0);
-  return { id: proximoId++, tipo, x: x + 0.5, y: y + 0.5, vida, vidaMax: vida, recarga: 0, saques: 0, bolsa: { ouro: 0, itens: [] }, arrombou: false, fugindo: false, escapou: false, doAtaque: true, saida: { x, y }, caminho: null, k: 0, replan: 0 };
+  return { id: proximoId++, tipo, x: x + 0.5, y: y + 0.5, vida, vidaMax: vida, recarga: 0, saques: 0, segueReto: 0, bolsa: { ouro: 0, itens: [] }, arrombou: false, fugindo: false, escapou: false, doAtaque: true, saida: { x, y }, caminho: null, k: 0, replan: 0 };
 }
 
 // Quem vem em cada ataque. Os bandidos trazem arqueiros a partir do segundo ano; as ondas da guerra trazem besteiros e, na última, cavaleiros.
@@ -6859,7 +7012,7 @@ function atualizaInvasor(inv) {
     if (!andaAte(inv, inv.saida, dados.passo, comoAnda)) { inv.vida = -1; inv.escapou = true; }   // chegou à borda: some do mapa com o que levou
     return;
   }
-  let alvo = null, menor = Math.max(4, dados.alcance + 0.5);   // combatente por perto? enfrenta antes de saquear
+  let alvo = null, menor = tempo < inv.segueReto ? dados.alcance : Math.max(4, dados.alcance + 0.5);   // combatente por perto? enfrenta antes de saquear
   for (const m of moradores) {
     const s = m.soldado;
     if (!s || s.fora || s.vida <= 0 || cobradorEmPaz(inv)) continue;
@@ -6867,7 +7020,11 @@ function atualizaInvasor(inv) {
     if (d < menor) { menor = d; alvo = m; }
   }
   if (alvo) {
-    if (menor > dados.alcance) { andaAte(inv, celulaDe(alvo.soldado), dados.passo, comoAnda); return; }
+    if (menor > dados.alcance) {
+      // sem caminho até ele (ilhado entre peças e água): o bando não fica olhando, segue para o Centro por uns segundos
+      if (!andaAte(inv, celulaDe(alvo.soldado), dados.passo, comoAnda) && inv.semCaminho) inv.segueReto = tempo + 3 * SEGUNDO;
+      return;
+    }
     if (inv.recarga > 0) return;
     inv.recarga = dados.recarga;
     golpeia(inv, alvo);
@@ -7107,6 +7264,7 @@ function podeSair(m) {
 function mandaParaFora(m, tipo, id) {
   const quartel = m.trabalho !== null && m.trabalho.tipo === 'soldado' ? m.trabalho.quartel : null;
   if (m.soldado) m.soldado.fora = true;
+  if (m.obra) soltaDaObra(m);                          // larga o canteiro: quem está na estrada não ergue nada aqui
   m.trabalho = quartel ? { tipo, id, quartel } : { tipo, id };
 }
 
@@ -7484,13 +7642,16 @@ function segundoDoMundo() {
 // NARRADOR: o reino, os recados, os acontecimentos e o passo da simulação
 // ============================================================
 
-const PRECO_DO_FORAL = 2500;
+// O foral custa o que o rei deixa de receber: dez anos do imposto de hoje, e nunca menos que isto.
+const PRECO_MINIMO_DO_FORAL = 2500, ANOS_DE_IMPOSTO_NO_FORAL = 10;
+function precoDoForal() { return Math.max(PRECO_MINIMO_DO_FORAL, ANOS_DE_IMPOSTO_NO_FORAL * valorDoImposto()); }
 // As duas respostas possíveis a cada tipo de recado. A segunda é a que vale se o jogador não responder a tempo.
 const RESPOSTAS = {
   imposto: ['pagar', 'recusar'],
   tributo: ['pagar', 'recusar'],
   abrigo: ['aceitar', 'recusar'],
 };
+const MAIOR_BANDO = [4, 8, 11, 14];                    // quantos bandidos vêm no máximo, pelo tamanho do povoado: a Cidade atrai bando de verdade
 const ENCONTROS = { bando: ['lutar', 'recuar'], sobrevivente: ['acolher', 'seguir'] };
 
 let proximoEvento, ultimoEvento, proximoFurto, proximosLobos, capitulos, lapides, gratidao, estadoDoAcaso;
@@ -7801,11 +7962,11 @@ function rende() {
 }
 
 // A saída do mercador: com o favor do rei e ouro bastante, compra-se a carta de foral e o povoado fica livre sem guerra.
-function podeComprarForal() { return !guerra && !finais.independente && nivelVila >= 3 && favor >= 60 && ouro >= PRECO_DO_FORAL; }
+function podeComprarForal() { return !guerra && !finais.independente && nivelVila >= 3 && favor >= 60 && ouro >= precoDoForal(); }
 
 function compraForal() {
   if (!podeComprarForal()) return false;
-  ouro -= PRECO_DO_FORAL;
+  ouro -= precoDoForal();
   finais.foral = true;
   comecaVidaLivre();
   apoio = limita(apoio + 15);
@@ -7849,8 +8010,7 @@ function narrador() {
   if (guerra) {
     if (descanso && !ataque) return;                    // a onda seguinte espera o jogador voltar
     if (!ataque && !invasores.some(i => i.doAtaque) && tempo >= guerra.proxima) {
-      const armadas = aliadas().filter(a => a.armas >= 3).length;   // cada aldeia aliada e armada segura dois soldados do rei na estrada
-      ataque = { tipo: 'reais', quantos: Math.max(3, ONDAS_DA_GUERRA[guerra.onda - 1] - 2 * armadas), chega: tempo, levou: 0 };
+      ataque = { tipo: 'reais', quantos: tropaDaOnda(guerra.onda), chega: tempo, levou: 0 };
     }
     return;
   }
@@ -7863,7 +8023,7 @@ function narrador() {
     if (nivelVila < 2) { proximaAmeaca = tempo + 30 * SEGUNDO; return; }
     if (descanso && acaso() >= AMEACA_NO_DESCANSO) { proximaAmeaca = tempo + Math.round((200 + acaso() * 120) * SEGUNDO); return; }   // no descanso, nove em dez bandos desistem da viagem
     // O bando vem do tamanho da cobiça: cresce com a riqueza e com os anos, mas nunca passa de um bandido para cada três moradores.
-    const quantos = Math.max(2, Math.min(10, 2 + Math.floor(riqueza() / 500) + (ano() - 1), Math.ceil(moradores.length / 3)));
+    const quantos = Math.max(2, Math.min(MAIOR_BANDO[nivelVila - 1], 2 + Math.floor(riqueza() / 500) + (ano() - 1), Math.ceil(moradores.length / 3)));
     proximaAmeaca = tempo + Math.round((200 + sorteia() * 120) * SEGUNDO);
     chamaMensageiro('tributo', 15 + 12 * quantos, quantos);
     return;
@@ -7886,6 +8046,7 @@ function viraEstacao() {
   const e = estacao();
   emite({ tipo: 'estacao', estacao: e });
   sorteiaClima(e);                                      // o céu da estação que começa
+  passaOTempo();                                        // a idade: quem faz 60, quem avisa que está no fim e quem se despede
   if (e === 2) abreFeira();                             // começo do outono: a feira da colheita
   if (e === 3) { festaDaColheita(); geadaNaRoca(); }    // fim do outono: festa se a roça rendeu, e a geada leva o que ficou no campo
   if (e !== 0 && !estudos.salga) {                      // do inverno para a primavera nada estraga: o frio conserva
@@ -7908,6 +8069,7 @@ function viraEstacao() {
 // ---------- um passo da simulação ----------
 
 function minuto() {
+  if (estacao() === 3) despedeVelhos();
   impostoDasCasas();
   aluguelDasTerras();
   rendaDasAldeias();
@@ -7981,7 +8143,7 @@ function exporta() {
   const trabalhoDe = m => {
     const t = m.trabalho;
     if (!t) return null;
-    if (t.tipo === 'peca') return { tipo: 'peca', peca: pecas.indexOf(t.peca) };
+    if (t.tipo === 'peca' || t.tipo === 'aprende') return { tipo: t.tipo, peca: pecas.indexOf(t.peca) };
     if (t.tipo === 'rota' && t.livre) return { tipo: 'livre', de: pecas.indexOf(t.rota.origem), para: pecas.indexOf(t.rota.destino), passo: t.passo, carga: t.carga, graus: t.graus.slice() };
     if (t.tipo === 'rota') return { tipo: 'rota', rota: rotas.indexOf(t.rota), passo: t.passo, carga: t.carga, graus: t.graus.slice(), maos: t.maos };
     return { tipo: t.tipo, quartel: t.quartel ? pecas.indexOf(t.quartel) : -1, id: t.id || 0 };   // soldado, ou fora: caravana, expedição, serviço
@@ -8043,7 +8205,7 @@ function exporta() {
     moradores: moradores.map(m => ({
       id: m.id, nome: m.nome, traco: m.traco, nivel: { ...m.nivel }, xp: { ...m.xp }, fome: m.fome, desiste: m.desiste, trabalho: trabalhoDe(m), soldado: soldadoDe(m),
       animo: m.animo, elo: { ...m.elo }, cansaco: m.cansaco, descansa: m.descansa, ferido: m.ferido, prefere: m.prefere, chegou: m.chegou, temporario: m.temporario,
-      conta: { ...m.conta }, ramo: m.ramo, vantagens: m.vantagens.slice(), feitos: m.feitos.slice(), titulo: m.titulo,
+      conta: { ...m.conta }, ramo: m.ramo, vantagens: m.vantagens.slice(), feitos: m.feitos.slice(), titulo: m.titulo, nasceu: m.nasceu, fraco: m.fraco || undefined, lendario: m.lendario || undefined,
     })),
     invasores: invasores.map(i => ({ tipo: i.tipo, x: i.x, y: i.y, vida: i.vida, vidaMax: i.vidaMax, saques: i.saques, arrombou: i.arrombou, fugindo: i.fugindo, doAtaque: i.doAtaque, saida: { ...i.saida }, bolsa: { ouro: i.bolsa.ouro, itens: i.bolsa.itens.map(l => ({ ...l })) } })),
     gente: { politicas: { ...politicas }, frio, herdeiro, guardar: { ...guardar } },
@@ -8243,6 +8405,9 @@ function importa(dados) {
         ramo: '', vantagens: [], feitos: lista(s.feitos).filter(f => f === 'matador' || f === 'veterano' || f === 'sobrevivente'), titulo: texto(s.titulo, 30),
       });
       for (const o of OFICIOS) { m.nivel[o] = inteiro(s.nivel && s.nivel[o], 1, NIVEL_MAXIMO); m.xp[o] = numero(s.xp && s.xp[o], 0, xpDoNivel(NIVEL_MAXIMO)); }
+      // jogo salvo de antes da idade: cada um ganha a sua, e ninguém acorda no fim da vida
+      m.nasceu = Number.isFinite(s.nasceu) ? inteiro(s.nasceu, -200, 1e6) : Math.max(m.chegou - idadeAoChegar(m.id), ano() - IDADE_DE_VELHO + 4);
+      m.fraco = !!s.fraco; m.lendario = !!s.lendario;
       if (s.elo) for (const laco in m.elo) m.elo[laco] = numero(s.elo[laco], 0, 100);
       for (const c in m.conta) m.conta[c] = inteiro(s.conta && s.conta[c], 0, 1e7);
       moradores.push(m);
@@ -8252,6 +8417,7 @@ function importa(dados) {
         poeOperador(refeitas[t.peca], m);
         if (refeitas[t.peca].embalo !== undefined) refeitas[t.peca].embalo = inteiro(dados.pecas[t.peca].embalo, 0, 30);   // o ferreiro que volta ao posto mantém o embalo
       }
+      else if (t.tipo === 'aprende' && refeitas[t.peca] && refeitas[t.peca].tipo === 'armaria' && !aprendizDe(refeitas[t.peca])) m.trabalho = { tipo: 'aprende', peca: refeitas[t.peca] };
       else if (t.tipo === 'rota' && rotasRefeitas[t.rota]) {
         const rota = rotasRefeitas[t.rota];
         adicionaTrabalhador(rota, m);
@@ -8324,7 +8490,7 @@ function importa(dados) {
     memorial = lista(dados.memorial).slice(0, 200).map(n => texto(n, 20));
     for (const nome of memorial) {
       const l = dados.lapides && dados.lapides[nome];
-      if (l) lapides[nome] = { ano: inteiro(l.ano, 1, 1e6), abates: inteiro(l.abates, 0, 1e6), classe: texto(l.classe, 12), titulo: texto(l.titulo, 30), longe: !!l.longe };
+      if (l) lapides[nome] = { ano: inteiro(l.ano, 1, 1e6), abates: inteiro(l.abates, 0, 1e6), classe: texto(l.classe, 12), titulo: texto(l.titulo, 30), longe: !!l.longe, velho: !!l.velho, idade: inteiro(l.idade, 0, 200), mestre: OFICIOS.includes(l.mestre) ? l.mestre : '', lendario: !!l.lendario };
     }
     contratos = dados.contratos.slice(0, 3).map(s => negocio(s, x => ({ restante: inteiro(x.restante, 1, 1e7), adiantado: inteiro(x.adiantado, 0, 1e7) })));
     ofertas = dados.ofertas.slice(0, 3).map(s => negocio(s, x => ({ validade: inteiro(x.validade, 1, VALIDADE_DA_OFERTA) })));
@@ -9265,22 +9431,29 @@ const CORTES = ['curto', 'curto', 'tigela', 'longo', 'coque', 'trancas', 'topete
 const ROUPAS = ['nada', 'nada', 'avental', 'colete', 'remendo', 'faixa', 'gola', 'cachecol'];
 const CALCAS = ['#3a2a1c', '#4a3a2a', '#2f3440', '#5a4a32', '#3d3327', '#4b2f2a'];
 const PANOS = ['#b5372e', '#e3c36a', '#f1e3bd', '#4f8a5b', '#3f6ea5', '#7a5aa0'];
-const aparencias = new Map();
+const IDADE_DO_CABELO_BRANCO = 57;
+function contaCabelosBrancos() {
+  cabelosBrancos.clear();
+  for (const m of moradores) if (idadeDe(m) >= IDADE_DO_CABELO_BRANCO) cabelosBrancos.add(m.id);
+}
+const aparencias = new Map(), cabelosBrancos = new Set();   // o cabelo embranquece com a idade (quem diz é o jogo: contaCabelosBrancos)
 function aparencia(quem) {
-  let a = aparencias.get(quem);
+  const chave = cabelosBrancos.has(quem) ? 'velho' + quem : quem;
+  let a = aparencias.get(chave);
   if (a) return a;
   let h = (Math.imul((quem | 0) + 7, 2654435761) ^ 0x9E3779B9) >>> 0;
   const r = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0; return h / 4294967296; };
   const de = lista => lista[Math.floor(r() * lista.length)];
-  const pele = de(PELES), grisalho = r() < 0.14;
+  const pele = de(PELES);
+  r();
   a = {
     altura: 0.86 + r() * 0.28, largura: 0.84 + r() * 0.42,
     pele: pele[0], braco: pele[1],
-    cabelo: grisalho ? de(['#b9bcc0', '#d9d6cf', '#8b8f95']) : de(CABELOS), corte: de(CORTES),
+    cabelo: de(cabelosBrancos.has(quem) ? ['#b9bcc0', '#d9d6cf', '#c9ccd0'] : CABELOS), corte: de(CORTES),
     barba: r() < 0.24, bigode: r() < 0.16, sardas: r() < 0.16, bochecha: r() < 0.34, sobrancelha: r() < 0.45, sorri: r() < 0.6,
     roupa: de(ROUPAS), longa: r() < 0.3, calca: de(CALCAS), pano: de(PANOS),
   };
-  aparencias.set(quem, a);
+  aparencias.set(chave, a);
   return a;
 }
 
@@ -9436,7 +9609,7 @@ function desenhaTracosDoRosto(c, x, cy, lado, a, pelo, comBoca) {
 // traços por pessoa a cada quadro.
 const cabecas = new Map();
 function desenhaCabeca(c, x, yy, lado, cabelo, quem) {
-  const chave = (quem || 0) + '|' + lado + '|' + (cabelo || '');
+  const chave = (quem || 0) + (cabelosBrancos.has(quem) ? 'v' : '') + '|' + lado + '|' + (cabelo || '');
   let t = cabecas.get(chave);
   if (!t) {
     if (cabecas.size > 800) cabecas.clear();              // gente que já foi embora não fica guardada para sempre
@@ -9830,6 +10003,7 @@ desenhaMiliciano = comPorte(desenhaMiliciano, 9);
 
 function preparaMundo() {
   preparaDesenhos();
+  contaCabelosBrancos();
   preparaEnfeites();
   preparaChao();
   esqueceEstacoes();
@@ -12251,6 +12425,7 @@ function ocupacaoDe(m) {
   if (m.ferido > 0) return 'Ferido';
   if (!t) return m.descansa ? 'Descansando' : 'Livre';
   if (t.tipo === 'peca') return `Opera: ${TIPOS[t.peca.tipo].nome.toLowerCase()}` + (m.descansa ? ' (descansando)' : m.obra ? ' (ajuda na obra)' : '');
+  if (t.tipo === 'aprende') return 'Aprendiz na armaria';
   if (t.tipo === 'rota' && t.livre) return ocupacaoDoCarregador(m) + (m.descansa ? ' (descansando)' : '');
   if (t.tipo === 'caravana') return 'Fora: em caravana';
   if (t.tipo === 'expedicao') return 'Fora: em expedição';
@@ -12262,6 +12437,7 @@ function oficioDe(m) {
   const t = m.trabalho;
   if (m.soldado) return 'lutar';
   if (t && t.tipo === 'peca') return TIPOS[t.peca.tipo].oficio;
+  if (t && t.tipo === 'aprende') return 'forjar';
   if (t && (t.tipo === 'rota' || t.tipo === 'caravana')) return 'transportar';
   return OFICIOS.reduce((a, b) => (m.nivel[b] > m.nivel[a] ? b : a));
 }
@@ -13357,7 +13533,7 @@ const figuraDoItem = item => `<span class="figura">${imgItem(item)}</span>`;
 // O retrato de um morador: a cabeça e os ombros dele, com o cabelo, a barba e a roupa que tem no mapa. Desenha-se uma vez.
 const rostos = new Map();
 function figuraDeGente(m) {
-  const farda = m.soldado && !m.soldado.milicia, chave = m.id + (farda ? 'f' + (m.soldado.cota >= 0) : '');
+  const farda = m.soldado && !m.soldado.milicia, chave = m.id + (cabelosBrancos.has(m.id) ? 'v' : '') + (farda ? 'f' + (m.soldado.cota >= 0) : '');
   if (!rostos.has(chave)) {
     if (rostos.size > 300) rostos.clear();
     const lado = 112, foto = document.createElement('canvas'), c = foto.getContext('2d'), relogioDaTela = instanteDaGente;
@@ -13583,7 +13759,7 @@ function dica() {
   if (mensageiro) return leva(vaiPara('negocio'), `Um recado espera resposta (${relogio(mensageiro.restante)}): ${dedo ? 'toque aqui para ler' : 'veja nos Pedidos'}.`);
   if (!moradores.length) return `O povoado está vazio, mas não é o fim: alguém aparece em menos de ${emTempo(MINUTO)}, com um farnel, para recomeçar.`;
   const famintos = moradores.filter(m => m.fome > 0).length;
-  if (famintos) return `Falta comida: ${famintos === 1 ? 'há 1 morador com fome' : `há ${famintos} moradores com fome`}, rendendo menos. Erga uma Fazenda ou um Colheitador (grupo Comida).`;
+  if (famintos) return `Há ${famintos === 1 ? '1 morador' : `${famintos} moradores`} com fome: erga uma Fazenda ou um Colheitador (grupo Comida).`;
   if (frio) return 'Falta lenha: o povo passa frio. No inverno o povoado queima madeira a cada refeição.';
   const inverno = avisoDoInverno();
   if (inverno && pecas.some(p => p.tipo === 'fazenda' && pronta(p))) return inverno;
@@ -13605,7 +13781,7 @@ function dica() {
   if (semQuemLeve) return semQuemLeve;
   const dePortaCheia = pecas.filter(p => pronta(p) && ehProdutora(p.tipo) && !TIPOS[p.tipo].lavoura && motivoDeParar(p) === 'saida').length;
   if (dePortaCheia >= 2) return leva(vaiPara('gente'), `${dePortaCheia} peças pararam de porta cheia: os carregadores não dão conta. Ponha mais um na aba Gente${livres().length ? '' : ' (falta gente livre: erga uma Casa)'}.`);
-  if (!tem('fazenda') && !tem('colheitador')) return estoque.madeira >= 4 ? 'Erga uma Fazenda (grupo Comida) antes que a comida acabe, com grama livre em volta: é ali que ela planta.' : 'A comida do estoque não dura: junte 4 de madeira para a Fazenda, ou 2 para um Colheitador.';
+  if (!tem('fazenda') && !tem('colheitador')) return estoque.madeira >= 4 ? 'Erga uma Fazenda (grupo Comida), com grama livre em volta, antes que a comida acabe.' : 'A comida do estoque não dura: junte 4 de madeira para a Fazenda, ou 2 para um Colheitador.';
   if (!tem('armaria')) return podePagar(TIPOS.armaria.custo, true) ? 'Erga a Armaria (grupo Forja): com madeira ela já faz arcos, e o rei paga bem por arma.' : `A Armaria faz arcos só com madeira, e o rei paga bem por arma. ${faltaPara(TIPOS.armaria.custo, true)}`;
   if (residentes().length < vagas() && livres().length === 0 && !guerra) {   // há casa, falta gente: por que ninguém vem
     if (apoio < 25) return leva(vaiPara('reino'), `Há casa vaga, mas ninguém vem: o apoio está em ${Math.round(apoio)} e precisa de 25. Refeição farta traz o apoio de volta.`);
@@ -13614,7 +13790,7 @@ function dica() {
   const corvoNaRoca = corvos.length > 0 && corvos[0].talhao.dono;
   if (corvoNaRoca) return leva(mostra({ peca: corvoNaRoca }), `Há um corvo beliscando a roça: ${dedo ? 'toque' : 'clique'} nele para enxotar.`);
   const semArvore = pecas.find(p => p.tipo === 'lenhador' && pronta(p) && p.operador && motivoDeParar(p) === 'arvores');
-  if (semArvore) return leva(mostra({ peca: semArvore }), 'O lenhador ficou sem árvore ao alcance: erga outro mais perto do mato, ou um Colheitador ao lado, que replanta.');
+  if (semArvore) return leva(mostra({ peca: semArvore }), 'O lenhador ficou sem árvore: erga outro perto do mato, ou um Colheitador, que replanta.');
   const parada = pecas.find(p => pronta(p) && TIPOS[p.tipo].oficio && !TIPOS[p.tipo].bicho && !p.operador && p.nivel < 3);
   if (parada) return leva(mostra({ peca: parada }), livres().length ? `${TIPOS[parada.tipo].nome} está sem ninguém: ${dedo ? 'toque aqui e ponha um morador' : 'arraste um morador até ela'}.` : `${TIPOS[parada.tipo].nome} está sem ninguém, e não há morador livre: erga uma Casa (grupo Povoado).`);
   if (!tem('casa')) return 'Erga uma Casa (grupo Povoado): com vaga e comida, chega mais gente.';
@@ -13627,11 +13803,11 @@ function dica() {
     if (semInsumo.length) return leva(mostra({ peca: armaria }), `O rei espera ${quantia(deArma.item, deArma.quantidade)}, e a armaria parou: não há ${lista(semInsumo.map(i => TEXTO_DO_ITEM[i].nome))} no estoque.`);
   }
   if (armaria && !capitulos.martelou && impedeMartelar(armaria) === '' && Math.floor(performance.now() / 20000) % 2 === 0) return leva(mostra({ peca: armaria }), `A brasa da Armaria pegou: ${dedo ? 'toque aqui e bata' : 'selecione-a e bata'} ${TEXTO_DO_ITEM[armaria.receita].m ? 'o próximo' : 'a próxima'} ${TEXTO_DO_ITEM[armaria.receita].nome} você mesmo.`);   // reveza com o passo seguinte: bater é convite, não obrigação
-  if (!tem('mina')) return 'Abra uma Mina de ferro (grupo Extração) numa jazida, as pedras com veios ruivos: é o ferro das lanças.';
+  if (!tem('mina')) return 'Abra uma Mina de ferro (grupo Extração) nas pedras de veios ruivos: é o ferro das lanças.';
   if (!tem('forja')) return 'Erga uma Forja (grupo Forja): o minério vira barra, e com barra a armaria faz lanças.';
   const gasta = pecas.find(p => p.ferramenta !== undefined && p.ferramenta <= 0);
   if (gasta && estoque.barra === 0) return leva(mostra({ peca: gasta }), `A ferramenta do ${TIPOS[gasta.tipo].nome.toLowerCase()} gastou e ele rende menos: falta 1 barra no estoque.`);
-  if (nivelVila >= 2 && !tem('quartel') && !guerra) return 'Os bandidos já sabem do vilarejo: erga um Quartel (grupo Defesa) e arme soldados com o que a armaria fizer.';
+  if (nivelVila >= 2 && !tem('quartel') && !guerra) return 'Os bandidos já sabem do vilarejo: erga um Quartel (grupo Defesa) e arme soldados.';
   const promovivel = soldados().find(m => promocoesPendentes(m) > 0);
   if (promovivel) return leva(mostra({ morador: promovivel }), `${promovivel.nome} ganhou uma promoção: toque ${dedo ? 'aqui' : 'nele'} para escolher.`);
   // o que não é obrigação reveza com a meta (25 s cada), para não esconder para sempre o que vem depois
@@ -13843,7 +14019,7 @@ function notaDaQualidade(n) {
 
 function linhaDeGente(m) {
   const o = oficioDe(m), divisas = m.soldado && !m.soldado.milicia ? '›'.repeat(Math.min(3, Math.floor(m.nivel.lutar / 3))) : '';
-  const estado = m.desiste >= 50 ? ' · pensando em ir embora' : m.fome >= FOME_DE_FAMINTO ? ' · faminto' : m.fome > 0 ? ' · com fome' : m.animo <= 30 ? ' · abatido' : m.animo >= 75 ? ' · animado' : '';
+  const estado = m.fraco ? ' · no fim da vida' : m.desiste >= 50 ? ' · pensando em ir embora' : m.fome >= FOME_DE_FAMINTO ? ' · faminto' : m.fome > 0 ? ' · com fome' : m.animo <= 30 ? ' · abatido' : m.animo >= 75 ? ' · animado' : '';
   return `<button class="linha-gente${m.fome > 0 || m.animo <= 30 ? ' faminto' : ''}${selecao && selecao.morador === m ? ' escolhida' : ''}" data-morador="${m.id}">` +
     `${figuraDeGente(m)}<b>${m.titulo ? '★ ' : ''}${m.nome}${m.id === herdeiro ? ' (herdeiro)' : ''}</b><small>${ocupacaoDe(m)}${estado}</small>` +
     `<span class="nivel"><span class="divisas">${divisas}</span> ${NOME_DO_OFICIO[o]} <b>${nivelEfetivo(m, o)}</b>${promocoesPendentes(m) > 0 ? ' ▲' : ''}</span></button>`;
@@ -13891,8 +14067,8 @@ function htmlDaEntrega(c) {
   const nota = falta ? `<p class="falta">Entregando agora, ${falta === 1 ? 'falta 1' : `faltam ${falta}`} para o que você prometeu a ${nomeDaAldeia(apelo.aldeia)}.</p>` : '';
   if (!peso) return nota + `<div class="pe-do-cartao">${prazo}<button class="botao ouro" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}">Entregar</button></div>`;
   return nota + `<div class="pe-do-cartao">${prazo}<span class="nota">${p1(bandoAVista(), 'bandido vem', 'bandidos vêm')} aí e ${quemDefende() ? `há ${quemDefende()} na defesa` : 'não há defesa'}.</span></div>` +
-    `<div class="fileira"><button class="botao duplo tom" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}"><span>Entregar ao rei</span><span>−${peso} de apoio</span></button>` +
-    `<button class="botao duplo ouro" data-acao="guardar-povo" data-id="${c.id}" title="O pedido acaba ali, sem prêmio e sem multa, e as armas ficam"><span>Guardar para o povo</span><span>+${peso} de apoio${finais.independente ? '' : `, −${FAVOR_DE_GUARDAR} de favor`}</span></button></div>`;
+    `<div class="fileira"><button class="botao duplo tom" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}"><span>Entregar ao rei</span><span>−${peso} apoio</span></button>` +
+    `<button class="botao duplo ouro" data-acao="guardar-povo" data-id="${c.id}" title="O pedido acaba ali, sem prêmio e sem multa, e as armas ficam"><span>Guardar para o povo</span><span>+${peso} apoio${finais.independente ? '' : `, −${FAVOR_DE_GUARDAR} favor`}</span></button></div>`;
 }
 
 // A promessa feita a uma aldeia: ocupa um cartão como o dos pedidos do rei, mas quem busca são eles.
@@ -13990,14 +14166,14 @@ function numerosDoNegocio(f) {
 // ---------- aba Gente ----------
 
 function htmlDaGente() {
-  const ordem = m => (m.trabalho ? { peca: 1, rota: 2, soldado: 3, caravana: 4, expedicao: 4, servico: 4 }[m.trabalho.tipo] : 0);
+  const ordem = m => (m.trabalho ? { peca: 1, aprende: 1.5, rota: 2, soldado: 3, caravana: 4, expedicao: 4, servico: 4 }[m.trabalho.tipo] : 0);
   const gente = moradores.slice().sort((a, b) => ordem(a) - ordem(b)), n = livres().length;
   let h = travas().map(([, texto, rotulo, alvo]) => `<div class="cartao aviso"><p>${texto}</p>${rotulo && alvo !== 'gente' ? `<button class="botao" data-acao="ir-aba" data-valor="${alvo}">${rotulo}</button>` : ''}</div>`).join('');
   h += htmlDaProfissaoDeCarregador();
   h += `<h4>Trazer gente</h4><div class="fileira">` +
-    OFICIOS.map(o => `<button class="botao duplo" data-acao="mestre" data-oficio="${o}" title="Um mestre de ${NOME_DO_OFICIO[o]} (nível 6) vem morar aqui, se houver vaga"><span>Mestre de ${NOME_DO_OFICIO[o]}</span>${custoHtml({ ouro: CUSTO_DO_MESTRE })}</button>`).join('') +
+    OFICIOS.map(o => `<button class="botao duplo" data-acao="mestre" data-oficio="${o}" title="Um mestre de ${NOME_DO_OFICIO[o]} (nível 6) já de cabelo branco, vem morar aqui, se houver vaga"><span>Mestre de ${NOME_DO_OFICIO[o]}</span>${custoHtml({ ouro: custoDoMestre() })}</button>`).join('') +
     `<button class="botao duplo" data-acao="diaristas" title="Dois trabalhadores de fora por ${DIAS_DO_CONTRATO} dias (cada estação é um dia; ao todo, ${emTempo(TICKS_DO_CONTRATO)}). Não precisam de casa, mas comem."><span>Dois contratados por ${DIAS_DO_CONTRATO} dias</span>${custoHtml({ ouro: CUSTO_DOS_DIARISTAS })}</button></div>` +
-    `<p class="nota">O mestre vem morar aqui, se houver vaga. Contratado não precisa de casa, mas come.</p>`;
+    `<p class="nota">O mestre vem morar aqui, se houver vaga. Sabe muito, mas não é moço: ponha um aprendiz com ele. Contratado não precisa de casa, mas come.</p>`;
   h += `<h4>Moradores<small>${residentes().length} de ${vagas()} vagas · ${n === 1 ? '1 livre' : n + ' livres'}</small></h4>` + gente.map(linhaDeGente).join('');
   return h;
 }
@@ -14017,7 +14193,7 @@ function htmlDoReino() {
     h += `<h4>Três saídas para deixar de servir</h4>` +
       `<div class="cartao"><h5>Guerra de independência</h5><ul class="lista-checada"><li data-campo="reqVila">Ser pelo menos uma Vila</li><li data-campo="reqSoldados"></li><li data-campo="reqApoio">Apoio do povo em 60 ou mais</li></ul>` +
       `<button class="botao perigo" data-acao="declarar" data-campo="declarar">Declarar independência</button>` +
-      `<p>O reino corta os pedidos e manda três ondas de tropas (5, 8 e 12 soldados).</p></div>` +
+      `<p data-campo="ondasDoRei"></p></div>` +
       `<div class="cartao"><h5>Carta de foral</h5><ul class="lista-checada"><li data-campo="foralVila">Ser pelo menos uma Vila</li><li data-campo="foralFavor">Favor do rei em 60 ou mais</li><li data-campo="foralOuro"></li></ul>` +
       `<button class="botao" data-acao="foral" data-campo="foral">Comprar a liberdade</button></div>` +
       `<div class="cartao"><h5>Liga das aldeias</h5><ul class="lista-checada"><li data-campo="ligaVila">Ser pelo menos uma Vila</li><li data-campo="ligaAldeias"></li></ul>` +
@@ -14043,14 +14219,15 @@ function numerosDoReino(f) {
   escreve(f.reqSoldados, `Ter 6 soldados (há ${soldados().length})`);
   f.reqSoldados.classList.toggle('feito', soldados().length >= 6);
   f.reqApoio.classList.toggle('feito', apoio >= 60);
+  escreve(f.ondasDoRei, `O reino corta os pedidos e manda três ondas de tropas, do tamanho do povoado: hoje, ${tropaDaOnda(1)}, ${tropaDaOnda(2)} e ${tropaDaOnda(3)} soldados.`);
   f.declarar.disabled = !podeDeclarar();
   escreve(f.declarar, confirmando('declarar') ? 'Toque de novo para confirmar' : 'Declarar independência');
   f.foralVila.classList.toggle('feito', vila);
   f.foralFavor.classList.toggle('feito', favor >= 60);
-  escreve(f.foralOuro, `Ter ${PRECO_DO_FORAL} de ouro (há ${ouro})`);
-  f.foralOuro.classList.toggle('feito', ouro >= PRECO_DO_FORAL);
+  escreve(f.foralOuro, `Ter ${precoDoForal()} de ouro (há ${ouro})`);
+  f.foralOuro.classList.toggle('feito', ouro >= precoDoForal());
   f.foral.disabled = !podeComprarForal();
-  escreve(f.foral, confirmando('foral') ? 'Toque de novo para confirmar' : `Comprar a liberdade por ${PRECO_DO_FORAL}`);
+  escreve(f.foral, confirmando('foral') ? 'Toque de novo para confirmar' : `Comprar a liberdade por ${precoDoForal()}`);
   f.ligaVila.classList.toggle('feito', vila);
   escreve(f.ligaAldeias, `Ter as ${mundo.aldeias.length} aldeias como aliadas (há ${aliadas().length})`);
   f.ligaAldeias.classList.toggle('feito', aliadas().length === mundo.aldeias.length);
@@ -14329,7 +14506,7 @@ $('quadro').addEventListener('click', ev => {
   } else if (acao === 'emprestimo') pedeEmprestimo(Number(d.valor));
   else if (acao === 'pagar-emprestimo') { if (!pagaEmprestimo() && emprestimo) avisa(`Falta ouro: a dívida é de ${emprestimo.deve}.`, 'ruim'); }
   else if (acao === 'politica') { if (POLITICAS[d.nome]) definePolitica(d.nome, d.valor); }
-  else if (acao === 'mestre') { if (!chamaMestre(d.oficio)) avisa(ouro < CUSTO_DO_MESTRE ? `Um mestre custa ${CUSTO_DO_MESTRE} de ouro.` : 'Não há vaga: erga uma casa.', 'ruim'); }
+  else if (acao === 'mestre') { if (!chamaMestre(d.oficio)) avisa(ouro < custoDoMestre() ? `Um mestre custa ${custoDoMestre()} de ouro.` : 'Não há vaga: erga uma casa.', 'ruim'); }
   else if (acao === 'diaristas') { if (contrataDiaristas()) avisa(`Dois contratados chegaram: ficam ${DIAS_DO_CONTRATO} dias.`, 'bom'); else avisa(`Os dois contratados custam ${CUSTO_DOS_DIARISTAS} de ouro pela semana.`, 'ruim'); }
   else if (acao === 'estudar') { if (!estuda(d.id)) avisa(faltaPara(ESTUDOS[d.id].custo), 'ruim'); }
   else if (acao === 'declarar') { if (confirmaNoQuadro('declarar')) declaraIndependencia(); }
@@ -14416,7 +14593,7 @@ function trancaDaReceita(p, r) {
 function htmlDaArmaria(p) {
   const t = TIPOS[p.tipo];
   const doRei = receitaDoPedido(p) === p.receita && p.receita !== p.padrao;   // a bigorna está com um pedido do rei, não com a escolha do jogador
-  let h = `<div class="bloco"><button class="botao tom largo" data-acao="bigorna" data-campo="bater">${icone('bigorna')}<span>${ITENS[p.receita].forjado ? rotuloDoGolpe(p.receita) : 'Bater você mesmo'}</span></button><p class="nota" data-campo="baterNota"></p></div>` +
+  let h = `<div class="bloco"><button class="botao tom largo" data-acao="bigorna" data-campo="bater">${icone('bigorna')}<span>${ITENS[p.receita].forjado ? rotuloDoGolpe(p.receita) : 'Bater você mesmo'}</span></button><p class="nota" data-campo="baterNota"></p></div>` + htmlDoAprendiz(p) +
     `<div class="bloco"><h4>O que forjar</h4>` +
     (doRei ? `<p class="nota do-rei">${icone('coroa')}<span>Na bigorna: <b>${TEXTO_DO_ITEM[p.receita].nome}</b>, ${deQuemEOPedido(p.receita)}. Depois a armaria volta a fazer ${TEXTO_DO_ITEM[p.padrao].nome}.</span></p>` : '');
   for (const r in t.receitas) {
@@ -14434,6 +14611,23 @@ function htmlDaArmaria(p) {
     : afiaveis.length ? `<div class="fileira">` + afiaveis.map(i => `<button class="botao pequeno" data-acao="afiar" data-item="${i}" title="Pega a pior do arsenal e devolve um grau acima">${imgItem(i)}${custoHtml(custoDeAfiar(graus[i][0] > 0 ? 0 : 1))}</button>`).join('') + `</div>`
     : `<p class="nota">Não há no arsenal peça comum ou boa para afiar.</p>`) + `</div>`;
   return h;
+}
+
+// Quem aprende na armaria, logo abaixo de quem forja.
+function htmlDoAprendiz(p) {
+  const a = aprendizDe(p), m = p.operador, melhor = a || !m ? null : melhorAprendiz();
+  const nota = !a ? (m && ehVelho(m) ? `${m.nome} já tem ${idadeDe(m)} anos: é hora de passar o ofício.` : 'Aprende vendo fazer e assume a bigorna se ela ficar vazia.')
+    : !m ? 'Sem ferreiro, não há com quem aprender.' : a.nivel.forjar >= m.nivel.forjar ? `Já sabe tanto quanto ${m.nome}.`
+    : m.lendario ? 'Aprende três vezes mais depressa com um lendário.' : ehMestre(m, 'forjar') ? 'Aprende duas vezes mais depressa com um mestre.' : `Aprende com cada peça que ${m.nome} faz.`;
+  return `<div class="bloco"><h4>Aprendiz</h4>` + (a
+    ? `<div class="rota-linha">${figuraDeGente(a)}<span class="duas"><b>${a.nome}</b><small>${NOME_DO_OFICIO.forjar} ${nivelEfetivo(a, 'forjar')} · ${idadeDe(a)} anos</small></span><button class="botao pequeno quieto" data-acao="tirar-aprendiz" aria-label="Tirar ${a.nome} daqui">Tirar</button></div>`
+    : `<button class="botao largo" data-acao="por-aprendiz"${melhor ? '' : ' disabled'}>${melhor ? `Pôr ${melhor.nome} para aprender` : m ? 'Não há morador livre para aprender' : 'Falta um ferreiro para ensinar'}</button>`) +
+    `<p class="nota">${nota}</p></div>`;
+}
+
+function assinaturaDoAprendiz(p) {
+  const a = aprendizDe(p), melhor = a ? null : melhorAprendiz();
+  return `${a ? a.id + '/' + a.nivel.forjar : melhor ? '-' + melhor.id : 0}/${p.operador ? `${idadeDe(p.operador)}${p.operador.lendario}` : ''}`;
 }
 
 function rotuloDoCandidato(p) {
@@ -14497,7 +14691,7 @@ function htmlDaPeca(p) {
   } else {
     const sozinha = !p.operador && p.nivel >= 3 && ehProdutora(p.tipo);
     h += `<div class="bloco"><h4>${tituloDoOperador(p, p.tipo === 'torre' ? 'Vigia' : t.bicho ? 'Tratador' : t.lavoura ? 'Lavrador' : 'Quem opera')}</h4>` + (p.operador
-      ? `<div class="rota-linha">${figuraDeGente(p.operador)}<span class="duas"><b>${p.operador.nome}</b><small>${NOME_DO_OFICIO[t.oficio]} ${nivelEfetivo(p.operador, t.oficio)}${ehMestre(p.operador, t.oficio) ? ' · mestre' : ''}</small></span>` +
+      ? `<div class="rota-linha">${figuraDeGente(p.operador)}<span class="duas"><b>${p.operador.nome}</b><small>${t.receitas && p.operador.lendario ? 'lendário' : `${NOME_DO_OFICIO[t.oficio]} ${nivelEfetivo(p.operador, t.oficio)}${ehMestre(p.operador, t.oficio) ? ' · mestre' : ''}`} · ${idadeDe(p.operador)} anos</small></span>` +
         `<button class="botao pequeno" data-acao="trocar-operador">Trocar</button><button class="botao pequeno quieto" data-acao="tirar-operador" aria-label="Tirar ${p.operador.nome} daqui">Tirar</button></div>`
       : `<p class="nota">${notaSemOperador(p) ? notaSemOperador(p) : sozinha ? 'Ninguém: no nível 3 a peça trabalha sozinha, pela metade do ritmo.' : p.tipo === 'torre' ? 'Ninguém: sem vigia a torre não atira.' : t.bicho ? 'Ninguém, e tudo bem: os bichos se viram e o que eles dão vai aos poucos para o depósito. Com tratador, sai mais depressa e segue pela rota.' : t.lavoura ? (temCeifeira(p) ? 'Ninguém: a planta cresce pela metade, e quem colhe e semeia é a ceifeira.' : 'Ninguém: a planta cresce pela metade e só a sua mão colhe.') : 'Ninguém: a peça fica parada.'}</p><button class="botao ${t.bicho ? '' : 'ouro '}largo" data-acao="trocar-operador"${candidatoPara(p) ? '' : ' disabled'}>${rotuloDoCandidato(p)}</button>`) + `</div>`;
     if (semSaida) h += transporteHtml;
@@ -14565,12 +14759,12 @@ function htmlDaPeca(p) {
 
 function htmlDoMorador(m) {
   const traco = TEXTO_DO_TRACO[m.traco], fora = m.trabalho && AUSENCIAS.includes(m.trabalho.tipo), s = m.soldado;
-  let h = topoDoPainel(nomeCompleto(m), `<span class="nota">${traco ? `${traco[0]}: ${traco[1]}` : 'Sem traço marcante'}${m.id === herdeiro ? ' · herdeiro do povoado' : ''}${m.temporario ? ` · contratado: vai embora em ${p1(Math.max(1, Math.ceil((m.temporario - tempo) / TICKS_DA_ESTACAO)), 'dia', 'dias')}` : ''}</span>`, figuraDeGente(m)) +
+  let h = topoDoPainel(nomeCompleto(m), `<span class="nota">${traco ? `${traco[0]}: ${traco[1]}` : 'Sem traço marcante'}${m.id === herdeiro ? ' · herdeiro do povoado' : ''} · ${idadeDe(m)} anos${m.fraco ? ', no fim da vida' : ehVelho(m) ? ', mãos cansadas' : ''}${m.temporario ? ` · contratado: vai embora em ${p1(Math.max(1, Math.ceil((m.temporario - tempo) / TICKS_DA_ESTACAO)), 'dia', 'dias')}` : ''}</span>`, figuraDeGente(m)) +
     `<div class="bloco">${dado('Ocupação', ocupacaoDe(m))}<div class="estado alerta" data-campo="fome" hidden></div>` +
     `${dado('Ânimo', '', 'animo')}<div class="medidor"><div data-campo="animoBarra"></div></div>` +
     `${dado('Lealdade', '', 'lealdade')}<div class="medidor"><div data-campo="lealdadeBarra" style="background: var(--azul)"></div></div>` +
     `${dado('Cansaço', '', 'cansaco')}<div class="medidor"><div data-campo="cansacoBarra" style="background: var(--alerta)"></div></div></div><div class="bloco">`;
-  for (const o of OFICIOS) h += `${dado(maiuscula(NOME_DO_OFICIO[o]) + (ehMestre(m, o) ? ' (mestre)' : ''), '', 'nivel-' + o)}<div class="medidor"><div data-campo="xp-${o}" style="background: var(--ouro)"></div></div>`;
+  for (const o of OFICIOS) h += `${dado(maiuscula(NOME_DO_OFICIO[o]) + (o === 'forjar' && m.lendario ? ' (lendário)' : ehMestre(m, o) ? ' (mestre)' : ''), '', 'nivel-' + o)}<div class="medidor"><div data-campo="xp-${o}" style="background: var(--ouro)"></div></div>`;
   h += `<div class="linha-opcao"><span>Prefere trabalhar em</span><div class="segmento quebra">` +
     [['', 'Qualquer']].concat(OFICIOS.map(o => [o, maiuscula(NOME_DO_OFICIO[o])])).map(([o, rotulo]) => `<button class="botao pequeno${m.prefere === o ? ' ativo' : ''}" data-acao="prefere" data-valor="${o}">${rotulo}</button>`).join('') + `</div></div>`;
   const feitosDele = [m.conta.produzidos ? `${m.conta.produzidos} produzidos` : '', m.conta.entregas ? `${m.conta.entregas} entregas` : '', m.conta.forjados ? `${m.conta.forjados} forjados` : '', m.conta.obras ? `${m.conta.obras} obras-primas` : '', m.conta.abates ? `${m.conta.abates} abates` : '', m.conta.batalhas ? `${m.conta.batalhas} batalhas` : ''].filter(Boolean);
@@ -14651,10 +14845,10 @@ function atualizaPainel() {
   const p = selecao.peca, m = selecao.morador, cel = selecao.celula, setor = selecao.setor;
   let assinatura;
   if (p) {
-    assinatura = `p${pecas.indexOf(p)}:${p.nivel}:${p.planta}:${p.obra > 0}:${!!p.reforma}${!!p.semGente}:${p.receita}/${p.padrao}:${p.material}:${!!p.servico}:${p.manter}:${p.operador ? p.operador.id + '/' + nivelEfetivo(p.operador, TIPOS[p.tipo].oficio) : TIPOS[p.tipo].oficio && pronta(p) ? rotuloDoCandidato(p) : 0}:${nivelVila}:` +
+    assinatura = `p${pecas.indexOf(p)}:${p.tipo === 'armaria' ? assinaturaDoAprendiz(p) : ''}:${p.nivel}:${p.planta}:${p.obra > 0}:${!!p.reforma}${!!p.semGente}:${p.receita}/${p.padrao}:${p.material}:${!!p.servico}:${p.manter}:${p.operador ? p.operador.id + '/' + nivelEfetivo(p.operador, TIPOS[p.tipo].oficio) : TIPOS[p.tipo].oficio && pronta(p) ? rotuloDoCandidato(p) : 0}:${nivelVila}:` +
       `${descobertas.aco}${descobertas.estrela}:` +
       (p.tipo === 'armazem' ? `${itensVisiveis()}|${frota.carrinho}|${JSON.stringify(frota.reserva)}|${itensDasOficinas()}` : p.tipo === 'quartel' ? tropaDe(p).map(x => x.id + ocupacaoDe(x) + x.nivel.lutar) + '|' + pecas.some(q => q.tipo === 'estabulo' && pronta(q)) : TIPOS[p.tipo].receitas ? `${Object.values(maestria)}|${Object.keys(graus).map(i => graus[i][0] + graus[i][1] > 0)}` : '') + (p.talhoes ? ':' + assinaturaDaRoca(p) : '') + (PAINEL_DO_CAMPO[p.tipo] && PAINEL_DO_CAMPO[p.tipo].assinatura ? ':' + PAINEL_DO_CAMPO[p.tipo].assinatura(p) : '');
-  } else if (m) assinatura = `m${m.id}:${ocupacaoDe(m)}:${m.prefere}:${m.titulo}:${m.ramo}:${m.vantagens}:${m.feitos}:${opcoesDePromocao(m)}:${herdeiro === m.id}:${OFICIOS.map(o => ehMestre(m, o))}:` +
+  } else if (m) assinatura = `m${m.id}:${idadeDe(m)}${m.fraco}${m.lendario}:${ocupacaoDe(m)}:${m.prefere}:${m.titulo}:${m.ramo}:${m.vantagens}:${m.feitos}:${opcoesDePromocao(m)}:${herdeiro === m.id}:${OFICIOS.map(o => ehMestre(m, o))}:` +
     (m.soldado ? `${m.soldado.cota}/${m.soldado.escudo}/${m.soldado.arma ? m.soldado.arma.grau + ':' + (m.soldado.arma.reliquia || 0) + ':' + (m.soldado.arma.obra ? nomeDaObra(obraDe(m.soldado.arma)) + obraDe(m.soldado.arma).ataques : '') + temArmaMelhor(m) : ''}/${m.soldado.postura}` : '') + `:${m.conta.produzidos + m.conta.entregas + m.conta.forjados + m.conta.abates}`;
   else if (cel) assinatura = `c${cel.x},${cel.y}:${terreno[indice(cel.x, cel.y)]}:${sondadas[indice(cel.x, cel.y)]}:${ruinas.length}:${(ruinaEm(cel.x, cel.y) || {}).vasculhada}:${terraNossa(cel.x, cel.y)}`;
   else assinatura = `s${setor}:${terras[setor]}:${terrasCompradas}:${Array.from(sondadas).reduce((a, b) => a + b, 0)}`;
@@ -14783,7 +14977,7 @@ function numerosDaPeca(p) {
 
 // De que tipo de seleção cada botão do painel precisa. Um clique que chega depois de a seleção mudar não age sobre o alvo errado.
 const ALVO_DA_ACAO = {
-  melhorar: 'peca', demolir: 'peca', erguer: 'peca', 'trocar-operador': 'peca', 'tirar-operador': 'peca', receita: 'peca', material: 'peca', afiar: 'peca',
+  melhorar: 'peca', demolir: 'peca', erguer: 'peca', 'trocar-operador': 'peca', 'tirar-operador': 'peca', 'por-aprendiz': 'peca', 'tirar-aprendiz': 'peca', receita: 'peca', material: 'peca', afiar: 'peca',
   talhao: 'peca', cultura: 'peca', colher: 'peca', 'comprar-casal': 'peca', arrancar: 'peca', 'fechar-talhao': 'peca', 'abrir-talhao': 'peca', afagar: 'peca', recolher: 'peca', abater: 'peca',
   experimentar: 'peca', bigorna: 'peca', meta: 'peca', apressar: 'peca', treinar: 'peca', posicionar: 'peca',
   libertar: 'morador', prefere: 'morador', promover: 'morador', postura: 'morador', vestir: 'morador', escudo: 'morador', 'trocar-arma': 'morador', 'nome-da-obra': 'morador', 'dar-tarefa': 'morador',
@@ -14811,6 +15005,8 @@ function acaoDoPainel(acao, botao) {
   else if (acao === 'erguer') { if (p.planta && !ergue(p)) avisa(cabeMaisUma(p.tipo) ? faltaPara(TIPOS[p.tipo].custo, true) : `O povoado comporta ${limiteDePecas()} peças neste nível.`, 'ruim'); }
   else if (acao === 'trocar-operador') trocaOperador(p);
   else if (acao === 'tirar-operador') { if (p.operador) liberta(p.operador); }
+  else if (acao === 'por-aprendiz') { const a = melhorAprendiz(); if (poeAprendiz(p, a)) avisa(`${a.nome} agora aprende com ${p.operador.nome}.`, 'bom'); else avisa('Não há morador livre para aprender.', 'ruim'); }
+  else if (acao === 'tirar-aprendiz') { if (aprendizDe(p)) liberta(aprendizDe(p)); }
   else if (acao === 'receita') escolheReceita(p, d.receita);
   else if (acao === 'material') defineMaterial(p, d.valor);
   else if (acao === 'afiar') { if (!afia(p, d.item)) avisa(!p.operador ? 'Sem ferreiro, nada feito.' : faltaPara(custoDeAfiar(graus[d.item][0] > 0 ? 0 : 1)) || 'A bigorna está ocupada.', 'ruim'); }
@@ -14900,7 +15096,10 @@ function rotuloDoGolpe(item) { return deMadeira(item) ? 'Talhar o arco você mes
 // O que o painel da Armaria diz embaixo do botão.
 function notaDaMartelada(p) {
   const porque = impedeMartelar(p);
-  if (porque === '') return `São ${GOLPES_DA_MARTELADA} golpes, no tempo certo. Acertando, sai no mínimo ${grauDe(p.receita, 1)}, e às vezes obra-prima.`;
+  if (porque === '') {
+    const m = p.operador, em10 = c => Math.min(10, Math.round(10 * c.obraPrima)), so = em10(chancesDeGrau(p.receita, m)), junto = em10(chancesComAMao(p.receita, m, 0.95));
+    return `São ${GOLPES_DA_MARTELADA} golpes. Acertando, sai no mínimo ${grauDe(p.receita, 1)}. Obra-prima, em cada 10: ${m.nome} faz ${so || 'quase nenhuma'}; com os seus golpes, ${junto}.`;
+  }
   if (porque === 'brasa') return `A brasa pega de novo em ${relogio(p.brasa)}. Enquanto isso, o ferreiro segue sozinho.`;
   if (porque === 'flechas') return 'Flecha não tem grau: escolha uma arma para bater você mesmo.';
   if (porque === 'servico') return 'A bigorna está ocupada com uma arma que está sendo melhorada.';
@@ -15273,6 +15472,7 @@ function leEventos() {
     } else if (t === 'profunda') {
       avisa(`A jazida da ${TIPOS[e.peca.tipo].nome.toLowerCase()} acabou por cima. Agora é mina profunda: rende um terço, mas não acaba mais.`);
     } else if (t === 'chegou') {
+      contaCabelosBrancos();
       andancas.set(e.morador, { x: MUNDO_L - 6, y: (ARMAZEM.y + 0.5) * CEL + 4, lado: -1, fase: 0, andando: true, pontos: null, fim: null, visto: performance.now() });   // vem andando pela estrada
       reage(FALAS.novato, 'feliz', 1, e.morador); reage(FALAS.acolhe, 'feliz', 1, null, 2400);
       if (e.recomeco) avisa(`${e.morador.nome} achou o povoado vazio e resolveu ficar. Trouxe um farnel: é um recomeço.`, 'bom');
@@ -15282,6 +15482,7 @@ function leEventos() {
     } else if (t === 'partiu') {
       avisa(e.motivo === 'diaria' ? `${e.nome} terminou a semana de contrato e foi embora.` : e.motivo === 'rei' ? `${e.nome} deixou o povoado.` : e.motivo === 'desgosto' ? `${e.nome} foi embora, sem gostar da vida aqui. Levou até a colher.` : `${e.nome} foi embora do povoado por fome.`, e.motivo === 'diaria' ? '' : 'ruim');
     } else if (t === 'estacao') {
+      contaCabelosBrancos();
       if (e.estacao === 3) alertaFora('Chegou o inverno', 'As fazendas param e o povoado queima lenha a cada refeição.');
       reage(FALAS.estacoes[e.estacao], '', 1);
       avisa(e.estacao === 3 ? 'Chegou o inverno: as fazendas param e o povoado queima lenha a cada refeição.' : e.estacao === 0 ? `Primavera do ano ${ano()}: as fazendas voltam a produzir.` : (e.estacao === 1 ? 'Chegou o verão. O ferreiro pede para trabalhar de madrugada.' : 'Chegou o outono. As folhas caem; os impostos, nunca.'));
@@ -15322,6 +15523,21 @@ function leEventos() {
     } else if (t === 'caiu') {
       reage([`Descansa em paz, ${e.nome}.`, `Vai fazer falta, ${e.nome}.`, `Guardem o lugar de ${e.nome} na mesa.`], 'triste', 1);
       avisa(`${e.nome} caiu ${e.milicia ? 'na milícia, defendendo o Centro' : 'em combate'}. O nome está no memorial.`, 'ruim');
+    } else if (t === 'envelheceu') {
+      contaCabelosBrancos();
+      if (e.morador.trabalho) avisa(`${e.morador.nome} fez ${IDADE_DE_VELHO} anos. Rende um pouco menos, mas o que sabe continua igual.`);
+    } else if (t === 'fraquejou') {
+      const p = e.morador.trabalho && e.morador.trabalho.tipo === 'peca' && e.morador.trabalho.peca.tipo === 'armaria' ? e.morador.trabalho.peca : null;
+      reage(FALAS.fraquejou, 'triste', 1, e.morador);
+      avisa(`${e.morador.nome}, aos ${idadeDe(e.morador)} anos, sente que este é o último verão.` + (p && !aprendizDe(p) ? ' Ponha um aprendiz na armaria.' : ''), 'ruim');
+    } else if (t === 'lendario') {
+      reage(FALAS.lendario, 'feliz', 2);
+      celebra('Um ferreiro lendário', `${e.morador.nome} fez ${e.morador.conta.obras} obras-primas. Dessa bigorna não sai mais peça comum, e quem aprende ali aprende três vezes mais depressa.`);
+    } else if (t === 'morreu-de-velho') {
+      reage([`Descansa, ${e.nome}.`, `${e.nome} viveu bem.`, `Guardem o lugar de ${e.nome} na mesa.`], 'triste', 2);
+      const herda = e.herda ? ` ${e.herda.nome} pegou o martelo${e.licao ? ` e, com a última lição, chegou ao nível ${e.herda.nivel.forjar}` : ''}.` : '';
+      if (e.mestre) celebra(e.lendario ? 'O lendário se foi' : 'Um mestre se foi', `${e.nome} morreu de velho, aos ${e.idade} anos: mestre de ${NOME_DO_OFICIO[e.mestre]}.${herda || ' Não deixou aprendiz.'}`);
+      else avisa(`${e.nome} morreu de velho, aos ${e.idade} anos.${herda}`);
     } else if (t === 'fim-do-ataque') {
       if (e.venceu) { festaAte = performance.now() + 45000; reage(FALAS.vitoria, 'feliz', 3); } else reage(FALAS.derrota, 'triste', 2);
       const dasObras = obrasQueSeguraram.splice(0);
@@ -15883,6 +16099,8 @@ const FALAS = {
   // o povo reage ao que acontece
   armasFora: ['Foram-se as lanças. E os bandidos vêm.', 'O rei fica armado. E nós?', 'Alguém me empresta um garfo de feno?'],
   guardou: ['Essas ficam conosco!', 'Hoje eu durmo.', 'Assim, sim!', 'O rei que espere.'],
+  fraquejou: ['Já vi muita neve cair aqui.', 'Quem fica com o meu martelo?', 'O corpo pede banco, não bigorna.'],
+  lendario: ['Essa vão contar nas aldeias!', 'Eu vi aquela arma nascer!', 'O rei vai querer o nome.'],
   faltou: ['Eles contavam com a gente.', 'Não gosto de olhar para aquela estrada.'],
   ouro: ['Ouro! Eu ouvi ouro!', 'O rei pagou! Anotem a data.', 'Hoje tem sopa com dois nabos!', 'Somos ricos! Por uns minutos.'],
   multa: ['Multa? Eu nem estava aqui.', 'O rei cobra até atraso de nabo.'],
@@ -16716,7 +16934,7 @@ function desenhaEntidades(c, agora, vista) {
   carregadoresEmCena(poeGente, visivel);
   // Quem está livre (ergue uma obra ou passeia) aparece onde o corpo está. Antes do primeiro passo das regras, com a capa
   // na frente e o povoado ao fundo, ninguém tem corpo ainda: o povo espera no chão batido do Centro.
-  const soltos = moradores.filter(m => !m.soldado && (m.trabalho === null || m.obra));
+  const soltos = moradores.filter(m => !m.soldado && (m.trabalho === null || m.trabalho.tipo === 'aprende' || m.obra));
   gentePeloCorpo(soltos, poeGente);
   const bx = (ARMAZEM.x + 0.5) * CEL, by = (ARMAZEM.y + 1) * CEL;
   soltos.filter(m => !m.corpo).forEach((m, k) => {
@@ -16774,7 +16992,7 @@ function desenhaEntidades(c, agora, vista) {
     else if (m.carregador) desenhaCarregador(c, m);
     else if (m.operador) desenhaTrabalhador(c, m.x + tremor, m.yy, m.ativo ? 1 : ladoDaConversa(m.operador, m.x) || olharParado(m.operador.id), 0, false, null, TUNICAS[m.operador.id % TUNICAS.length], m.operador.id, m.ativo && !pausado ? batida(agora / 900 + m.operador.id * 0.37) : undefined);
     else if (m.obreiro) desenhaTrabalhador(c, m.x, m.y, m.lado, 0, false, null, TUNICAS[m.obreiro.id % TUNICAS.length], m.obreiro.id, pausado ? undefined : batida(agora / 700 + m.obreiro.id * 0.37), true);
-    else if (m.ocioso) desenhaTrabalhador(c, m.x + tremor, m.y, ladoDaConversa(m.ocioso, m.x) || olharParado(m.ocioso.id), 0, false, null, m.cor, m.ocioso.id);
+    else if (m.ocioso) desenhaTrabalhador(c, m.x + tremor, m.y, m.ocioso.trabalho ? -1 : ladoDaConversa(m.ocioso, m.x) || olharParado(m.ocioso.id), 0, false, null, m.cor, m.ocioso.id);
     else if (m.andarilho) desenhaTrabalhador(c, m.x, m.y, m.lado, m.fase, !pausado && !m.parado, m.carga || null, m.cor, m.andarilho.id);
     else if (m.ave) desenhaGalinha(c, m.x, m.y, galinha.lado, galinha.fase, galinha.andando, galinha.andando || Math.sin(agora / 1900) < 0.1 ? 0 : Math.max(0, Math.sin(agora / 130)));
     else if (m.combatente) desenhaCombatente(c, m.combatente, m.x, m.y, agora, batalha);
@@ -19850,6 +20068,7 @@ function travas() {
   if (paradas.length) l.push(['obra', `${p1(paradas.length, 'obra anda', 'obras andam')} devagar (${unicos(paradas)}): não há morador livre para erguer. Casa nova traz gente.`, 'Ver a gente', 'gente']);
   const vazias = pecas.filter(p => pronta(p) && TIPOS[p.tipo].oficio && !TIPOS[p.tipo].bicho && !p.operador && p.nivel < 3);
   if (vazias.length) l.push(['vaga', `${p1(vazias.length, 'peça está', 'peças estão')} sem ninguém (${unicos(vazias)}): o primeiro morador livre assume. Casa nova traz gente.`, 'Ver a gente', 'gente']);
+  for (const p of pecas) if (p.tipo === 'armaria' && p.operador && p.operador.fraco && !aprendizDe(p)) l.push(['aprendiz', `${p.operador.nome}, da armaria, está no fim da vida e não tem aprendiz. O que sabe vai embora com o inverno.`, '', '']);
   const cheias = pecas.filter(p => pronta(p) && p.operador && motivoDeParar(p) === 'saida');
   if (cheias.length) l.push(['saida', `${p1(cheias.length, 'peça parou', 'peças pararam')} com a saída cheia (${unicos(cheias)}): falta carregador.`, 'Carregadores', 'gente']);
   if (ocupado() >= capacidade()) l.push(['cheio', 'O estoque está cheio, e quem produz para: venda, entregue um pedido ou erga um Armazém.', 'Abrir o Mercado', 'mercado']);
@@ -19929,7 +20148,7 @@ function htmlDasLeis() {
   const niveisDeCasa = pecas.reduce((n, p) => n + (p.tipo === 'casa' && pronta(p) ? p.nivel : 0), 0), comSinal = n => (n > 0 ? '+' : '') + n;
   const emNumero = {
     ritmo: v => RITMOS[v].producao === 1 && !RITMOS[v].animo ? 'nem ganha nem perde' : `produção ${comSinal(Math.round((RITMOS[v].producao - 1) * 100))}%, ânimo ${comSinal(RITMOS[v].animo)}`,
-    imposto: v => !IMPOSTOS[v].taxa ? `ânimo ${comSinal(IMPOSTOS[v].animo)}` : `${comVirgula(IMPOSTOS[v].taxa * niveisDeCasa)} de ouro a cada ${emTempo(MINUTO)}, ânimo ${comSinal(IMPOSTOS[v].animo)}`,
+    imposto: v => !IMPOSTOS[v].taxa ? `ânimo ${comSinal(IMPOSTOS[v].animo)}` : `${Math.round(IMPOSTOS[v].taxa * niveisDeCasa)} de ouro a cada ${emTempo(MINUTO)}, ânimo ${comSinal(IMPOSTOS[v].animo)}`,
   };
   let h = '';
   for (const nome in POLITICAS) {
@@ -20131,6 +20350,7 @@ function cronica() {
   const comMarca = moradores.filter(m => peso(m) > 0).sort((a, b) => peso(b) - peso(a) || a.chegou - b.chegou || a.id - b.id), semMarca = moradores.length - comMarca.length;
   for (const m of comMarca.slice(0, 16)) {
     const partes = [], c = m.conta;
+    if (m.lendario) partes.push('ferreiro lendário');
     if (m.soldado && !m.soldado.milicia) partes.push(NOME_DA_CLASSE[m.soldado.classe].toLowerCase() + (c.batalhas === 0 ? ' que ainda não viu batalha' : ` de ${c.batalhas} ${c.batalhas === 1 ? 'batalha' : 'batalhas'}` + (c.abates ? ` e ${c.abates} ${c.abates === 1 ? 'abate' : 'abates'}` : '')));
     if (c.forjados) partes.push(`forjou ${c.forjados} ${c.forjados === 1 ? 'peça' : 'peças'}` + (c.obras ? `, ${c.obras} ${c.obras === 1 ? 'obra-prima' : 'obras-primas'}` : ''));
     if (c.produzidos > c.forjados) partes.push(`produziu ${c.produzidos - c.forjados} ${c.produzidos - c.forjados === 1 ? 'unidade' : 'unidades'}`);
@@ -20140,7 +20360,7 @@ function cronica() {
   for (const o of obrasPrimas.filter(x => x.ataques || x.abates).sort((a, b) => b.ataques - a.ataques || b.abates - a.abates).slice(0, 4)) linhas.push(`<b>${nomeDaObra(o)}</b>. ${historiaDaObra(o)}`);   // as armas que viram batalha
   for (const nome of memorial) {
     const l = lapides[nome];
-    linhas.push(`<b>${nome}${l && l.titulo ? ', ' + l.titulo : ''}</b> caiu ${l && l.longe ? 'longe de casa' : 'defendendo o povoado'}` + (l ? ` no ano ${l.ano}` : '') + (l && l.abates ? `, depois de ${l.abates} ${l.abates === 1 ? 'abate' : 'abates'}` : '') + '.');
+    linhas.push(`<b>${nome}${l && l.titulo ? ', ' + l.titulo : ''}</b> ${l && l.velho ? `morreu de velho, aos ${l.idade} anos,` : `caiu ${l && l.longe ? 'longe de casa' : 'defendendo o povoado'}`}` + (l ? ` no ano ${l.ano}` : '') + (l && l.abates ? `, depois de ${l.abates} ${l.abates === 1 ? 'abate' : 'abates'}` : '') + '.');
   }
   const outros = semMarca + Math.max(0, comMarca.length - 16);
   if (outros > 0) linhas.push(linhas.length ? `E mais ${outros} ${outros === 1 ? 'morador, que também fez' : 'moradores, que também fizeram'} a sua parte.` : `${outros} ${outros === 1 ? 'morador começa' : 'moradores começam'} agora a escrever a história do povoado.`);
