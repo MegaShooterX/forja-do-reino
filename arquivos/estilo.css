@@ -264,7 +264,7 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .sol.lua::-webkit-slider-thumb { background: radial-gradient(circle at 30% 34%, #1b2150 34%, #e9edff 36%); box-shadow: 0 0 26px rgba(170, 190, 255, 0.6); }
 .sol.lua::-moz-range-thumb { background: radial-gradient(circle at 30% 34%, #1b2150 34%, #e9edff 36%); box-shadow: 0 0 26px rgba(170, 190, 255, 0.6); }
 .horas .legenda { min-height: 3.1em; margin-top: 6px; text-align: center; font: 600 clamp(17px, 2vw, 21px)/1.45 var(--titulo); color: var(--texto); }
-@media (max-width: 760px) { .vistas { aspect-ratio: 4 / 5; } }
+@media (max-width: 760px) { .vistas { aspect-ratio: 4 / 5; } .janela .ano { left: 8px; right: 8px; top: 8px; gap: 5px; } .janela .ano .botao { flex: 1 1 auto; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 15px; } }
 
 /* ---------- os quatro fins: cartas que viram ---------- */
 .fins .cartas { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; perspective: 1400px; }

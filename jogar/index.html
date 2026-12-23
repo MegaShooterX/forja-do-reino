@@ -967,7 +967,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 16:36)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 18:19)</p>
   </div>
 </div>
 
@@ -8670,8 +8670,13 @@ function desenhaSerraria(c, nivel) {
 // A casa conta a história do povoado pelo material: nasce choupana de palha (uma oca), vira casa de tábua, depois de
 // tijolo e, por fim, de pedra aparelhada, bem acabada. Cada nível é um desenho próprio, não a mesma casa enfeitada.
 // Para a fileira não sair toda igual, cada casa fica com um de quatro jeitos pelo lugar em que está: virada para um lado
-// ou para o outro, com uma coisa ou outra encostada na parede. Só isso: o material é o do nível.
-const JEITOS_DE_CASA = [{}, { espelha: true, encosto: 'lenha' }, { encosto: 'barril' }, { espelha: true, encosto: 'vaso' }];
+// ou para o outro, com uma coisa ou outra encostada na parede e com a sua telha (cada forno queima de um tom). O material é o do nível.
+const JEITOS_DE_CASA = [
+  { palha: '#cfa650', telha: ['#b5533c', '#cf6a4e', '#8f3f2e'], ardosia: ['#5f6f82', '#7486a0', '#46546a'], parede: '#b9664a', tabua: '#b48853' },
+  { espelha: true, encosto: 'lenha', palha: '#b8954f', telha: ['#8d5a3c', '#a9714c', '#69402a'], ardosia: ['#5d6b62', '#76877b', '#46534b'], parede: '#c07f5a', tabua: '#a57c52' },
+  { encosto: 'barril', palha: '#d8b560', telha: ['#b97836', '#d6954a', '#8c5524'], ardosia: ['#6d6672', '#867e8d', '#504a57'], parede: '#ab5f4b', tabua: '#c29a66' },
+  { espelha: true, encosto: 'vaso', palha: '#c39a4a', telha: ['#8f4541', '#aa5a53', '#6b302f'], ardosia: ['#556f86', '#6c89a3', '#3f5468'], parede: '#bb7450', tabua: '#9f7450' },
+];
 
 // O que fica encostado na parede, do lado direito (ou do esquerdo, na casa espelhada).
 function desenhaEncostoDaCasa(c, qual) {
@@ -8713,9 +8718,9 @@ function desenhaOca(c) {
 }
 
 // Nível 2: casa de tábua. Paredes de tábua deitada, esteios nos cantos, porta de tábuas com travessa, palha no telhado.
-function desenhaCasaDeTabua(c) {
+function desenhaCasaDeTabua(c, j) {
   caixa(c, 8.5, -45, 5.5, 11, 1); pinta(c, '#a89682'); caixa(c, 7.7, -47, 7.1, 3, 1); pinta(c, '#6f665e');   // chaminé de barro, baixa
-  caixa(c, -17, -22, 34, 22, 1.5); pinta(c, '#b48853');
+  caixa(c, -17, -22, 34, 22, 1.5); pinta(c, j.tabua);
   c.beginPath(); for (const y of [-17.6, -13.2, -8.8, -4.4]) { c.moveTo(-17, y); c.lineTo(17, y); } risca(c, 'rgba(60, 36, 16, 0.42)', 0.9);
   c.beginPath(); for (const [x, y] of [[-10, -19.8], [5, -15.4], [-12.5, -11], [10, -6.6], [-8, -2.2], [12, -19.8]]) { c.moveTo(x, y - 2.2); c.lineTo(x, y + 2.2); } risca(c, 'rgba(60, 36, 16, 0.32)', 0.7);   // as emendas das tábuas
   for (const x of [-17.6, 15]) { caixa(c, x, -22.4, 2.6, 22.4, 0.6); pinta(c, '#7b5230', TRACO, 0.9); }      // esteios dos cantos
@@ -8729,7 +8734,7 @@ function desenhaCasaDeTabua(c) {
   caixa(c, 8, -18, 5.6, 5.8, 0.8); pinta(c, '#ffd98a', TRACO, 1);
   c.beginPath(); c.moveTo(10.8, -18); c.lineTo(10.8, -12.2); risca(c, TRACO, 0.8);
   const telhado = [[-23, -20.5], [-11, -39], [11, -39], [23, -20.5]];                                          // palha, com a tábua do beiral
-  trilha(c, telhado, true); pinta(c, '#cfa650', null);
+  trilha(c, telhado, true); pinta(c, j.palha, null);
   c.beginPath(); for (let x = -20; x <= 20; x += 4.4) { c.moveTo(x * 0.5, -39); c.lineTo(x * 1.1, -20.5); } risca(c, 'rgba(110, 76, 20, 0.34)', 1);
   trilha(c, telhado, true); risca(c, TRACO, 1.4);
   caixa(c, -12, -41.2, 24, 3.4, 1.7); pinta(c, '#b08a3c', TRACO, 1.1);
@@ -8737,11 +8742,11 @@ function desenhaCasaDeTabua(c) {
 }
 
 // Nível 3: casa de tijolo. Fiadas de tijolo com junta clara, rodapé de pedra, arco na porta, janelas de moldura e telha de barro.
-function desenhaCasaDeTijolo(c) {
+function desenhaCasaDeTijolo(c, j) {
   caixa(c, 7, -53, 7, 17, 1); pinta(c, '#a9573f');                                                             // chaminé de tijolo
   c.beginPath(); for (const y of [-49, -45, -41]) { c.moveTo(7, y); c.lineTo(14, y); } risca(c, 'rgba(240, 220, 190, 0.45)', 0.6);
   caixa(c, 6, -55, 9, 3.4, 1); pinta(c, '#7d3f2e');
-  caixa(c, -18, -25, 36, 25, 1.5); pinta(c, '#b9664a');
+  caixa(c, -18, -25, 36, 25, 1.5); pinta(c, j.parede);
   c.beginPath(); for (let y = -21.4; y < -3.5; y += 3.6) { c.moveTo(-18, y); c.lineTo(18, y); } risca(c, 'rgba(244, 226, 196, 0.5)', 0.7);          // as fiadas
   c.beginPath(); for (let y = -25, k = 0; y < -3.5; y += 3.6, k++) for (let x = -18 + (k % 2 ? 3 : 6); x < 18; x += 6) { c.moveTo(x, y); c.lineTo(x, y + 3.6); } risca(c, 'rgba(244, 226, 196, 0.36)', 0.6);   // as juntas, desencontradas
   caixa(c, -18.6, -3.6, 37.2, 3.6, 0.8); pinta(c, '#9c9186', TRACO, 0.9);                                       // rodapé de pedra
@@ -8757,17 +8762,17 @@ function desenhaCasaDeTijolo(c) {
     c.fillStyle = '#e9667a'; for (const dx of [0.8, 2.8, 4.8]) { bola(c, x + dx, -15.4, 1.1); c.fill(); }
   }
   const telhado = [[-24, -23], [-12, -45], [12, -45], [24, -23]];                                               // telha de barro
-  trilha(c, telhado, true); pinta(c, '#b5533c', null);
-  trilha(c, [[-24, -23], [-12, -45], [0, -45], [0, -23]], true); pinta(c, '#cf6a4e', null);
+  trilha(c, telhado, true); pinta(c, j.telha[0], null);
+  trilha(c, [[-24, -23], [-12, -45], [0, -45], [0, -23]], true); pinta(c, j.telha[1], null);
   c.beginPath(); for (const f of [0.25, 0.5, 0.75]) { c.moveTo(-24 + 12 * f, -23 - 22 * f); c.lineTo(24 - 12 * f, -23 - 22 * f); } risca(c, 'rgba(90, 30, 20, 0.38)', 0.9);
   c.beginPath(); for (let x = -19; x <= 19; x += 4.6) { c.moveTo(x, -24); c.lineTo(x * 0.56, -44); } risca(c, 'rgba(90, 30, 20, 0.2)', 0.8);
   trilha(c, telhado, true); risca(c, TRACO, 1.4);
-  caixa(c, -13, -47.2, 26, 3.6, 1.8); pinta(c, '#8f3f2e', TRACO, 1.1);
+  caixa(c, -13, -47.2, 26, 3.6, 1.8); pinta(c, j.telha[2], TRACO, 1.1);
 }
 
 // Nível 4: casa de pedra aparelhada, de dois andares. Blocos bem assentados, cunhais, cornija, porta com bandeira de
 // vidro, venezianas, lanterna e telhado de ardósia com água-furtada.
-function desenhaCasaDePedra(c) {
+function desenhaCasaDePedra(c, j) {
   caixa(c, 9.5, -52.4, 6.6, 15, 1); pinta(c, '#bdb6a8'); caixa(c, 8.6, -54.2, 8.4, 3.2, 1); pinta(c, '#8d867a');   // chaminé de pedra
   caixa(c, -19, -28, 38, 28, 1.5); pinta(c, '#e0d8c4');
   c.beginPath(); for (let y = -23.4; y < 0; y += 4.6) { c.moveTo(-19, y); c.lineTo(19, y); } risca(c, 'rgba(96, 84, 60, 0.3)', 0.7);                  // as fiadas de bloco
@@ -8796,29 +8801,29 @@ function desenhaCasaDePedra(c) {
   }
   c.beginPath(); c.moveTo(-7.4, -12.4); c.lineTo(-7.4, -9.4); risca(c, TRACO, 1); caixa(c, -8.6, -9.6, 2.4, 3, 0.6); pinta(c, '#ffe9a8', TRACO, 0.7);   // a lanterna ao lado da porta
   const telhado = [[-24, -26.5], [-13, -46], [13, -46], [24, -26.5]];                                           // ardósia
-  trilha(c, telhado, true); pinta(c, '#5f6f82', null);
-  trilha(c, [[-24, -26.5], [-13, -46], [0, -46], [0, -26.5]], true); pinta(c, '#7486a0', null);
+  trilha(c, telhado, true); pinta(c, j.ardosia[0], null);
+  trilha(c, [[-24, -26.5], [-13, -46], [0, -46], [0, -26.5]], true); pinta(c, j.ardosia[1], null);
   c.beginPath(); for (const f of [0.25, 0.5, 0.75]) { c.moveTo(-24 + 11 * f, -26.5 - 19.5 * f); c.lineTo(24 - 11 * f, -26.5 - 19.5 * f); } risca(c, 'rgba(24, 30, 44, 0.4)', 0.9);
   c.beginPath(); for (let x = -19; x <= 19; x += 3.8) { c.moveTo(x, -27.5); c.lineTo(x * 0.6, -45); } risca(c, 'rgba(24, 30, 44, 0.2)', 0.7);
   trilha(c, telhado, true); risca(c, TRACO, 1.4);
-  caixa(c, -14, -48, 28, 3.6, 1.8); pinta(c, '#46546a', TRACO, 1.1);
+  caixa(c, -14, -48, 28, 3.6, 1.8); pinta(c, j.ardosia[2], TRACO, 1.1);
   caixa(c, -3.4, -37.4, 6.8, 7, 0.6); pinta(c, '#e0d8c4', TRACO, 0.9);                                          // a água-furtada
   caixa(c, -1.8, -35.8, 3.6, 4, 0.4); pinta(c, '#ffd98a', TRACO, 0.7);
-  trilha(c, [[-5, -37], [0, -42.4], [5, -37]], true); pinta(c, '#46546a', TRACO, 1);
+  trilha(c, [[-5, -37], [0, -42.4], [5, -37]], true); pinta(c, j.ardosia[2], TRACO, 1);
 }
 
 function desenhaCasa(c, nivel, jeito) {
   const j = jeito || JEITOS_DE_CASA[0];
   c.save();
   if (j.espelha) c.scale(-1, 1);                                        // a chaminé (e o que está encostado) do outro lado
-  if (nivel <= 1) desenhaOca(c); else if (nivel === 2) desenhaCasaDeTabua(c); else if (nivel === 3) desenhaCasaDeTijolo(c); else desenhaCasaDePedra(c);
+  if (nivel <= 1) desenhaOca(c); else if (nivel === 2) desenhaCasaDeTabua(c, j); else if (nivel === 3) desenhaCasaDeTijolo(c, j); else desenhaCasaDePedra(c, j);
   if (j.encosto) desenhaEncostoDaCasa(c, j.encosto);
   c.restore();
   desenhaEstrelas(c, nivel, nivel >= 4 ? -58 : -55);
 }
 
 // O desenho de uma casa do mapa: o do nível dela, no jeito que o lugar lhe deu.
-function jeitoDaCasa(p) { return (p.x * 5 + p.y * 3 + (semente >>> 0) % 4) % JEITOS_DE_CASA.length; }
+function jeitoDaCasa(p) { return ((p.x >> 1) + (p.x & 1) * 2 + p.y * 3 + (semente >>> 0) % 4) % JEITOS_DE_CASA.length; }   // casas vizinhas, com ou sem uma célula no meio, saem diferentes
 function desenhoDaCasa(p) {
   const jeitos = desenhos.casasDeCadaJeito;
   return (jeitos && jeitos[jeitoDaCasa(p)][p.nivel - 1]) || desenhos.casa[p.nivel - 1];
@@ -9274,6 +9279,7 @@ function preparaDesenhos() {
   desenhosDaMesa(niveis);
   desenhosDoSitio(niveis);
   desenhosDoMato();
+  desenhosDasEstacoes();
   for (const item in ITENS) desenhos.item[item] = fazDesenho(16, 16, 8, 8, c => desenhaItem(c, 0, 0, item, 1.4));
 }
 
@@ -9284,7 +9290,7 @@ const sorteadorDaCelula = (cx, cy) => sorteador((semente ^ 0x51F15E) + Math.imul
 function poeArvore(rnd, x, y, escala, celula) {
   const pinheiro = rnd() < 0.3;
   const lista = pinheiro ? desenhos.pinheiro : desenhos.carvalho;
-  enfeites.push({ desenho: lista[Math.floor(rnd() * lista.length)], x, y, escala: escala * PROPORCAO.arvore, sombra: pinheiro ? 10 : 14, celula });
+  enfeites.push({ desenho: lista[Math.floor(rnd() * lista.length)], x, y, escala: escala * PROPORCAO.arvore, sombra: pinheiro ? 10 : 14, celula, arvore: true, pinheiro, sorte: Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 });
 }
 // As árvores de uma célula do mapa: uma grande e, em metade das vezes, uma menor ao lado.
 function arvoresDaCelula(rnd, cx, cy) {
@@ -9407,13 +9413,22 @@ function preparaChao() {
   const soloEm = (x, y) => { const cx = Math.floor(x / CEL), cy = Math.floor(y / CEL); return dentro(cx, cy) ? terreno[indice(cx, cy)] : GRAMA; };
   const ponto = () => [rnd() * larguraTotal - MARGEM, rnd() * alturaTotal - MARGEM];
 
-  c.fillStyle = '#7db35b';
+  c.fillStyle = '#76a857';
   c.fillRect(-MARGEM, -MARGEM, larguraTotal, alturaTotal);
-  for (let i = 0; i < 300; i++) {                                       // manchas claras e escuras na grama
-    const [x, y] = ponto(), r = 50 + rnd() * 130, tom = rnd() < 0.5 ? '178, 218, 112' : '72, 138, 70';
+  const mancha = (x, y, r, tom, alfa) => {
     const g = c.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(${tom}, 0.22)`); g.addColorStop(1, `rgba(${tom}, 0)`);
+    g.addColorStop(0, `rgba(${tom}, ${alfa})`); g.addColorStop(0.55, `rgba(${tom}, ${alfa * 0.55})`); g.addColorStop(1, `rgba(${tom}, 0)`);
     c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  };
+  for (let i = 0; i < 300; i++) {                                       // a grama não é de uma cor só: campo claro, baixada escura, capim seco
+    const [x, y] = ponto(), r = 50 + rnd() * 130, sorte = rnd();
+    mancha(x, y, r, sorte < 0.42 ? '168, 206, 104' : sorte < 0.8 ? '58, 118, 66' : '196, 184, 98', sorte < 0.8 ? 0.27 : 0.2);
+  }
+  for (let i = 0; i < 520; i++) {                                       // e malhas pequenas, para o olho não achar chão liso
+    const [x, y] = ponto(), r = 9 + rnd() * 20;
+    c.save(); c.translate(x, y); c.scale(1, 0.5); c.translate(-x, -y);
+    mancha(x, y, r, rnd() < 0.5 ? '176, 212, 112' : '54, 112, 60', 0.3);
+    c.restore();
   }
 
   tracaAgua(c, 6); c.fillStyle = '#d9c88f'; c.fill();                   // areia, água, fundo e brilhos
@@ -9429,15 +9444,24 @@ function preparaChao() {
   c.restore();
 
   const ye = (ARMAZEM.y + 0.5) * CEL, xe = (ARMAZEM.x + 0.5) * CEL;    // estrada do armazém até sair do mapa
-  for (const [largura, cor] of [[34, '#9c7d4c'], [29, '#c9a76d'], [20, '#d6b77f']]) {
-    c.beginPath(); c.moveTo(xe, ye); c.lineTo(MUNDO_L + MARGEM, ye); risca(c, cor, largura);
+  const beirada = (x, k) => Math.sin(x * 0.061 + k * 2.1) * 1.5 + Math.sin(x * 0.17 + k * 5.3) * 0.9 + Math.sin(x * 0.43 + k) * 0.5;   // a beira da estrada é comida pelo capim, não cortada a régua
+  for (const [meia, cor] of [[19.5, 'rgba(96, 82, 42, 0.16)'], [17, 'rgba(120, 92, 50, 0.62)'], [14.6, '#c5a269'], [10, '#d0af76']]) {
+    c.beginPath(); c.moveTo(xe, ye - meia);
+    for (let x = xe; x <= MUNDO_L + MARGEM; x += 7) c.lineTo(x, ye - meia + beirada(x, 0));
+    for (let x = MUNDO_L + MARGEM; x >= xe; x -= 7) c.lineTo(x, ye + meia + beirada(x, 1));
+    c.closePath(); c.fillStyle = cor; c.fill();
   }
-  for (const dy of [-6.5, 6.5]) { c.beginPath(); c.moveTo(xe + 26, ye + dy); c.lineTo(MUNDO_L + MARGEM, ye + dy); risca(c, 'rgba(120, 90, 50, 0.4)', 1.6); }
+  for (const dy of [-6.5, 6.5]) {                                       // os sulcos das rodas, que somem e voltam
+    for (let x = xe + 26; x < MUNDO_L + MARGEM; x += 30) { c.beginPath(); c.moveTo(x, ye + dy + beirada(x, dy) * 0.5); c.lineTo(x + 30, ye + dy + beirada(x + 30, dy) * 0.5); risca(c, `rgba(120, 90, 50, ${0.16 + rnd() * 0.3})`, 1.7); }
+  }
   for (let i = 0; i < 90; i++) {
     const x = xe + 20 + rnd() * (MUNDO_L + MARGEM - xe - 20), y = ye + (rnd() - 0.5) * 24;
     oval(c, x, y, 1.4 + rnd() * 1.6, 1 + rnd()); c.fillStyle = rnd() < 0.5 ? '#b08f5c' : '#e3cb99'; c.fill();
   }
-  oval(c, xe, ye + 6, 46, 32); c.fillStyle = 'rgba(201, 167, 109, 0.75)'; c.fill();   // chão batido em volta do armazém
+  for (let k = 0; k < 46; k++) {                                        // chão batido em volta do armazém, sem beira marcada
+    const a = rnd() * 6.2832, d = Math.sqrt(rnd());
+    mancha(xe + Math.cos(a) * 38 * d, ye + 8 + Math.sin(a) * 25 * d, 14 + rnd() * 14, '196, 162, 106', 0.36);
+  }
 
   for (let cy = 0; cy < ALTURA; cy++) {
     for (let cx = 0; cx < LARGURA; cx++) {
@@ -9498,6 +9522,7 @@ function preparaMundo() {
   preparaDesenhos();
   preparaEnfeites();
   preparaChao();
+  esqueceEstacoes();
 }
 
 // ============================================================
@@ -9612,11 +9637,15 @@ function desenhaPalicada(c, lados) {
     const alto = y - 23 - (k % 2) * 3;
     trilha(c, [[x - 4, y], [x - 4, alto], [x, alto - 6], [x + 4, alto], [x + 4, y]], true); pinta(c, cor || (k % 2 ? '#8b5e3c' : '#9a6a3c'), TRACO, 1.1);
   };
-  // vista de ponta, a fileira tem corpo: duas estacas por vez, a do lado da luz mais clara, e uma travessa a cada par
-  const par = (y, k) => {
-    estaca(4.5, y - 3, k + 1, k % 2 ? '#7a5031' : '#83583a');
-    estaca(-4, y, k, k % 2 ? '#9a6a3c' : '#a87644');
-    c.beginPath(); c.moveTo(-8, y - 10); c.lineTo(0, y - 10); risca(c, 'rgba(50, 32, 16, 0.5)', 1.6);
+  // Vista de ponta, a fileira é uma estaca atrás da outra: de cada uma se vê a ponta e um palmo do corpo, e só a última
+  // aparece inteira. Uma estaca de lado pega a luz; o outro lado dela fica na sombra.
+  const deponta = (y, k) => {
+    const x = (k % 2 ? 0.7 : -0.7), alto = y - 21 - (k % 3) * 1.4, cor = ['#9a6a3c', '#8b5e3c', '#a87644'][k % 3];
+    trilha(c, [[x - 5, y], [x - 5, alto], [x, alto - 7], [x + 5, alto], [x + 5, y]], true); pinta(c, cor, null);
+    trilha(c, [[x + 1, y], [x + 1, alto - 5.6], [x + 5, alto], [x + 5, y]], true); c.fillStyle = 'rgba(40, 22, 10, 0.34)'; c.fill();
+    if (k % 2) { caixa(c, x - 6.4, y - 15, 12.8, 3.6, 1.2); pinta(c, '#5d4326', TRACO, 0.8); }                             // a amarra, estaca sim, estaca não
+    c.beginPath(); c.moveTo(x - 2.8, alto + 0.6); c.lineTo(x - 0.3, alto - 3.6); risca(c, 'rgba(255, 226, 170, 0.5)', 1.2);
+    trilha(c, [[x - 5, y], [x - 5, alto], [x, alto - 7], [x + 5, alto], [x + 5, y]], true); risca(c, TRACO, 1.15);
   };
   const travessas = (x0, x1) => {
     if (x1 <= x0) return;
@@ -9624,31 +9653,44 @@ function desenhaPalicada(c, lados) {
     risca(c, 'rgba(50, 32, 16, 0.6)', 1.8);
   };
   const soEmPe = (lados.n || lados.s) && !lados.l && !lados.o, x0 = lados.o || !(lados.n || lados.s || lados.l) ? 0 : 3, x1 = lados.l || !(lados.n || lados.s || lados.o) ? 6 : 3;
-  if (lados.n) for (let k = lados.n === 'portao' ? 2 : 0; k < 3; k++) par(-43 + k * 12, k);   // junto do portão, a cerca deixa ver o poste dele
+  if (lados.n) for (let k = lados.n === 'portao' ? 1 : 0; k < 3; k++) deponta(-40 + k * 12, k);   // junto do portão, a cerca deixa ver o poste dele
   if (!soEmPe) { for (let k = x0; k < x1; k++) estaca(-20 + k * 8, MEIO_DA_CERCA, k); travessas(-24 + x0 * 8, -24 + x1 * 8); }
-  if (lados.s || soEmPe) for (let k = 0; k < (lados.s ? 2 : 1); k++) par(-7 + k * 12, k + 1);
+  if (soEmPe && !lados.n) deponta(-16, 2);                              // a ponta de cima da fileira
+  if (lados.s || soEmPe) deponta(-4, 3);
 }
 
-// O portão no meio de uma cerca em pé, como o da estrada do rei: visto de ponta, com um poste de cada lado da passagem.
-// Aberto (quando a gente do povoado passa), a folha encosta no poste do fundo.
+// O portão no meio de uma cerca em pé, como o da estrada do rei: visto de ponta, com um mourão de cada lado da passagem, a
+// viga que os amarra por cima e a flâmula do povoado. Aberto (quando a gente do povoado passa), as folhas giram para dentro.
 function desenhaPortaoDeLado(c, aberto) {
-  const poste = y => {
-    caixa(c, -7, y - 50, 14, 50, 1.6); pinta(c, '#7b5230', TRACO, 1.4);
-    c.beginPath(); c.moveTo(-2.4, y - 46); c.lineTo(-2.4, y - 3); c.moveTo(2.6, y - 46); c.lineTo(2.6, y - 3); risca(c, 'rgba(50, 32, 16, 0.35)', 1);
-    c.beginPath(); c.moveTo(-7, y - 12); c.lineTo(7, y - 12); c.moveTo(-7, y - 38); c.lineTo(7, y - 38); risca(c, '#4c4034', 2.2);
-    trilha(c, [[-10, y - 50], [0, y - 60], [10, y - 50]], true); pinta(c, '#b5372e', TRACO, 1.3);
+  const mourao = y => {
+    caixa(c, -6.5, y - 44, 13, 44, 1.6); pinta(c, '#8b5e3c', null);
+    c.fillStyle = 'rgba(40, 22, 10, 0.32)'; c.fillRect(1.5, y - 43, 4.6, 42.4);
+    c.beginPath(); c.moveTo(-3.6, y - 40); c.lineTo(-3.6, y - 3); risca(c, 'rgba(255, 226, 170, 0.28)', 1.2);
+    caixa(c, -6.5, y - 44, 13, 44, 1.6); risca(c, TRACO, 1.3);
+    for (const alto of [10, 33]) { caixa(c, -7.3, y - alto - 1.6, 14.6, 3.4, 0.8); pinta(c, '#59503f', TRACO, 0.9); }   // cintas de ferro
+    trilha(c, [[-7.6, y - 43], [0, y - 53], [7.6, y - 43]], true); pinta(c, '#6f665e', null);                                // a ponta forrada de ferro
+    trilha(c, [[0, y - 53], [7.6, y - 43], [1, y - 43]], true); c.fillStyle = 'rgba(20, 14, 10, 0.35)'; c.fill();
+    trilha(c, [[-7.6, y - 43], [0, y - 53], [7.6, y - 43]], true); risca(c, TRACO, 1.2);
   };
-  const ferro = pontos => { trilha(c, pontos); risca(c, '#4c4034', 2.2); };
-  poste(-41);
-  if (aberto) {
-    caixa(c, -35, -75, 28, 34, 1); pinta(c, '#a87644', TRACO, 1.2);
-    c.beginPath(); for (const x of [-29.4, -23.8, -18.2, -12.6]) { c.moveTo(x, -75); c.lineTo(x, -41); } risca(c, 'rgba(50, 32, 16, 0.4)', 1);
-    ferro([[-35, -67], [-7, -67]]); ferro([[-35, -49], [-7, -49]]);
-  } else {
-    caixa(c, -4.5, -76, 9, 70, 1); pinta(c, '#a87644', TRACO, 1.2);
-    c.beginPath(); for (let y = -68; y < -8; y += 7) { c.moveTo(-4.5, y); c.lineTo(4.5, y); } risca(c, 'rgba(50, 32, 16, 0.4)', 1);
+  // uma folha aberta: gira no mourão e vem para o lado de cá, encurtada pela distância
+  const folha = (y, desce) => {
+    const quina = [[-5, y - 34], [-23, y - 34 + desce], [-23, y - 3 + desce], [-5, y - 3]];
+    trilha(c, quina, true); pinta(c, '#a87644', TRACO, 1.2);
+    c.beginPath(); for (const f of [0.25, 0.5, 0.75]) { c.moveTo(-5 - 18 * f, y - 34 + desce * f); c.lineTo(-5 - 18 * f, y - 3 + desce * f); } risca(c, 'rgba(50, 32, 16, 0.42)', 1);
+    for (const alto of [27, 9]) { c.beginPath(); c.moveTo(-5, y - alto); c.lineTo(-22, y - alto + desce); risca(c, '#4c4034', 2); }
+  };
+  mourao(-40);
+  if (aberto) folha(-40, 9);
+  else {
+    caixa(c, -3.6, -72, 7.2, 68, 1); pinta(c, '#a87644', null);                                                              // as duas folhas fechadas, vistas de ponta
+    c.fillStyle = 'rgba(40, 22, 10, 0.3)'; c.fillRect(0.6, -71, 2.8, 66);
+    c.beginPath(); for (let y = -64; y < -8; y += 8) { c.moveTo(-3.6, y); c.lineTo(3.6, y); } risca(c, 'rgba(50, 32, 16, 0.45)', 1);
+    caixa(c, -3.6, -72, 7.2, 68, 1); risca(c, TRACO, 1.2);
   }
-  poste(-2);
+  if (aberto) folha(-3, -7);
+  caixa(c, -3, -86, 6, 44, 1); pinta(c, '#7b5230', TRACO, 1.2);                                                              // a viga por cima da passagem
+  mourao(-2);
+  desenhaBandeirola(c, 0, -91, '#b5372e');
 }
 
 function desenhaPortao(c, aberto) {
@@ -11262,11 +11304,12 @@ function desenhosDoMato() {
 function matoDoMapa() {
   const m = desenhos.mato, NA_GRAMA = [GRAMA], NO_BOSQUE = [ARVORE, TOCO];
   const MIUDOS = [].concat(m.capim, m.espiga, m.flores, m.cogumelo, m.samambaia, m.baixa);   // o que de longe não se vê
+  const SO_NO_VERDE = [].concat(m.capim, m.espiga, m.flores, m.cogumelo, m.samambaia, m.muda);   // o que a neve cobre
   for (let cy = -1; cy <= ALTURA; cy++) {
     for (let cx = -1; cx <= LARGURA; cx++) {
       const rnd = sorteador((semente ^ 0x3A7011) + Math.imul(cy + 3, 15485863) + Math.imul(cx + 3, 32452843));
       const x0 = cx * CEL, y0 = cy * CEL, um = lista => lista[Math.floor(rnd() * lista.length)];
-      const poe = (desenho, x, y, escala, celula, solos) => enfeites.push({ desenho, x, y, escala, sombra: 0, celula: -1, mato: celula, solos, miudo: MIUDOS.includes(desenho) });
+      const poe = (desenho, x, y, escala, celula, solos) => enfeites.push({ desenho, x, y, escala, sombra: 0, celula: -1, mato: celula, solos, miudo: MIUDOS.includes(desenho), soNoVerde: SO_NO_VERDE.includes(desenho) });
       if (!dentro(cx, cy)) {                              // a beira da floresta de fora ganha moita no pé
         if (cy === ARMAZEM.y && cx >= LARGURA) continue;
         if (rnd() < 0.35) poe(um(m.moita), x0 + 6 + rnd() * 36, y0 + 16 + rnd() * 28, 0.9 + rnd() * 0.35, -1, null);
@@ -11323,6 +11366,9 @@ function chaoDoMato(c) {
         const g = c.createRadialGradient(x, y + 6, 4, x, y + 6, 34);
         g.addColorStop(0, 'rgba(38, 74, 40, 0.34)'); g.addColorStop(1, 'rgba(38, 74, 40, 0)');
         c.fillStyle = g; c.fillRect(x - 36, y - 30, 72, 72);
+        const mata = c.createRadialGradient(x, y + 4, 10, x, y + 4, 66);   // o chão da mata é escuro e terroso: de árvore em árvore, forma a sombra do bosque
+        mata.addColorStop(0, 'rgba(58, 78, 38, 0.24)'); mata.addColorStop(1, 'rgba(58, 78, 38, 0)');
+        c.fillStyle = mata; c.fillRect(x - 68, y - 64, 136, 136);
         for (let k = 0; k < 5; k++) {                     // folhas caídas
           oval(c, x + (rnd() - 0.5) * 40, y + 4 + (rnd() - 0.5) * 36, 1.7, 1); c.fillStyle = rnd() < 0.5 ? 'rgba(176, 128, 58, 0.55)' : 'rgba(120, 92, 44, 0.5)'; c.fill();
         }
@@ -11375,6 +11421,305 @@ function desenhaGalpao(c, nivel) {
   if (nivel >= 2) { caixa(c, -4, topo + 9, 8, 6, 1); pinta(c, '#3a2a1b'); }
   if (nivel >= 3) desenhaBandeirola(c, 0, topo, '#c8473c');
   estrelasAoLado(c, nivel, topo - 5);
+}
+// ============================================================
+// ARTE, oitava parte: as estações na paisagem (flor, folha seca, neve), o vento e a sombra das nuvens
+// ============================================================
+
+// Onde o ano está, de 0 (começo da primavera) a 4 (fim do inverno): 2,5 é o meio do outono.
+function horaDoAno() { return (tempo % (4 * TICKS_DA_ESTACAO)) / TICKS_DA_ESTACAO; }
+function rampaSuave(v, de, ate) { const f = Math.max(0, Math.min(1, (v - de) / (ate - de))); return f * f * (3 - 2 * f); }
+// O quanto de cada estação já se vê, de 0 a 1. A mudança é aos poucos: a neve chega nos primeiros dias do inverno e só
+// derrete depois da noite dele (cada estação tem uma noite só, e a de neve é a mais bonita do ano). A roça se descobre
+// antes, no degelo, quando volta a aceitar semente. A folha começa a virar no fim do verão.
+function quantoDeNeve() { const h = horaDoAno(); return rampaSuave(h, 3, 3.08) * (1 - rampaSuave(h, 3.89, 3.99)); }
+function quantoDeOutono() { const h = horaDoAno(); return rampaSuave(h, 1.92, 2.25) * (1 - rampaSuave(h, 3, 3.1)); }
+
+// ---------- as árvores de cada estação ----------
+
+const TONS_DA_PRIMAVERA = [['#4a8f3f', '#68b04c', '#a3d86c'], ['#46874f', '#62a85d', '#97d083'], ['#68933c', '#88b34a', '#bfdc72']];
+const TONS_DO_OUTONO = [['#a9532a', '#cf7434', '#eda552'], ['#9a3f2c', '#bf5a3a', '#e38a58'], ['#a87a26', '#cfa038', '#efcd6a'], ['#b5652a', '#dc8c3a', '#f4bd62'], ['#7d8238', '#a3a54a', '#ccc872']];
+const TONS_DA_FLOR = [['#c77f9a', '#eaa9c0', '#fbdde6'], ['#cbbfae', '#efe6da', '#fffaf2']];
+
+// Folhas no chão, em volta do tronco.
+function folhasNoPe(c, tons, rnd) {
+  for (let k = 0; k < 15; k++) {
+    const a = rnd() * 6.2832, d = 0.35 + rnd() * 0.65;
+    oval(c, Math.cos(a) * 20 * d, -0.6 + Math.sin(a) * 3.6 * d, 1.7, 0.95); c.fillStyle = tons[Math.floor(rnd() * 3)]; c.fill();
+  }
+}
+
+// O carvalho no inverno perde a folha: ficam o tronco, os galhos abertos e a neve assentada neles.
+function desenhaCarvalhoSeco(c, rnd) {
+  const galhos = [];
+  const cresce = (x, y, rumo, tam, grossura, volta) => {
+    const nx = x + Math.cos(rumo) * tam, ny = y + Math.sin(rumo) * tam;
+    galhos.push([x, y, nx, ny, grossura]);
+    if (volta <= 0) return;
+    const abre = 0.4 + rnd() * 0.26;
+    cresce(nx, ny, rumo - abre, tam * (0.7 + rnd() * 0.14), grossura * 0.6, volta - 1);
+    cresce(nx, ny, rumo + abre, tam * (0.7 + rnd() * 0.14), grossura * 0.6, volta - 1);
+  };
+  for (const [rumo, tam] of [[-0.78, 11], [-0.2, 12.5], [0.3, 12], [0.84, 10.5]]) cresce(rumo * 1.6, -11.5, -Math.PI / 2 + rumo + (rnd() - 0.5) * 0.14, tam, 2.5, 2);
+  trilha(c, [[-3.8, 0], [-2.2, -6], [-2.1, -13], [2.1, -13], [2.2, -6], [3.8, 0]], true); pinta(c, '#6f5038');
+  for (const [folga, cor] of [[1.5, TRACO], [0, '#80604a']]) for (const [x0, y0, x1, y1, g] of galhos) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); risca(c, cor, Math.max(0.9, g) + folga); }
+  for (const [x0, y0, x1, y1, g] of galhos) {                           // a neve fica do lado de cima do galho deitado
+    if (Math.abs(x1 - x0) < 2) continue;
+    c.beginPath(); c.moveTo(x0 + (x1 - x0) * 0.25, y0 + (y1 - y0) * 0.25 - g * 0.4 - 0.4); c.lineTo(x1, y1 - g * 0.4 - 0.4); risca(c, '#f1f6fc', 1.1);
+  }
+  for (let k = 0; k < 6; k++) {                                         // e se junta nas forquilhas
+    const g = galhos[Math.floor(rnd() * galhos.length)], r = 1.5 + rnd() * 1.3;
+    oval(c, g[2], g[3] - 0.6, r * 1.25, r * 0.8); c.fillStyle = '#c4d3e6'; c.fill();
+    oval(c, g[2] - 0.3, g[3] - 1.2, r * 1.1, r * 0.62); c.fillStyle = '#f6fafe'; c.fill();
+  }
+  oval(c, 0, -0.4, 8.5, 2.6); c.fillStyle = '#eef4fb'; c.fill();        // o montinho no pé
+}
+
+function desenhaPinheiroNevado(c, tons) {
+  desenhaPinheiro(c, tons);
+  for (const [xe, yb, yt] of [[-13, -6, -25], [-11, -16, -34], [-8, -26, -43]]) {
+    const em = f => [xe * f, yt + (yb - yt) * f];                       // um ponto da beira esquerda da saia, a tal altura
+    const [x1, y1] = em(0.72), [x2, y2] = em(0.12);
+    c.beginPath(); c.moveTo(x2, y2 + 1); c.lineTo(x1 + 1.2, y1);
+    c.quadraticCurveTo(x1 * 0.62, y1 + 2.4, x1 * 0.4, y1 - 3); c.quadraticCurveTo(0, y1 + 3.4, -x1 * 0.4, y1 - 3); c.quadraticCurveTo(-x1 * 0.62, y1 + 2.4, -x1 - 1.2, y1);
+    c.lineTo(-x2, y2 + 1); c.closePath(); c.fillStyle = '#c6d5e8'; c.fill();
+    c.beginPath(); c.moveTo(x2, y2 + 1); c.lineTo(x1 + 1.4, y1 - 0.4);
+    c.quadraticCurveTo(x1 * 0.62, y1 + 0.6, x1 * 0.4, y1 - 4.4); c.quadraticCurveTo(0, y1 + 1, -x1 * 0.3, y1 - 5); c.lineTo(-x2, y2 + 1); c.closePath(); c.fillStyle = '#f5f9fe'; c.fill();
+  }
+}
+
+function desenhosDasEstacoes() {
+  const copa = (tons, extra) => fazDesenho(46, 52, 23, 49, c => { if (extra) extra(c, tons); desenhaCarvalho(c, tons); });
+  const pinho = tons => fazDesenho(32, 50, 16, 47, c => desenhaPinheiro(c, tons));
+  desenhos.arvores = {                                                  // de cada árvore, um desenho por estação: primavera, verão, outono, inverno
+    carvalho: [TONS_DA_PRIMAVERA.map(t => copa(t)), desenhos.carvalho, TONS_DO_OUTONO.map((t, k) => copa(t, (c, tons) => folhasNoPe(c, tons, sorteador(77 + k)))),
+      [11, 29, 53].map(s => fazDesenho(52, 52, 26, 49, c => desenhaCarvalhoSeco(c, sorteador(s))))],
+    pinheiro: [desenhos.pinheiro, desenhos.pinheiro, desenhos.pinheiro, VERDES_PINHEIRO.map(t => fazDesenho(32, 50, 16, 47, c => desenhaPinheiroNevado(c, t)))],
+    florida: TONS_DA_FLOR.map(t => copa(t, (c, tons) => folhasNoPe(c, tons, sorteador(91)))),
+  };
+}
+
+// O desenho de uma árvore agora. Cada uma vira na sua hora ("sorte", de 0 a 1): o bosque muda aos poucos, não de uma vez.
+function arvoreDaVez(e) {
+  const h = horaDoAno(), s = e.sorte, d = desenhos.arvores[e.pinheiro ? 'pinheiro' : 'carvalho'];
+  const q = h >= 3 + s * 0.07 && h < 3.91 + s * 0.08 ? 3 : h >= 1.92 + s * 0.42 && h < 3.9 ? 2 : h < 0.85 + s * 0.3 || h >= 3.9 ? 0 : 1;
+  if (q === 0 && h < 2 && !e.pinheiro && s < 0.17) return desenhos.arvores.florida[Math.floor(s * 200) % 2];
+  return d[q][Math.floor(s * 997) % d[q].length];
+}
+
+// ---------- a neve nos telhados ----------
+
+// A neve assenta em tudo que tem beirada para cima: acha-se, em cada coluna do desenho, onde a tinta começa, e pinta-se
+// dali para baixo, por dentro do contorno. Vale para qualquer peça, cerca, pedra ou moita, sem desenho à parte.
+// Faz-se uma vez por desenho, e poucos por quadro: o primeiro dia de neve não trava a tela.
+let nevesDoQuadro = 0;
+const NEVES_POR_QUADRO = 4;
+function comNeve(d) {
+  if (d.nevada) return d.nevada;
+  if (nevesDoQuadro >= NEVES_POR_QUADRO) return d;
+  nevesDoQuadro++;
+  const l = d.tela.width, a = d.tela.height, tela = document.createElement('canvas');
+  tela.width = l; tela.height = a;
+  const c = tela.getContext('2d');
+  c.drawImage(d.tela, 0, 0);
+  const img = c.getImageData(0, 0, l, a), p = img.data;
+  for (let x = 0; x < l; x++) {
+    const onda = Math.sin(x * 0.19) * 2 + Math.sin(x * 0.071 + 1.3) * 3;
+    for (let y = 0; y < a;) {
+      while (y < a && p[(y * l + x) * 4 + 3] < 170) y++;
+      const topo = y;
+      while (y < a && p[(y * l + x) * 4 + 3] >= 170) y++;
+      const alto = y - topo, m = ((topo + 5) * l + x) * 4, estrela = p[m] > 215 && p[m + 1] > 160 && p[m + 2] < 130;   // a estrela do nível não pega neve
+      if (alto < 12 || estrela) continue;
+      const grossa = Math.min(15 + onda, alto * 0.34);
+      for (let k = 3; k < grossa; k++) {
+        const i = ((topo + k) * l + x) * 4, sombra = k > grossa - 3;
+        p[i] = sombra ? 184 : 242; p[i + 1] = sombra ? 203 : 247; p[i + 2] = sombra ? 226 : 253;
+      }
+      if (alto >= 20) break;                                            // o que está debaixo de telhado fica no seco
+    }
+  }
+  c.putImageData(img, 0, 0);
+  return d.nevada = { tela, silhueta: d.silhueta, ox: d.ox, oy: d.oy, largura: d.largura, altura: d.altura };
+}
+
+// ---------- o chão de cada estação ----------
+
+const ESCALA_DO_MANTO = 0.6;           // a neve é macia: guardada com menos resolução que o chão, ocupa um sexto da memória
+let mantoDeNeve = null, folhasSoltas = null;
+
+// O manto de neve do mapa inteiro. A grama aparece em ralos, a estrada fica pisada, e o que o jogador precisa achar
+// (jazida, água) fica descoberto.
+function fazMantoDeNeve() {
+  const rnd = sorteador(semente ^ 0x51E0E), L = MUNDO_L + 2 * MARGEM, A = MUNDO_A + 2 * MARGEM;
+  const tela = document.createElement('canvas');
+  tela.width = Math.round(L * ESCALA_DO_MANTO); tela.height = Math.round(A * ESCALA_DO_MANTO);
+  const c = tela.getContext('2d');
+  c.scale(ESCALA_DO_MANTO, ESCALA_DO_MANTO); c.translate(MARGEM, MARGEM);
+  const mancha = (x, y, r, cor, alfa) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${cor}, ${alfa})`); g.addColorStop(0.6, `rgba(${cor}, ${alfa * 0.6})`); g.addColorStop(1, `rgba(${cor}, 0)`);
+    c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  };
+  const ponto = () => [rnd() * L - MARGEM, rnd() * A - MARGEM];
+  c.fillStyle = 'rgba(228, 236, 246, 0.94)'; c.fillRect(-MARGEM, -MARGEM, L, A);
+  for (let i = 0; i < 260; i++) { const [x, y] = ponto(); mancha(x, y, 30 + rnd() * 90, rnd() < 0.5 ? '186, 204, 228' : '250, 253, 255', 0.6); }
+  c.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 230; i++) {                                       // a grama que a neve não cobriu, em ilhas de várias bolhas
+    const [x, y] = ponto(), n = 2 + Math.floor(rnd() * 4);
+    for (let k = 0; k < n; k++) mancha(x + (rnd() - 0.5) * 36, y + (rnd() - 0.5) * 16, 6 + rnd() * 11, '0, 0, 0', 0.7);
+  }
+  c.beginPath(); c.moveTo((ARMAZEM.x + 0.5) * CEL, (ARMAZEM.y + 0.5) * CEL); c.lineTo(MUNDO_L + MARGEM, (ARMAZEM.y + 0.5) * CEL);
+  risca(c, 'rgba(0, 0, 0, 0.35)', 30); risca(c, 'rgba(0, 0, 0, 0.6)', 21);
+  mancha((ARMAZEM.x + 0.5) * CEL, (ARMAZEM.y + 0.5) * CEL + 6, 58, '0, 0, 0', 0.9);
+  for (let i = 0; i < terreno.length; i++) {
+    if (terreno[i] !== FERRO && terreno[i] !== CARVAO) continue;
+    const x = (i % LARGURA + 0.5) * CEL, y = (Math.floor(i / LARGURA) + 0.5) * CEL;
+    mancha(x, y, 36, '0, 0, 0', 1); mancha(x, y, 27, '0, 0, 0', 1);
+  }
+  tracaAgua(c, 2); c.fillStyle = '#000'; c.fill();
+  c.globalCompositeOperation = 'source-over';
+  tracaAgua(c, 1); c.fillStyle = 'rgba(214, 230, 243, 0.82)'; c.fill();  // gelo na beira; no meio, a água fria ainda aberta
+  c.globalCompositeOperation = 'destination-out';
+  for (const [folga, tira] of [[-5, 0.4], [-8, 0.45]]) { tracaAgua(c, folga); c.fillStyle = `rgba(0, 0, 0, ${tira})`; c.fill(); }
+  return tela;
+}
+
+// Folhas que o vento espalhou: um ladrilho que se repete pelo mapa.
+function fazFolhasSoltas() {
+  const rnd = sorteador(4177), tela = document.createElement('canvas');
+  tela.width = tela.height = 768;
+  const c = tela.getContext('2d');
+  c.scale(1.5, 1.5);
+  for (let i = 0; i < 150; i++) {
+    const tons = TONS_DO_OUTONO[Math.floor(rnd() * 4)], x = 6 + rnd() * 500, y = 6 + rnd() * 500;
+    c.save(); c.translate(x, y); c.rotate(rnd() * 6.28);
+    c.beginPath(); c.moveTo(-3, 0); c.quadraticCurveTo(0, -2.3, 3, 0); c.quadraticCurveTo(0, 2.3, -3, 0); c.closePath(); c.fillStyle = tons[Math.floor(rnd() * 3)]; c.fill();
+    c.restore();
+  }
+  return tela;
+}
+
+function esqueceEstacoes() { mantoDeNeve = null; }                       // outro mapa, outro manto
+
+function desenhaMantoDaEstacao(c, vista) {
+  nevesDoQuadro = 0;
+  const neve = quantoDeNeve(), outono = quantoDeOutono(), x = vista.x0 - 4, y = vista.y0 - 4, l = vista.x1 - vista.x0 + 8, a = vista.y1 - vista.y0 + 8;
+  if (outono > 0.01) {
+    c.fillStyle = `rgba(206, 150, 74, ${0.13 * outono})`; c.fillRect(x, y, l, a);
+    if (cam.zoom >= 0.6) {
+      if (!folhasSoltas) folhasSoltas = fazFolhasSoltas();
+      const molde = c.createPattern(folhasSoltas, 'repeat');
+      c.save(); c.globalAlpha = outono; c.scale(1 / 1.5, 1 / 1.5); c.fillStyle = molde; c.fillRect(x * 1.5, y * 1.5, l * 1.5, a * 1.5); c.restore();
+    }
+  }
+  if (neve > 0.01) {
+    c.fillStyle = `rgba(150, 138, 84, ${0.2 * neve})`; c.fillRect(x, y, l, a);   // a grama que sobra à vista está seca
+    if (!mantoDeNeve) mantoDeNeve = fazMantoDeNeve();
+    c.save(); c.globalAlpha = neve; c.drawImage(mantoDeNeve, -MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM); c.restore();
+  }
+}
+
+// O que cai do céu, na medida da tela: flocos no inverno (três distâncias, os de perto maiores), folhas no outono.
+function desenhaCeuDaEstacao(c) {
+  if (tempoQueFaz() === 'chuva') return;
+  const t = relogioDoPasseio / 1000, neve = quantoDeNeve(), outono = quantoDeOutono();
+  if (neve < 0.05 && outono < 0.05) return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (neve >= 0.05) {
+    const n = Math.min(110, Math.round(telaL * telaA / 4200 * neve));
+    for (const [resto, raio, queda, alfa] of [[0, 1, 22, 0.55], [1, 1.5, 34, 0.7], [2, 2.2, 50, 0.85]]) {
+      c.beginPath();
+      for (let k = resto; k < n; k += 3) {
+        const x = (k * 97.3 + t * 9 + Math.sin(t * 0.8 + k) * 14 + 4000) % (telaL + 20) - 10, y = (k * 61.7 + t * (queda + k % 7)) % (telaA + 20) - 10;
+        c.moveTo(x + raio, y); c.arc(x, y, raio, 0, 6.2832);
+      }
+      c.fillStyle = `rgba(250, 253, 255, ${alfa})`; c.fill();
+    }
+  } else {
+    for (let k = 0; k < 9; k++) {
+      const ciclo = 9 + k % 4 * 2.3, vez = Math.floor((t + k * 3.1) / ciclo), f = (t + k * 3.1) / ciclo - vez;
+      const x = (k * 211.7 + vez * 137.9) % telaL + f * 60 + Math.sin(f * 14 + k) * 13, y = telaA * (0.1 + ((k * 37 + vez * 53) % 60) / 100) + f * telaA * 0.3;
+      c.save(); c.translate(x, y); c.rotate(f * 9 + k); c.scale(1, 0.55 + 0.45 * Math.sin(f * 20 + k));
+      c.globalAlpha = outono * Math.min(1, 5 * f, 5 * (1 - f)) * 0.9;
+      c.beginPath(); c.moveTo(-4, 0); c.quadraticCurveTo(0, -3.2, 4, 0); c.quadraticCurveTo(0, 3.2, -4, 0); c.closePath(); c.fillStyle = TONS_DO_OUTONO[k % 4][1]; c.fill();
+      c.restore();
+    }
+  }
+}
+
+// ---------- o vento e as nuvens ----------
+
+// O quanto a copa de quem está em (x, y) pende agora. O vento corre o mapa em ondas largas: a mata inteira ondula, não treme.
+function ventoEm(x, y) {
+  const t = relogioDoPasseio / 1000;
+  return Math.sin(t * 0.9 - x * 0.006 + y * 0.004) * 0.02 + Math.sin(t * 2.1 - x * 0.03 + y * 0.02) * 0.009;
+}
+
+let sombraDaNuvem = null;
+function fazSombraDaNuvem() {
+  const rnd = sorteador(913), tela = document.createElement('canvas');
+  tela.width = 256; tela.height = 160;
+  const c = tela.getContext('2d');
+  for (let k = 0; k < 16; k++) {
+    const a = rnd() * 6.28, d = Math.sqrt(rnd()), x = 128 + Math.cos(a) * 74 * d, y = 80 + Math.sin(a) * 38 * d, r = 26 + rnd() * 26, g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(22, 34, 66, 0.5)'); g.addColorStop(1, 'rgba(22, 34, 66, 0)');
+    c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  return tela;
+}
+// Sombras de nuvem que atravessam o mapa devagar, de dia: tiram o ar de luz de lâmpada, igual em todo canto.
+function desenhaNuvens(c, vista) {
+  const forca = 0.2 * (1 - luzDoSol.noite) * (tempoQueFaz() === 'chuva' ? 0.4 : 1);
+  if (forca < 0.02) return;
+  if (!sombraDaNuvem) sombraDaNuvem = fazSombraDaNuvem();
+  const t = relogioDoPasseio / 1000, L = MUNDO_L + 2 * MARGEM + 900;
+  c.save(); c.globalAlpha = forca;
+  for (let k = 0; k < 6; k++) {
+    const l = 520 + k % 3 * 130, a = l * 0.6, x = (k * L / 6 + 330 + t * 11) % L - MARGEM - 800, y = (k * 577 % MUNDO_A) - a / 2;
+    if (x > vista.x1 || x + l < vista.x0 || y > vista.y1 || y + a < vista.y0) continue;
+    c.drawImage(sombraDaNuvem, x, y, l, a);
+  }
+  c.restore();
+}
+
+// ---------- o chão batido em volta das peças ----------
+
+let terreiroPronto = null;
+function fazTerreiro() {
+  const rnd = sorteador(377), tela = document.createElement('canvas');
+  tela.width = 160; tela.height = 96;
+  const c = tela.getContext('2d');
+  for (let k = 0; k < 22; k++) {
+    const a = rnd() * 6.28, d = Math.sqrt(rnd()), x = 80 + Math.cos(a) * 46 * d, y = 48 + Math.sin(a) * 22 * d, r = 14 + rnd() * 17, g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(170, 148, 98, 0.4)'); g.addColorStop(0.7, 'rgba(170, 148, 98, 0.22)'); g.addColorStop(1, 'rgba(170, 148, 98, 0)');
+    c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  for (let k = 0; k < 40; k++) { oval(c, 80 + (rnd() - 0.5) * 110, 48 + (rnd() - 0.5) * 48, 1 + rnd() * 1.6, 0.8 + rnd()); c.fillStyle = rnd() < 0.5 ? 'rgba(120, 92, 52, 0.4)' : 'rgba(226, 204, 156, 0.45)'; c.fill(); }
+  return tela;
+}
+// Quem mora e trabalha gasta a grama na frente da porta: sem isso as casas pareciam coladas em cima do gramado.
+function desenhaTerreiros(c, vista) {
+  if (!terreiroPronto) terreiroPronto = fazTerreiro();
+  c.save(); c.globalAlpha = 1 - 0.35 * quantoDeNeve();
+  for (const p of pecas) {
+    if (p.planta || p.tipo === 'armazem' || PECAS_NO_CHAO.has(p.tipo)) continue;
+    const x = (p.x + 0.5) * CEL, y = (p.y + 1) * CEL;
+    if (x < vista.x0 - 50 || x > vista.x1 + 50 || y < vista.y0 - 40 || y > vista.y1 + 40) continue;
+    c.drawImage(terreiroPronto, x - 41, y - 24, 82, 46);
+  }
+  c.restore();
+}
+
+// A terra batida da trilha não é tinta lisa: pedrinha, marca de pé, mancha. Um ladrilho para o traço da trilha.
+function fazTerraBatida() {
+  const rnd = sorteador(2203), tela = document.createElement('canvas');
+  tela.width = tela.height = 192;
+  const c = tela.getContext('2d');
+  c.scale(1.5, 1.5);
+  for (let k = 0; k < 60; k++) { oval(c, rnd() * 128, rnd() * 128, 3 + rnd() * 6, 1.6 + rnd() * 2.4); c.fillStyle = rnd() < 0.55 ? 'rgba(120, 88, 48, 0.13)' : 'rgba(244, 226, 180, 0.18)'; c.fill(); }
+  for (let k = 0; k < 150; k++) { oval(c, rnd() * 128, rnd() * 128, 0.6 + rnd() * 0.9, 0.5 + rnd() * 0.6); c.fillStyle = rnd() < 0.6 ? 'rgba(112, 82, 46, 0.5)' : 'rgba(250, 236, 200, 0.65)'; c.fill(); }
+  return tela;
 }
 </script>
 
@@ -14638,6 +14983,13 @@ function desenhaPilha(c, x, y, item, quantidade) {
   }
 }
 
+// O fogo baixo da oficina que parou por um tempo (estoque cheio, falta de minério): o forno nunca fica um buraco preto.
+function desenhaBrasa(c, x, y, agora) {
+  const respira = 0.8 + 0.2 * Math.sin(agora / 900 + x);
+  poeClarao(c, x, y - 4, 13, '255, 110, 40', 0.5 * respira, [x - 6, y - 14, 12, 14]);
+  for (const [dx, r] of [[-3.2, 1.5], [-0.4, 1.9], [2.6, 1.6]]) { oval(c, x + dx, y - 1.4, r, r * 0.7); c.fillStyle = `rgba(255, ${Math.round(110 + 50 * respira)}, 50, ${0.75 * respira})`; c.fill(); }
+}
+
 function desenhaFogo(c, x, y, agora) {
   const pisca = 0.78 + 0.22 * Math.sin(agora / 85) * Math.sin(agora / 31);
   poeClarao(c, x, y - 7, 22, '255, 170, 60', 0.55 * pisca, [x - 22, y - 29, 44, 32]);
@@ -14698,7 +15050,8 @@ function alguemPassa(p) {
 }
 
 function desenhaPeca(c, p, agora) {
-  const x = (p.x + 0.5) * CEL, y = (p.y + 1) * CEL, t = TIPOS[p.tipo], figura = p.tipo === 'casa' ? desenhoDaCasa(p) : p.tipo === 'muro' || p.tipo === 'portao' ? desenhoDaCerca(p.tipo, p.x, p.y, p.tipo === 'portao' && alguemPassa(p)) : desenhos[p.tipo][p.nivel - 1];
+  const x = (p.x + 0.5) * CEL, y = (p.y + 1) * CEL, t = TIPOS[p.tipo], verao = p.tipo === 'casa' ? desenhoDaCasa(p) : p.tipo === 'muro' || p.tipo === 'portao' ? desenhoDaCerca(p.tipo, p.x, p.y, p.tipo === 'portao' && alguemPassa(p)) : desenhos[p.tipo][p.nivel - 1];
+  const figura = !p.planta && p.tipo !== 'canal' && quantoDeNeve() > 0.5 ? comNeve(verao) : verao;
   if (p.planta) {                                         // planta: só o contorno azulado da peça que virá
     c.globalAlpha = 0.38; poe(c, figura, x, y); c.globalAlpha = 1;
     celulaArredondada(c, p.x, p.y); c.save(); c.setLineDash([5, 4]); risca(c, '#9cc4ff', 2); c.restore();
@@ -14723,7 +15076,13 @@ function desenhaPeca(c, p, agora) {
     return;
   }
   const emPe = (p.tipo === 'muro' || p.tipo === 'portao') && (ehCerca(p.x, p.y - 1) || ehCerca(p.x, p.y + 1));
-  if (emPe) { c.fillStyle = `rgba(20, 16, 8, ${luzDoSol.forca})`; c.fillRect(x, y - CEL, 17, CEL); poe(c, figura, x, y); }   // cerca em pé: uma faixa só de sombra (a de cada estaca, comprida, riscava o chão todo)
+  if (emPe) {                                             // cerca em pé: a sombra das pontas, em dentes, encostada nela (a de cada estaca, comprida, riscava o chão todo)
+    const vai = 6 + 9 * Math.min(1.2, luzDoSol.comprido), topo = ehCerca(p.x, p.y - 1) ? 0 : 2;
+    c.beginPath(); c.moveTo(x, y - CEL + topo * 12);
+    for (let k = topo; k < 4; k++) { c.lineTo(x + vai, y - CEL + k * 12 + 5); c.lineTo(x + vai - 4.6, y - CEL + k * 12 + 12); }
+    c.lineTo(x, y); c.closePath(); c.fillStyle = `rgba(16, 34, 14, ${luzDoSol.forca})`; c.fill();
+    poe(c, figura, x, y);
+  }
   else if (p.tipo !== 'canal') { sombraProjetada(c, figura, x, y); poe(c, figura, x, y); }            // a vala do canal é desenhada no chão, emendada com as vizinhas
   if (p.reforma) {                                        // em melhoria: o andaime em volta e a barra (azul enquanto o material chega, ouro enquanto sobe)
     const r = p.reforma, levando = r.entrega > 0, barra = levando ? 1 - r.entrega / Math.max(1, r.entregaTotal) : 1 - r.obra / Math.max(1, r.total);
@@ -14743,6 +15102,7 @@ function desenhaPeca(c, p, agora) {
   const motivo = motivoDeParar(p), produzindo = motivo === '';
   if (produzindo && (p.tipo === 'forja' || p.tipo === 'armaria')) desenhaFogo(c, x, y, agora);
   if (produzindo && p.tipo === 'fornalha') desenhaFogo(c, x - 3, y, agora);
+  if (!produzindo && p.operador && (p.tipo === 'forja' || p.tipo === 'armaria' || p.tipo === 'fornalha')) desenhaBrasa(c, p.tipo === 'fornalha' ? x - 3 : x, y, agora);   // parada, mas com ferreiro: a brasa fica
   if (p.tipo === 'serraria') desenhaSerra(c, x + 5, y - 17, produzindo ? agora / 70 : 0.3);
   if (p.tipo === 'moinho') desenhaPas(c, x, y + EIXO_DAS_PAS, produzindo && !pausado ? agora / 520 : 0.5);
 
@@ -15279,10 +15639,13 @@ function reage(opcoes, tom, quantos, m, atraso) {
   if (falasMarcadas.length > 8) falasMarcadas.splice(0, falasMarcadas.length - 8);
 }
 
-// Quem pode abrir a boca: está na tela, não está numa conversa e não fica colado num balão já aberto (eles se cobririam).
-function quemPodeFalar(vista) {
-  const ocupados = baloes.map(lugarDoBalao).filter(Boolean);
-  const livre = (x, y) => x >= vista.x0 && x <= vista.x1 && y >= vista.y0 && y <= vista.y1 && !ocupados.some(o => Math.abs(o.x - x) < 90 / cam.zoom && Math.abs(o.y - y) < 60 / cam.zoom);
+// Quem pode abrir a boca: está na parte livre da tela (nada de falar atrás de uma barra ou da dica), não está numa conversa e
+// não fica colado num balão já aberto (eles se cobririam).
+function quemPodeFalar() {
+  const ocupados = baloes.map(lugarDoBalao).filter(Boolean), l = areaLivre(), alto = 70;   // alto: a cabeça e o balão em cima dela, na tela
+  const noMapaX = sx => cam.x + (sx - telaL / 2) / cam.zoom, noMapaY = sy => cam.y + (sy - telaA / 2) / cam.zoom;
+  const x0 = noMapaX(l.x0 + 8), x1 = noMapaX(l.x1 - 8), y0 = noMapaY(l.y0 + alto), y1 = noMapaY(l.y1 - 8);
+  const livre = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1 && !ocupados.some(o => Math.abs(o.x - x) < 90 / cam.zoom && Math.abs(o.y - y) < 60 / cam.zoom);
   const naConversa = alvo => !!conversa && (conversa.a.m === alvo || conversa.b.m === alvo || conversa.b.inv === alvo);
   return { gente: figuras.filter(f => livre(f.x, f.y) && !naConversa(f.m)), inimigos: invasores.filter(i => livre(i.x * CEL, i.y * CEL) && !naConversa(i)), livre };
 }
@@ -15333,13 +15696,13 @@ function ladoDaConversa(m, x) {
 }
 
 // De tempos em tempos alguém que está na tela diz alguma coisa, ou dois começam a conversar. Com o jogo parado ninguém fala.
-function sorteiaFala(agora, vista, batalha) {
+function sorteiaFala(agora, batalha) {
   if (!proximaFala) proximaFala = agora + 10000;
   if (pausado || janelaAberta) return;
   const teto = tetoDeBaloes(batalha);
   for (const r of falasMarcadas.filter(x => x.quando <= agora)) {          // reações ao que acabou de acontecer
     if (baloes.length >= teto) continue;                                    // tela cheia de balão ninguém lê: a reação que sobra se perde
-    const { gente } = quemPodeFalar(vista), f = r.m ? figuras.find(x => x.m === r.m) : gente.length ? umaDe(gente) : null;
+    const { gente } = quemPodeFalar(), f = r.m ? figuras.find(x => x.m === r.m) : gente.length ? umaDe(gente) : null;
     const texto = [0, 1, 2, 3].map(() => umaDe(r.opcoes)).find(x => !falasRecentes.includes(x));
     if (f && texto) soltaFala({ m: f.m }, texto, agora, r.tom);
   }
@@ -15347,7 +15710,7 @@ function sorteiaFala(agora, vista, batalha) {
   if (conversa && agora >= conversa.vez) avancaConversa(agora);
   if (agora < proximaFala || (conversa && !batalha) || baloes.length >= teto - 1) return;   // enquanto dois conversam, o resto escuta
   proximaFala = agora + 4000 + silencio(batalha);   // os 4 s são o tempo do próprio balão
-  const { gente, inimigos, livre } = quemPodeFalar(vista), sorte = Math.random();
+  const { gente, inimigos, livre } = quemPodeFalar(), sorte = Math.random();
   if (!conversa && gente.length && Math.random() < 0.4 && comecaConversa(agora, gente, inimigos, batalha)) return;
   let alvo = null, fala = null;
   if (sorte < 0.08 && livre(galinha.x, galinha.y) && !batalha && !baloes.some(b => b.ave)) { alvo = { ave: true }; fala = { texto: umaDe(FALAS.galinha), tom: '' }; }
@@ -15369,9 +15732,9 @@ function linhasDaFala(c, texto) {
   return corte < 0 ? [texto] : [texto.slice(0, corte), texto.slice(corte + 1)];
 }
 
-function desenhaFalas(c, agora, vista) {
+function desenhaFalas(c, agora) {
   if (!comecou || cam.zoom < 0.7) { baloes = []; conversa = null; falasMarcadas = []; return; }   // de longe não dá para ler: ninguém fala
-  sorteiaFala(agora, vista, invasores.length > 0);
+  sorteiaFala(agora, invasores.length > 0);
   baloes = baloes.filter(b => agora < b.ate);
   c.font = '600 12.5px Forja, sans-serif';
   c.textAlign = 'center';
@@ -15383,14 +15746,18 @@ function desenhaFalas(c, agora, vista) {
     if (!b.linhas) { b.linhas = linhasDaFala(c, b.texto); b.largura = Math.max(...b.linhas.map(t => c.measureText(t).width)) + 12; }
     // Quem fala anda: se dois balões se encontram, o mais novo sobe até caber em cima do outro, com o bico esticado até a cabeça.
     const meio = b.largura / 2 * cheio, h = (b.linhas.length * 13 + 7) * cheio;
+    // Perto da beira da tela o balão escorrega para dentro, e o bico continua na cabeça de quem fala.
+    const beira = telaL / 2 / cam.zoom - meio - 5 / cam.zoom, folga = Math.max(0, meio - 9 * cheio);
+    b.lado = Math.max(-folga, Math.min(folga, Math.max(cam.x - beira, Math.min(cam.x + beira, p.x)) - p.x));
+    const x = p.x + b.lado;
     let alvo = 0;
-    for (const o of postos) if (Math.abs(o.x - p.x) < o.meio + meio && p.y - alvo > o.y - o.h && o.y > p.y - alvo - h) alvo = Math.max(0, p.y - (o.y - o.h));
+    for (const o of postos) if (Math.abs(o.x - x) < o.meio + meio && p.y - alvo > o.y - o.h && o.y > p.y - alvo - h) alvo = Math.max(0, p.y - (o.y - o.h));
     b.sobe = b.sobe === undefined ? alvo : b.sobe + (alvo - b.sobe) * 0.2;
-    postos.push({ x: p.x, y: p.y - alvo, meio, h, b, p });
+    postos.push({ x, y: p.y - alvo, meio, h, b, p });
   }
   for (const { b, p } of postos.reverse()) {               // do mais novo para o mais velho: o bico esticado passa por trás do balão de baixo
     const entra = Math.min(1, (agora - b.nasce) / 160), e = cheio * (0.7 + 0.3 * entra), l = b.largura, alto = 18 + (b.linhas.length - 1) * 13;
-    const sobe = b.sobe / cheio, cor = COR_DO_BALAO[b.tom] || '#fbf3dc';
+    const sobe = b.sobe / cheio, lado = b.lado / cheio, cor = COR_DO_BALAO[b.tom] || '#fbf3dc';
     c.save();
     c.translate(p.x, p.y);
     c.scale(e, e);                                       // o balão fica do mesmo tamanho na tela, com qualquer zoom
@@ -15398,10 +15765,10 @@ function desenhaFalas(c, agora, vista) {
     // o balão de medo treme, o de alegria balança
     if (b.tom === 'medo') c.translate(Math.sin(agora / 28) * 0.7, 0);
     else if (b.tom === 'feliz') c.translate(0, Math.sin(agora / 180) * 1.1);
-    caixa(c, -l / 2, -5.5 - alto - sobe, l, alto, 6); pinta(c, cor, TRACO, 1.2);
+    caixa(c, lado - l / 2, -5.5 - alto - sobe, l, alto, 6); pinta(c, cor, TRACO, 1.2);
     c.beginPath(); c.moveTo(-3, -6.1 - sobe); c.lineTo(0, 0); c.lineTo(3.5, -6.1 - sobe); c.fillStyle = cor; c.fill(); risca(c, TRACO, 1.2);
     c.fillStyle = '#3a2a1c';
-    b.linhas.forEach((t, k) => c.fillText(t, 0, -14.2 - sobe - (b.linhas.length - 1 - k) * 13));
+    b.linhas.forEach((t, k) => c.fillText(t, lado, -14.2 - sobe - (b.linhas.length - 1 - k) * 13));
     c.restore();
   }
 }
@@ -15445,7 +15812,7 @@ function desenhaCombatente(c, m, x, y, agora, batalha) {
   else if (s.classe === 'cavaleiro') desenhaCavaleiro(c, fx, y, lado, fase * 70 / 60, andando, golpe, false, m.id);
   else desenhaSoldado(c, fx, y, lado, fase, andando, s.classe, s.cota >= 0, golpe, s.escudo >= 0, m.id);
   const topo = y - (s.classe === 'cavaleiro' ? 38 : 30);
-  if (batalha || s.vida < vidaMaxima(m)) desenhaBarraDeVida(c, x, topo, s.vida / vidaMaxima(m), s.milicia ? '#f0c257' : '#8fe07a');
+  if (s.vida < vidaMaxima(m)) desenhaBarraDeVida(c, x, topo, s.vida / vidaMaxima(m), s.milicia ? '#f0c257' : '#8fe07a');
   if (!s.milicia && cam.zoom >= 0.9) desenhaDivisas(c, x, topo - 3, Math.min(3, Math.floor(m.nivel.lutar / 3)), !!m.titulo);
   if (selecao && selecao.morador === m) { oval(c, x, y + 0.5, 8.5, 3.6); risca(c, '#f0c257', 1.8); }
   return dados;
@@ -15591,9 +15958,9 @@ function desenhaLuzDoDia(c, vista) {
   if (q > 0.01) {
     c.save();
     c.globalCompositeOperation = 'overlay';
-    c.fillStyle = `rgba(255, 138, 40, ${0.5 * q})`; c.fillRect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
+    c.fillStyle = `rgba(255, 128, 72, ${0.42 * q})`; c.fillRect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
     c.restore();
-    c.fillStyle = `rgba(255, 150, 60, ${0.07 * q})`; c.fillRect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
+    c.fillStyle = `rgba(255, 140, 92, ${0.09 * q})`; c.fillRect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
   }
   if (n <= 0.01) return;
   const naVista = (x, y, folga) => x >= vista.x0 - folga && x <= vista.x1 + folga && y >= vista.y0 - folga && y <= vista.y1 + folga;
@@ -15701,6 +16068,7 @@ function desenhaEntidades(c, agora, vista) {
   moveis.sort((a, b) => a.y - b.y);
 
   let i = 0;
+  const neva = quantoDeNeve() > 0.5, venta = cam.zoom >= 0.6;
   const enfeitaAte = limite => {
     for (; i < enfeites.length && enfeites[i].y <= limite; i++) {
       const e = enfeites[i];
@@ -15708,15 +16076,18 @@ function desenhaEntidades(c, agora, vista) {
       if (e.celula >= 0 && terreno[e.celula] !== ARVORE) continue;   // árvore derrubada: só o toco, desenhado no chão
       if (e.rocha >= 0 && terreno[e.rocha] !== ROCHA) continue;      // rocha que a prospecção abriu
       if (e.solos !== undefined && !matoAparece(e, cam.zoom)) continue;   // moita, capim e junco somem sob peça, campo e trilha (e o miúdo, de longe)
-      const d = e.desenho;
-      // A copa de uma árvore cobre a célula de cima. Se ali há uma peça ou uma jazida, a árvore fica meio transparente,
-      // para não esconder o que o jogador precisa ver e tocar.
-      const acima = e.celula >= LARGURA && e.rocha === undefined && e.solos === undefined ? e.celula - LARGURA : -1;
-      const tapa = acima >= 0 && (grade[acima] !== null || terreno[acima] === FERRO || terreno[acima] === CARVAO);
-      if (tapa) c.globalAlpha = 0.4;
-      sombraProjetada(c, d, e.x, e.y, e.escala);
-      c.drawImage(d.tela, e.x - d.ox * e.escala, e.y - d.oy * e.escala, d.largura * e.escala, d.altura * e.escala);
-      if (tapa) c.globalAlpha = 1;
+      if (neva && e.soNoVerde) continue;                             // flor, cogumelo e samambaia não furam a neve
+      const d = e.arvore ? arvoreDaVez(e) : neva ? comNeve(e.desenho) : e.desenho;
+      // A copa de uma árvore cobre a célula de cima. Se ali há uma peça ou uma jazida, a árvore é desenhada baixa (o povo
+      // a poda), para não esconder o que o jogador precisa ver e tocar. (Ficava transparente, e parecia fantasma.)
+      const acima = e.arvore && e.celula >= LARGURA ? e.celula - LARGURA : -1, peca = acima >= 0 ? grade[acima] : null;
+      const poda = acima >= 0 && ((peca && peca.tipo !== 'muro' && peca.tipo !== 'portao') || talhaoEm[acima] || terreno[acima] === FERRO || terreno[acima] === CARVAO);
+      const tam = e.escala * (poda ? 0.62 : 1);
+      sombraProjetada(c, d, e.x, e.y, tam);
+      const pende = e.arvore && venta ? ventoEm(e.x, e.y) : 0;
+      if (pende) c.transform(1, 0, pende, 1, -pende * e.y, 0);       // a copa pende com o vento; o pé não sai do lugar
+      c.drawImage(d.tela, e.x - d.ox * tam, e.y - d.oy * tam, d.largura * tam, d.altura * tam);
+      if (pende) c.transform(1, 0, -pende, 1, pende * e.y, 0);
     }
   };
   for (const m of moveis) {
@@ -15736,7 +16107,7 @@ function desenhaEntidades(c, agora, vista) {
       const golpe = inv.recarga <= dados.recarga ? Math.max(0, (inv.recarga - (dados.recarga - 9)) / 9) : 0;
       const lado = inv.fugindo ? Math.sign(inv.saida.x + 0.5 - inv.x) || 1 : Math.sign(ARMAZEM.x + 0.5 - inv.x) || 1;
       desenhaInimigo(c, m.x + lado * golpe * 1.6, m.y, lado, agora / 70 + inv.id * 1.3, !!inv.caminho && inv.k < inv.caminho.length && !(tempo - inv.bate < 4), inv.tipo, golpe, inv.id);
-      desenhaBarraDeVida(c, m.x, m.y - (montado ? 38 : lobo ? 18 : 30), inv.vida / inv.vidaMax, '#ff8a70');
+      if (inv.vida < inv.vidaMax) desenhaBarraDeVida(c, m.x, m.y - (montado ? 38 : lobo ? 18 : 30), inv.vida / inv.vidaMax, '#ff8a70');   // só de quem já apanhou: com uma barra cheia por cabeça, a briga virava um monte de barras
       if (inv.bolsa.ouro || inv.bolsa.itens.length) { bola(c, m.x + 7, m.y - 22, 3.4); pinta(c, '#f0c257', TRACO, 1); }   // leva saque na bolsa
       if (combatentes().some(x => x.soldado.foco === inv.id)) { oval(c, m.x, m.y + 0.5, 9, 3.8); risca(c, '#ff8a70', 1.8); }   // alvo de uma ordem direta
     } else {
@@ -15753,7 +16124,7 @@ function desenhaEntidades(c, agora, vista) {
 }
 
 function desenhaEfeitos(c) {
-  for (const f of fumacas) { bola(c, f.x, f.y, f.r); c.fillStyle = `rgba(${f.cor}, ${0.42 * f.vida})`; c.fill(); }
+  for (const f of fumacas) poeClarao(c, f.x, f.y, f.r * 2.1, f.cor, 0.72 * f.vida);
   for (const f of faiscas) { c.globalAlpha = Math.max(0, f.vida); bola(c, f.x, f.y, 1.6); c.fillStyle = f.cor; c.fill(); }
   c.globalAlpha = 1;
   for (const r of riscos) {                               // flechas em voo
@@ -15945,8 +16316,8 @@ function desenha(agora) {
   c.translate(-cam.x, -cam.y);
   c.drawImage(chao, -MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
 
-  const vista = areaVisivel(), tom = ['', '', 'rgba(214, 138, 50, 0.13)', 'rgba(224, 236, 250, 0.3)'][estacao()];
-  if (tom) { c.fillStyle = tom; c.fillRect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM); }   // o outono amarela o chão, o inverno esfria e clareia (sem lavar: com mais branco o mapa parecia foto estourada)
+  const vista = areaVisivel();
+  desenhaMantoDaEstacao(c, vista);                         // folha seca no outono, neve no inverno
   desenhaBordaDoMundo(c);
 
   const sobre = comecou && !gesto && (ferramenta === 'selecionar' || ferramenta === 'demolir');
@@ -15955,6 +16326,7 @@ function desenha(agora) {
 
   desenhaAchadas(c, vista);
   desenhaBrilhos(c, agora, vista);
+  desenhaTerreiros(c, vista);
   desenhaChaoPisado(c);                                    // a trilha é o chão mais de baixo: campo, pasto, pomar e vala ficam por cima dela
   desenhaChaoDaRoca(c, agora, vista);
   desenhaChaoDoCampo(c, agora);
@@ -15968,13 +16340,14 @@ function desenha(agora) {
   }
   acertaSol();
   desenhaEntidades(c, agora, vista);
+  desenhaNuvens(c, vista);
   desenhaEntradas(c, agora);
   desenhaFantasma(c);
   desenhaFundacao(c, agora);
   desenhaEfeitos(c);
   desenhaLuzDoDia(c, vista);
   desenhaPorCimaDoSitio(c, agora);
-  desenhaFalas(c, agora, vista);
+  desenhaFalas(c, agora);
   desenhaLevando(c);
   desenhaSetaDePerigo(c, agora);
 
@@ -15984,6 +16357,7 @@ function desenha(agora) {
     : pecaRealcada || figuraRealcada || (sobre && ferramenta === 'selecionar' && (corvoSobPonteiro() || bichoSobPonteiro() || caoSobPonteiro() || talhaoSobPonteiro())) ? 'pointer' : 'default';
   if (tela.style.cursor !== ponteiroCss) tela.style.cursor = ponteiroCss;
 
+  desenhaCeuDaEstacao(c);                                  // floco de neve e folha ao vento
   desenhaCeuDoSitio(c, agora);                             // a chuva e a seca, por cima do mundo
   desenhaAlertasDoMapa(c, agora);                          // invasor e furto: borda vermelha e setas na beira da tela
   if (sino && comecou) {                                   // o sino tocando tinge a borda da tela de vermelho
@@ -16579,11 +16953,13 @@ function eventoDaRoca(e, agora) {
   } else if (t === 'corvo') {
     pousaNaTela(e.talhao, agora);
   } else if (t === 'espantou') {
+    let gritou = false;                                  // um grito pelo bando: um balão por corvo empilhava "Cró." em cima da roça
     for (const k of corvosNaTela) {
       if (k.talhao !== e.talhao || k.foi) continue;
       k.foi = agora;
       soltaFaiscas(k.x, k.y - 6, 5, '#3a3c44');
-      soltaFala({ ponto: { x: k.x - 8, y: k.y - 16 } }, e.naMao ? 'Cró!' : 'Cró.', agora, '', true);
+      if (!gritou) soltaFala({ ponto: { x: k.x - 8, y: k.y - 16 } }, e.naMao ? 'Cró!' : 'Cró.', agora, '', true);
+      gritou = true;
       if (e.naMao && textos.length < 24) textos.push({ x: k.x, y: k.y - 26, texto: 'Xô!', vida: 1, cor: '#fff4d6' });
     }
     if (!e.naMao && e.peca.operador && Math.random() < 0.4) reage(FALAS_DA_ROCA.corvo, 'bravo', 1, e.peca.operador);
@@ -18025,15 +18401,17 @@ rotulaMusica();
 // No inverno o começo da trilha é neve pisada. Os riscos de cada faixa ficam guardados e só são refeitos quando o chão
 // (ou o que há construído nele) muda.
 // As três faixas de terra batida têm cor cheia e uma beira só para a rede toda: com tinta transparente, cada cruzamento
-// somava duas camadas e virava um quadrado mais escuro, e a beira de uma faixa riscava a outra na emenda.
+// somava duas camadas e virava um quadrado mais escuro, e a beira de uma faixa riscava a outra na emenda. A beira são dois
+// traços largos e fracos: o capim ralo entre a terra e o mato. (Era um só, escuro, e a trilha parecia recortada em papel.)
 const FAIXAS_DO_CHAO = [
-  { ate: 0.2, largura: 5, cor: 'rgba(164, 188, 94, 0.5)', neve: 'rgba(196, 208, 222, 0.5)' },
-  { ate: 0.45, largura: 7, cor: 'rgba(180, 182, 100, 0.7)', neve: 'rgba(186, 196, 208, 0.62)' },
-  { ate: 0.7, largura: 8.5, cor: 'rgb(186, 178, 108)', borda: true },
-  { ate: 0.999, largura: 9.5, cor: 'rgb(199, 184, 124)', borda: true },
-  { ate: 1, largura: 10, cor: 'rgb(208, 188, 134)', borda: true },
+  { ate: 0.2, largura: 5, cor: 'rgba(158, 168, 86, 0.42)', neve: 'rgba(176, 190, 208, 0.5)' },
+  { ate: 0.45, largura: 7, cor: 'rgba(170, 158, 88, 0.6)', neve: 'rgba(166, 176, 190, 0.6)' },
+  { ate: 0.7, largura: 8, terra: [180, 152, 98], borda: true },
+  { ate: 0.999, largura: 9, terra: [187, 159, 102], borda: true },
+  { ate: 1, largura: 9.6, terra: [197, 164, 108], borda: true },
 ];
-const BEIRA_DO_CHAO = { largura: 13.5, tinta: 'rgba(96, 72, 42, 0.36)' };
+const BEIRAS_DO_CHAO = [{ largura: 17.5, tinta: 'rgba(120, 104, 50, 0.17)' }, { largura: 12.8, tinta: 'rgba(96, 74, 38, 0.3)' }];
+let terraBatida = null;
 
 // O meio de cada célula sai um pouco do lugar (sempre o mesmo tanto para a mesma célula): a trilha deixa de ser traço
 // de régua e fica com cara de chão que o pé gastou.
@@ -18056,10 +18434,13 @@ function celulaFechada(i) {
 // (divisaDoCaminho, nas regras). Em cada célula, cada par de lados pisados é ligado por uma curva: reta onde o caminho
 // segue em frente, canto arredondado onde ele vira, e uma diagonal onde ele desce em degraus (um degrau depois do outro
 // vira uma linha só, sem dente). Num encontro de três ou quatro lados, as curvas somadas fazem o largo que o pé gasta numa
-// encruzilhada. Cada metade da curva leva a cor do lado de onde sai: o trecho mais pisado aparece mais gasto até o meio.
+// encruzilhada, e o meio dele é terra também (sem o miolo sobrava um triângulo de grama entre as curvas). Cada metade da
+// curva leva a cor do lado de onde sai; na encruzilhada, a curva inteira leva a do lado menos pisado, senão o ramal fraco
+// começava com duas pontas de terra batida, como rabo de peixe.
 function riscaChaoPisado() {
   const N = LARGURA * ALTURA, riscos = FAIXAS_DO_CHAO.map(() => new Path2D());
   riscos.beira = new Path2D();
+  riscos.miolo = FAIXAS_DO_CHAO.map(() => new Path2D());
   const fechada = new Uint8Array(N), meio = i => [(i % LARGURA + 0.5) * CEL, (Math.floor(i / LARGURA) + 0.5) * CEL];
   for (let i = 0; i < N; i++) fechada[i] = celulaFechada(i) ? 1 : 0;
   const PASSO = [-LARGURA, 1, LARGURA, -1];               // a vizinha de cada lado: 0 cima, 1 direita, 2 baixo, 3 esquerda
@@ -18085,6 +18466,14 @@ function riscaChaoPisado() {
     if (!saem.length) continue;
     const no = noDaTrilha(i);
     if (saem.length === 1) { meia(saem[0].k, saem[0].m, no, no); continue; }   // ponta de trilha: acaba no meio da célula
+    const curva = (A, B) => { const corda = [(A.m[0] + B.m[0]) / 2, (A.m[1] + B.m[1]) / 2], puxa = (A.d + B.d) % 2 ? 0.5 : 1; return [corda[0] + (no[0] - corda[0]) * puxa, corda[1] + (no[1] - corda[1]) * puxa]; };
+    const batidos = saem.filter(s => FAIXAS_DO_CHAO[s.k].borda);
+    if (batidos.length > 2) {                             // o miolo da encruzilhada, na cor do menos pisado dos caminhos de terra
+      const miolo = riscos.miolo[Math.min(...batidos.map(s => s.k))];
+      miolo.moveTo(batidos[0].m[0], batidos[0].m[1]);
+      batidos.forEach((A, a) => { const B = batidos[(a + 1) % batidos.length], c = curva(A, B); miolo.quadraticCurveTo(c[0], c[1], B.m[0], B.m[1]); });
+      miolo.closePath();
+    }
     for (let a = 0; a < saem.length; a++) for (let b = a + 1; b < saem.length; b++) {
       const A = saem[a], B = saem[b], corda = [(A.m[0] + B.m[0]) / 2, (A.m[1] + B.m[1]) / 2];
       let puxa = 1;                                       // em frente: a curva passa pelo meio da célula (com o desvio dela)
@@ -18095,8 +18484,9 @@ function riscaChaoPisado() {
         puxa = degrauA && degrauB ? 0 : degrauA || degrauB ? 0.25 : 0.5;
       }
       const c = [corda[0] + (no[0] - corda[0]) * puxa, corda[1] + (no[1] - corda[1]) * puxa], fim = [(A.m[0] + 2 * c[0] + B.m[0]) / 4, (A.m[1] + 2 * c[1] + B.m[1]) / 4];
-      meia(A.k, A.m, c, fim);
-      meia(B.k, B.m, c, fim);
+      const fraco = saem.length > 2 && (A.d + B.d) % 2 ? Math.min(A.k, B.k) : -1;
+      meia(fraco < 0 ? A.k : fraco, A.m, c, fim);
+      meia(fraco < 0 ? B.k : fraco, B.m, c, fim);
     }
   }
   return riscos;
@@ -18105,7 +18495,8 @@ function riscaChaoPisado() {
 function desenhaChaoPisado(c) {
   const assinatura = versaoDoChao + ':' + pecas.length + ':' + semente + ':' + pecas.reduce((n, p) => n + (p.talhoes ? p.talhoes.length : 0), 0);
   if (!riscosDoChao || assinatura !== chaoRiscado) { riscosDoChao = riscaChaoPisado(); chaoRiscado = assinatura; }
-  const neve = estacao() === 3;
+  const nevando = quantoDeNeve(), neve = nevando > 0.4;
+  if (!terraBatida) terraBatida = fazTerraBatida();
   c.save();
   c.beginPath();                                          // a estrada do reino já é chão batido: a trilha acaba na beira dela, numa junção
   c.rect(-MARGEM, -MARGEM, MUNDO_L + 2 * MARGEM, MUNDO_A + 2 * MARGEM);
@@ -18113,8 +18504,17 @@ function desenhaChaoPisado(c) {
   c.clip('evenodd');
   c.lineCap = 'round';
   c.lineJoin = 'round';
-  c.strokeStyle = BEIRA_DO_CHAO.tinta; c.lineWidth = BEIRA_DO_CHAO.largura; c.stroke(riscosDoChao.beira);
-  FAIXAS_DO_CHAO.forEach((f, k) => { c.strokeStyle = neve && f.neve ? f.neve : f.cor; c.lineWidth = f.largura; c.stroke(riscosDoChao[k]); });
+  for (const b of BEIRAS_DO_CHAO) { c.strokeStyle = b.tinta; c.lineWidth = b.largura; c.stroke(riscosDoChao.beira); }
+  FAIXAS_DO_CHAO.forEach((f, k) => {
+    const branco = 0.36 * nevando;                        // neve pisada por cima da terra
+    c.fillStyle = c.strokeStyle = f.terra ? `rgb(${f.terra.map((v, i) => Math.round(v + ([232, 239, 247][i] - v) * branco)).join(', ')})` : neve ? f.neve : f.cor; c.lineWidth = f.largura;
+    c.fill(riscosDoChao.miolo[k]); c.stroke(riscosDoChao[k]);
+  });
+  if (cam.zoom >= 0.6) {                                  // pedrinhas e marcas na terra
+    const molde = c.createPattern(terraBatida, 'repeat');
+    molde.setTransform({ a: 1 / 1.5, b: 0, c: 0, d: 1 / 1.5, e: 0, f: 0 });
+    c.strokeStyle = molde; c.lineWidth = 8.4; c.stroke(riscosDoChao.beira);
+  }
   c.restore();
 }
 

@@ -31,27 +31,29 @@
     }).observe(abertura);
   }
 
-  // Arraste o sol: três fotos do mesmo lugar (dia, tarde e noite) que se misturam conforme a hora, no verão ou no inverno.
+  // Arraste o sol: três fotos do mesmo lugar (dia, tarde e noite) que se misturam conforme a hora, em cada estação. As das
+  // outras estações só são pedidas quando a pessoa escolhe uma delas.
   const horas = document.querySelector('.horas');
   if (horas) {
     const sol = horas.querySelector('.sol'), legenda = horas.querySelector('.legenda'), textos = JSON.parse(horas.querySelector('script').textContent), fotos = {};
     horas.querySelectorAll('[data-hora]').forEach(i => { fotos[i.dataset.hora] = i; });
-    let inverno = false;
+    let epoca = '';
     const passa = (v, de, ate) => Math.max(0, Math.min(1, (v - de) / (ate - de)));
     const mostra = () => {
       const v = Number(sol.value), tarde = passa(v, 44, 62), noite = passa(v, 68, 84);
       for (const [nome, foto] of Object.entries(fotos)) {
-        const daEpoca = nome.startsWith('neve-') === inverno, n = nome.replace('neve-', '');
+        const n = nome.replace(/^.*-/, ''), daEpoca = nome === epoca + n;
         foto.style.opacity = !daEpoca ? 0 : n === 'dia' ? 1 : n === 'tarde' ? tarde : noite;   // uma por cima da outra: a de baixo fica inteira
       }
       sol.classList.toggle('lua', v >= 76);
-      const texto = textos[(inverno ? 'neve-' : '') + (v < 53 ? 'dia' : v < 76 ? 'tarde' : 'noite')];
+      const texto = textos[epoca + (v < 53 ? 'dia' : v < 76 ? 'tarde' : 'noite')];
       if (legenda.textContent !== texto) legenda.textContent = texto;
     };
     sol.value = parte === 'dia' ? 20 : parte === 'tarde' ? 62 : 92;
     sol.addEventListener('input', mostra);
     horas.querySelectorAll('[data-ano-em]').forEach(b => b.addEventListener('click', () => {
-      inverno = b.dataset.anoEm === 'inverno';
+      epoca = b.dataset.anoEm;
+      for (const [nome, foto] of Object.entries(fotos)) if (nome.startsWith(epoca) && foto.dataset.src) { foto.loading = 'eager'; foto.src = foto.dataset.src; foto.removeAttribute('data-src'); }
       horas.querySelectorAll('[data-ano-em]').forEach(o => o.classList.toggle('ativo', o === b));
       mostra();
     }));
