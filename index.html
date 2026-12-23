@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forja do Reino: jogo de povoado e forja num reino em guerra</title>
+<meta name="description" content="O rei encomenda armas. Tire madeira e ferro da terra, forje arcos, lanças e espadas e decida a quem servir. Jogo de construir povoado, grátis e sem anúncios, no navegador.">
+<link rel="canonical" href="https://megashooterx.github.io/forja-do-reino/">
+<meta name="theme-color" content="#17100a">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="arquivos/icone-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forja do Reino">
+<meta property="og:title" content="Forja do Reino: jogo de povoado e forja num reino em guerra">
+<meta property="og:description" content="O rei encomenda armas. Tire madeira e ferro da terra, forje arcos, lanças e espadas e decida a quem servir. Jogo de construir povoado, grátis e sem anúncios, no navegador.">
+<meta property="og:url" content="https://megashooterx.github.io/forja-do-reino/">
+<meta property="og:image" content="https://megashooterx.github.io/forja-do-reino/arquivos/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="arquivos/estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Forja do Reino","description":"O rei encomenda armas. Tire madeira e ferro da terra, forje arcos, lanças e espadas e decida a quem servir. Jogo de construir povoado, grátis e sem anúncios, no navegador.","url":"https://megashooterx.github.io/forja-do-reino/","image":"https://megashooterx.github.io/forja-do-reino/arquivos/og.jpg","genre":["Estratégia","Construção de cidades"],"gamePlatform":["Navegador","Android","Windows"],"applicationCategory":"Game","operatingSystem":"Android, Windows, navegador","inLanguage":"pt-BR","playMode":"SinglePlayer","softwareVersion":"0.1.0","author":{"@type":"Organization","name":"Praia Mar Dev"},"publisher":{"@type":"Organization","name":"Praia Mar Dev"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://megashooterx.github.io/forja-do-reino/jogar/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Forja do Reino é grátis?","acceptedAnswer":{"@type":"Answer","text":"É. O jogo não tem anúncio nem compra dentro dele."}},{"@type":"Question","name":"Onde dá para jogar?","acceptedAnswer":{"@type":"Answer","text":"Aqui mesmo, no navegador do computador ou do celular, sem instalar nada. No celular dá para pôr o jogo na tela de início pelo menu do navegador. As versões para Android (Google Play) e para Windows (Microsoft Store) estão a caminho."}},{"@type":"Question","name":"Precisa de internet?","acceptedAnswer":{"@type":"Answer","text":"Só para abrir o jogo na primeira vez. Depois ele abre e joga sem internet no mesmo navegador."}},{"@type":"Question","name":"Onde fica o meu progresso?","acceptedAnswer":{"@type":"Answer","text":"No seu aparelho, salvo sozinho. No menu do jogo há um código de progresso para continuar em outro aparelho ou guardar uma cópia."}},{"@type":"Question","name":"Quanto tempo dura uma partida?","acceptedAnswer":{"@type":"Answer","text":"Um ano do reino leva uns 22 minutos, e dá para acelerar até três vezes. O povoado cresce ao longo de várias sessões."}},{"@type":"Question","name":"Tem em outras línguas?","acceptedAnswer":{"@type":"Answer","text":"Por enquanto, só em português."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Forja do Reino: um dia no povoado","description":"Do meio-dia ao cair da noite, com um bando de bandidos no caminho. Filmado no próprio jogo.","thumbnailUrl":"https://megashooterx.github.io/forja-do-reino/arquivos/povoado.webp","contentUrl":"https://megashooterx.github.io/forja-do-reino/arquivos/povoado.mp4","uploadDate":"2026-12-23"}</script>
+<link rel="preload" as="image" href="arquivos/horas/dia.webp">
+</head>
+<body>
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href=""><img src="arquivos/icone-192.png" alt="" width="36" height="36"><span>Forja do Reino</span></a>
+    <nav>
+      <a href="#bigorna">A bigorna</a>
+      <a href="#jogo">O jogo</a>
+      <a href="#filme">Filme</a>
+      <a href="como-jogar/">Como jogar</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao ouro" href="jogar/">Jogar</a>
+    <button class="botao menu" aria-label="Abrir o menu"><span></span></button>
+  </div>
+</header>
+<main>
+<section class="abertura">
+  <img class="fundo" src="arquivos/horas/dia.webp" alt="" width="1600" height="1000" fetchpriority="high">
+  <video class="fundo" muted loop playsinline preload="none"></video>
+  <div class="miolo">
+    <img class="letreiro" src="arquivos/logo.webp" alt="Forja do Reino" width="880" height="336">
+    <h1><span>O rei encomenda armas.</span><span>Você decide a quem servir.</span></h1>
+    <p>Tire madeira e ferro da terra, forje arcos, lanças e espadas, e escolha: abastecer o rei na guerra ou guardar as armas para a liberdade do seu povo.</p>
+    <div class="acoes"><a class="botao ouro grande" href="jogar/">Jogar agora</a><a class="botao grande" href="#bigorna">Forjar uma arma aqui</a></div>
+    <p class="agora" data-dia="Aí são {hora}. No povoado também é dia: a forja está acesa." data-tarde="Aí são {hora}. No povoado o sol também está caindo." data-noite="Aí são {hora}. No povoado as janelas já acenderam." hidden></p>
+    <div class="lojas"><b>Disponível em</b><a class="loja" href="jogar/">No navegador</a><span class="loja">Google Play <small>em breve</small></span><span class="loja">Microsoft Store <small>em breve</small></span><span class="loja">itch.io <small>em breve</small></span></div>
+  </div>
+</section>
+
+<section class="rua" aria-label="A rua do povoado">
+  <canvas></canvas>
+  <p class="dica">Toque em alguém. Eles respondem.</p>
+  <script type="application/json">[[0,"O lenhador",["Uma árvore inteira, e eu de sandália.","Tora vai, tora vem.","Desculpa, árvore. Nada pessoal."]],[1,"A mineira",["Carrego pedra. Minha mãe tem orgulho.","Pesa mais que a minha consciência.","Luz no fim do túnel? Não tem."]],[2,"O padeiro",["Não comi nada pelo caminho. Quase nada.","Chegou pesando menos? Foi o vento.","Nabo de novo."]],[3,"O ferreiro",["Isto aqui fura. Perguntem como eu sei.","Para o rei ou contra o rei? Não me contam nada.","Espada boa canta. Esta resmunga."]],[4,"O de folga",["Estou supervisionando a grama.","A galinha me olhou torto de novo.","Dizem que o trabalho dignifica. Dizem."]],[5,"O lanceiro",["Em guarda! Contra o tédio.","Estou vigiando. A galinha é suspeita.","Parado eu luto muito bem."]],[6,"O cobrador do rei",["Nada pessoal. É o imposto.","Em nome do rei! Ele mandou um abraço.","Recibo? Tem. Não, não tem."]],[7,"O bandido",["Eu volto! Não volto.","Recuar é avançar ao contrário!","Deixei a panela no fogo!"]]]</script>
+</section>
+
+<section class="secao bigorna" id="bigorna">
+  <div class="miolo">
+    <h2>O rei tem pressa. Bata o ferro.</h2>
+    <p>Três pedidos, três armas. Bata quando a brasa passar pelo meio. Depois vem a parte difícil: entregar ou guardar?</p>
+    <div class="oficina">
+      <div class="palco"><canvas width="900" height="620" aria-label="A bigorna com o ferro em brasa"></canvas><b class="grito" aria-hidden="true"></b></div>
+      <div class="lado">
+        <div class="pedido"><small></small><p></p><img class="selo" src="arquivos/figuras/item-lanca.webp" alt=""></div>
+        <div class="balanca"><label>Favor do rei<i><b data-de="rei"></b></i></label><label>Força do povo<i><b data-de="povo"></b></i></label></div>
+        <div class="mesa">
+          <div class="barra" aria-hidden="true"><i class="meio"></i><i class="brasa"></i></div>
+          <button class="botao ouro grande bater">Bater</button>
+        </div>
+      </div>
+    </div>
+    <div class="carta" hidden>
+      <canvas width="1080" height="1350" role="img" aria-label="A carta do ferreiro"></canvas>
+      <div class="ao-lado">
+        <h3></h3><p class="fim-texto"></p>
+        <label>Assine a carta<input type="text" maxlength="18" autocomplete="off" placeholder="Seu nome"></label>
+        <div class="acoes"><button class="botao ouro partilha">Mandar para um amigo</button><button class="botao baixa">Baixar a imagem</button><button class="botao de-novo">Forjar de novo</button></div>
+        <p class="recado" role="status"></p>
+        <p>Isso foi um aquecimento. No jogo, o povoado inteiro depende da forja.</p>
+        <a class="botao ouro grande" href="jogar/">Fundar o meu povoado</a>
+      </div>
+    </div>
+    <script type="application/json">{"titulo":"O rei tem pressa. Bata o ferro.","texto":"Três pedidos, três armas. Bata quando a brasa passar pelo meio. Depois vem a parte difícil: entregar ou guardar?","pedidos":[{"item":"lanca","nome":"Lança","batidas":3,"pede":"O rei quer uma lança para a fronteira. Na sua mata, os lobos andam uivando.","rei":"A lança segue na carroça do rei. De noite, os lobos passam rente às casas.","povo":"O vigia fica com a lança. Os lobos rondam, olham e vão embora."},{"item":"escudo","nome":"Escudo","batidas":4,"pede":"O rei quer um escudo para a guarda dele. Há bandidos na estrada, e o seu portão é de madeira.","rei":"A guarda do rei agradece. Os bandidos também: o portão ficou sem ninguém.","povo":"O escudo fica no portão. Os bandidos batem, cansam e perguntam onde é a saída."},{"item":"espada","nome":"Espada","batidas":5,"pede":"O rei quer uma espada para o príncipe. O seu povo pede a mesma espada para ser livre.","rei":"O príncipe ganhou uma espada nova. O seu povo ganhou mais um imposto.","povo":"A espada dorme no arsenal. O cobrador do rei já perguntou por ela duas vezes."}],"graus":["Comum","Boa","Obra-prima"],"batida":["Em cheio!","Boa batida","Pegou de lado"],"fins":[{"titulo":"Povo Livre","texto":"Nada saiu do povoado. O rei já sabe o caminho até aqui, e agora sabe o motivo.","foto":"noite"},{"titulo":"Escudo do Povo","texto":"Uma arma para o rei, para ele não desconfiar. O resto ficou em casa.","foto":"tarde"},{"titulo":"Ferreiro de Dois Senhores","texto":"O rei confia em você. O povo também. Um dos dois está enganado.","foto":"tarde"},{"titulo":"Fornecedor do Reino","texto":"Três pedidos, três entregas. O rei decorou o seu nome. O seu povo também.","foto":"dia"}],"maos":["Martelo Torto","Mão Firme","Mãos de Ouro"],"pergunta":"E você, a quem serve?","site":"https://megashooterx.github.io/forja-do-reino/"}</script>
+  </div>
+</section>
+
+<section class="numeros"><div class="miolo"><div><b>25</b><span>peças para erguer</span></div><div><b>4</b><span>tamanhos de povoado, de acampamento a cidade</span></div><div><b>6</b><span>armas e armaduras para forjar</span></div><div><b>0</b><span>anúncios e compras</span></div></div></section>
+
+<section class="secao resumo" id="jogo">
+  <div class="miolo">
+    <div class="texto">
+      <h2>Um povoado, uma forja e um rei com pressa</h2>
+      <p>Forja do Reino é um jogo de estratégia e construção para jogar sozinho, feito primeiro para o celular. O reino está em guerra e o rei manda pedidos com prazo. Cada pedido cumprido rende ouro e prestígio, e é o prestígio que faz o acampamento virar vilarejo, vila e cidade.</p>
+      <ul><li>Um dedo basta: toque para construir, arraste para andar pelo mapa.</li><li>Nada joga sozinho: quem aceita pedido, vende e monta a tropa é você.</li><li>Sem pressa: o jogo salva sozinho e continua de onde parou.</li></ul>
+      <a class="botao ouro" href="jogar/">Jogar no navegador</a>
+    </div>
+    <div class="celular" aria-hidden="true"><div class="vidro"><img src="arquivos/telas/celular-1-povoado.webp" alt="" width="540" height="960"><img src="arquivos/telas/celular-2-construir.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-3-pedidos.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-4-armaria.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-5-ataque.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-6-tropa.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-7-noite.webp" alt="" width="540" height="960" loading="lazy"><img src="arquivos/telas/celular-8-inverno.webp" alt="" width="540" height="960" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="secao clara filme" id="filme">
+  <div class="miolo">
+    <h2>Um dia no povoado</h2>
+    <p>Do meio-dia ao cair da noite, com um bando de bandidos no caminho. Filmado no próprio jogo.</p>
+    <div class="quadro">
+      <video playsinline loop preload="none" data-src="arquivos/povoado.mp4"></video>
+      <img class="capa" src="arquivos/telas/cinema-1-dia.webp" alt="O povoado visto de cima: casas, a tenda do Centro, a forja, as torres e a paliçada" loading="lazy" width="1600" height="900">
+      <button class="tocar" aria-label="Tocar o filme"><span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="secao verbos" id="como">
+  <div class="miolo">
+    <h2>Quatro verbos e mais nada</h2>
+    <div class="grade">
+      <article class="cartao"><img src="arquivos/telas/pc-1-povoado.webp" alt="" loading="lazy" width="1280" height="720"><div><h3>Extrair</h3><p>Lenhador, mina de ferro e mina de carvão. O povo leva o que sai da terra até as oficinas.</p></div></article>
+      <article class="cartao"><img src="arquivos/telas/pc-3-armaria.webp" alt="" loading="lazy" width="1280" height="720"><div><h3>Forjar</h3><p>Arco, flechas, lança, escudo, espada e cota. O ferreiro melhora com a prática, e arma boa vale mais.</p></div></article>
+      <article class="cartao"><img src="arquivos/telas/pc-2-pedidos.webp" alt="" loading="lazy" width="1280" height="720"><div><h3>Entregar</h3><p>O rei paga em ouro e prestígio, e cada pedido tem prazo. O que sobra vai para o mercado ou fica no arsenal.</p></div></article>
+      <article class="cartao"><img src="arquivos/telas/pc-4-ataque.webp" alt="" loading="lazy" width="1280" height="720"><div><h3>Defender</h3><p>Do vilarejo em diante, os bandidos vêm. Feche o povoado com a paliçada: eles vão ao portão, e é ali que as torres atiram.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="secao clara">
+  <div class="miolo">
+    <div class="bloco"><div class="figura retrato"><img src="arquivos/telas/celular-3-pedidos.webp" alt="" loading="lazy"></div><div><h2>O rei é o relógio</h2><p>Sempre há um pedido, um prazo ou uma cobrança à vista. Cada pedido mostra o prêmio e o tempo que resta: aceite o que cabe na sua forja.</p></div></div>
+    <div class="bloco"><div class="figura paisagem"><img src="arquivos/telas/cinema-1-dia.webp" alt="" loading="lazy"></div><div><h2>Gente com nome</h2><p>Cada morador tem nome, ofício, humor e o que dizer. Eles carregam, erguem as obras e ficam melhores no que fazem todo dia.</p></div></div>
+    <div class="bloco"><div class="figura retrato"><img src="arquivos/telas/celular-5-ataque.webp" alt="" loading="lazy"></div><div><h2>Feche o portão</h2><p>A paliçada segura, o portão deixa a sua gente passar e a torre atira em quem ficou do lado de fora. Povoado fechado não tem lobo de noite nem ladrão de galinha.</p></div></div>
+  </div>
+</section>
+
+<section class="secao horas" id="horas">
+  <div class="miolo">
+    <h2>Arraste o sol</h2>
+    <p>É o mesmo povoado, a qualquer hora e nas duas pontas do ano. Tudo aqui foi fotografado dentro do jogo.</p>
+    <div class="janela">
+      <div class="vistas"><img data-hora="dia" src="arquivos/horas/dia.webp" alt="" loading="lazy" width="1600" height="1000" class="vista"><img data-hora="tarde" src="arquivos/horas/tarde.webp" alt="" loading="lazy" width="1600" height="1000"><img data-hora="noite" src="arquivos/horas/noite.webp" alt="" loading="lazy" width="1600" height="1000"><img data-hora="neve-dia" src="arquivos/horas/neve-dia.webp" alt="" loading="lazy" width="1600" height="1000"><img data-hora="neve-tarde" src="arquivos/horas/neve-tarde.webp" alt="" loading="lazy" width="1600" height="1000"><img data-hora="neve-noite" src="arquivos/horas/neve-noite.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+      <div class="ano"><button class="botao pequeno ativo" data-ano-em="verao">Verão</button><button class="botao pequeno" data-ano-em="inverno">Inverno</button></div>
+    </div>
+    <input class="sol" type="range" min="0" max="100" value="20" aria-label="A hora do dia no povoado">
+    <p class="legenda" role="status"></p>
+    <script type="application/json">{"dia":"Meio-dia. A forja bate, o povo carrega, e a carroça do rei espera na estrada.","tarde":"Pôr do sol. Quem está fora volta, e o portão continua abrindo só para os seus.","noite":"Noite. As janelas acendem, quem anda leva lamparina, e as torres não dormem.","neve-dia":"Inverno. A fazenda para: vive-se do que foi guardado no outono.","neve-tarde":"Tarde de inverno. A lenha no estoque decide se a noite vai ser boa.","neve-noite":"Noite de inverno. É quando os lobos chegam mais perto da cerca."}</script>
+  </div>
+</section>
+
+<section class="secao clara fins" id="fins">
+  <div class="miolo">
+    <h2>Quatro jeitos de acabar com esta história</h2>
+    <p>Quando o povoado vira vila, a pergunta do rei vira a sua. Toque numa carta para ver o preço.</p>
+    <div class="cartas">
+      <button class="virada" aria-pressed="false"><span class="frente"><img src="arquivos/figuras/item-arco.webp" alt="" loading="lazy"><b>Servir até o fim</b><small>Vire a cidade que arma o reino inteiro.</small></span><span class="verso"><b>Servir até o fim</b><small>Chegue a Cidade, com 100 de prestígio em pedidos cumpridos, e torne-se o fornecedor oficial do reino.</small></span></button>
+      <button class="virada" aria-pressed="false"><span class="frente"><img src="arquivos/figuras/item-barra.webp" alt="" loading="lazy"><b>Comprar a liberdade</b><small>Todo rei tem um preço. O dele é alto.</small></span><span class="verso"><b>Comprar a liberdade</b><small>Junte 2.500 de ouro e pague a carta de foral: povoado livre, sem imposto. Os bandidos continuam.</small></span></button>
+      <button class="virada" aria-pressed="false"><span class="frente"><img src="arquivos/figuras/item-escudo.webp" alt="" loading="lazy"><b>Unir as aldeias</b><small>Sozinho você é um povoado. Com quatro, uma liga.</small></span><span class="verso"><b>Unir as aldeias</b><small>Ganhe a confiança das quatro aldeias vizinhas e proclame a liga: o rei fica sem ter com quem marchar.</small></span></button>
+      <button class="virada" aria-pressed="false"><span class="frente"><img src="arquivos/figuras/item-espada.webp" alt="" loading="lazy"><b>Romper com o rei</b><small>Ele vem. Três vezes.</small></span><span class="verso"><b>Romper com o rei</b><small>Tenha 6 soldados e o povo do seu lado, e aguente três ondas de tropa do rei na sua estrada: 5, 8 e 12 homens.</small></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="secao telas" id="telas">
+  <div class="miolo"><h2>As telas do jogo</h2><p>Tiradas da versão que está no ar, no tamanho de um celular.</p></div>
+  <div class="faixa"><figure><img src="arquivos/telas/celular-1-povoado.webp" alt="O povoado" loading="lazy" width="540" height="960"><figcaption>O povoado</figcaption></figure><figure><img src="arquivos/telas/celular-2-construir.webp" alt="Construir" loading="lazy" width="540" height="960"><figcaption>Construir</figcaption></figure><figure><img src="arquivos/telas/celular-3-pedidos.webp" alt="Pedidos do rei" loading="lazy" width="540" height="960"><figcaption>Pedidos do rei</figcaption></figure><figure><img src="arquivos/telas/celular-4-armaria.webp" alt="A armaria" loading="lazy" width="540" height="960"><figcaption>A armaria</figcaption></figure><figure><img src="arquivos/telas/celular-5-ataque.webp" alt="O ataque" loading="lazy" width="540" height="960"><figcaption>O ataque</figcaption></figure><figure><img src="arquivos/telas/celular-6-tropa.webp" alt="A tropa" loading="lazy" width="540" height="960"><figcaption>A tropa</figcaption></figure><figure><img src="arquivos/telas/celular-7-noite.webp" alt="A noite" loading="lazy" width="540" height="960"><figcaption>A noite</figcaption></figure><figure><img src="arquivos/telas/celular-8-inverno.webp" alt="O inverno" loading="lazy" width="540" height="960"><figcaption>O inverno</figcaption></figure></div>
+</section>
+
+<section class="secao clara perguntas" id="perguntas">
+  <div class="miolo">
+    <h2>Perguntas</h2>
+    <div class="lista"><details><summary>Forja do Reino é grátis?</summary><p>É. O jogo não tem anúncio nem compra dentro dele.</p></details><details><summary>Onde dá para jogar?</summary><p>Aqui mesmo, no navegador do computador ou do celular, sem instalar nada. No celular dá para pôr o jogo na tela de início pelo menu do navegador. As versões para Android (Google Play) e para Windows (Microsoft Store) estão a caminho.</p></details><details><summary>Precisa de internet?</summary><p>Só para abrir o jogo na primeira vez. Depois ele abre e joga sem internet no mesmo navegador.</p></details><details><summary>Onde fica o meu progresso?</summary><p>No seu aparelho, salvo sozinho. No menu do jogo há um código de progresso para continuar em outro aparelho ou guardar uma cópia.</p></details><details><summary>Quanto tempo dura uma partida?</summary><p>Um ano do reino leva uns 22 minutos, e dá para acelerar até três vezes. O povoado cresce ao longo de várias sessões.</p></details><details><summary>Tem em outras línguas?</summary><p>Por enquanto, só em português.</p></details></div>
+  </div>
+</section>
+
+<section class="secao final" style="--foto: url('telas/cinema-5-por-do-sol.webp')">
+  <div class="miolo">
+    <img src="arquivos/logo.webp" alt="Forja do Reino" loading="lazy" width="880" height="336">
+    <h2>Acenda a forja</h2>
+    <p>O primeiro arco sai nos primeiros minutos.</p>
+    <a class="botao ouro grande" href="jogar/">Jogar agora</a>
+    <div class="lojas"><b>Disponível em</b><a class="loja" href="jogar/">No navegador</a><span class="loja">Google Play <small>em breve</small></span><span class="loja">Microsoft Store <small>em breve</small></span><span class="loja">itch.io <small>em breve</small></span></div>
+  </div>
+</section>
+</main>
+<footer class="pe">
+  <div class="miolo">
+    <div class="colunas">
+      <div class="sobre">
+        <div class="marca"><img src="arquivos/icone-192.png" alt="" width="40" height="40">Forja do Reino</div>
+        <p>O rei encomenda armas. Você decide a quem servir.</p>
+      </div>
+      <div><h3>O jogo</h3><ul>
+        <li><a href="#jogo">O que é</a></li><li><a href="#bigorna">A bigorna</a></li><li><a href="como-jogar/">Como jogar</a></li><li><a href="jogo-de-construir-povoado/">Construir um povoado</a></li><li><a href="jogo-medieval-gratis/">Jogo medieval grátis</a></li><li><a href="jogo-offline-sem-anuncio/">Offline e sem anúncio</a></li><li><a href="jogo-de-ferreiro/">Jogo de ferreiro</a></li>
+      </ul></div>
+      <div><h3>Onde jogar</h3><ul>
+        <li><a href="jogar/">No navegador</a></li><li>Google Play <small>(em breve)</small></li><li>Microsoft Store <small>(em breve)</small></li><li>itch.io <small>(em breve)</small></li>
+      </ul></div>
+      <div><h3>Estúdio</h3><ul>
+        <li><a href="contato.html">Fale com a gente</a></li><li><a href="imprensa/">Para a imprensa</a></li><li><a href="privacidade.html">Privacidade</a></li>
+      </ul></div>
+    </div>
+    <p class="fim">© <span data-ano>2026</span> Praia Mar Dev. Feito no Brasil. Versão 0.1.0 do jogo.</p>
+  </div>
+</footer>
+<script src="arquivos/site.js" defer></script><script src="arquivos/rua.js" defer></script><script src="arquivos/bigorna.js" defer></script>
+</body>
+</html>

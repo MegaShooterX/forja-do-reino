@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja do Reino</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://megashooterx.github.io/forja-do-reino/">
+<script>
+(() => {
+  const de = (new URLSearchParams(location.search).get('s') || 'link').replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || 'link';
+  const play = "", microsoft = "", ua = navigator.userAgent;
+  let destino = '../';
+  if (play && /Android/i.test(ua)) destino = play + (play.includes('?') ? '&' : '?') + 'referrer=' + encodeURIComponent('utm_source=' + de + '&utm_medium=go');
+  else if (microsoft && /Windows NT/i.test(ua)) destino = microsoft + (microsoft.includes('?') ? '&' : '?') + 'cid=' + encodeURIComponent(de);
+  location.replace(destino);
+})();
+</script>
+</head>
+<body><p><a href="../">Forja do Reino</a></p></body>
+</html>
