@@ -528,6 +528,13 @@
   #estadoDoSave:empty { display: none; }
   #gloria .janela { width: min(540px, 100%); }
   #gloriaTitulo { font-size: 34px; line-height: 1.1; }
+  /* a bigorna: a cena ocupa a largura da folha e o botão de bater fica embaixo, onde o polegar alcança */
+  .bigorna { width: min(480px, 100%); gap: var(--folga); }
+  #bigornaTela { display: block; width: 100%; height: auto; border: 2.5px solid var(--traco); border-radius: var(--raio-p); background: #1b110a; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .bigorna.capa > p { width: 100%; max-width: none; min-height: 84px; display: grid; place-items: center; padding: 10px 14px; font-size: var(--l3); }
+  .fila-da-bigorna { display: grid; gap: 4px; width: 100%; }
+  .fila-da-bigorna > .botao { width: 100%; touch-action: manipulation; }
+  .fila-da-bigorna > .botao.quieto { min-height: var(--alto-p); font-size: var(--l3); }
   .cronica { width: 100%; max-height: 32vh; overflow: hidden auto; margin: 0; padding: 0 8px 0 18px; display: grid; gap: 6px; text-align: left; }
   .janela .cronica li { font-size: var(--l2); color: var(--suave); }
   /* a fundação: um cartão no pé da tela, com o mapa livre para o toque */
@@ -800,6 +807,12 @@
     .capa > p:not(.nota) { grid-column: 1; grid-row: 2 / span 2; align-self: start; font-size: var(--l3); }
     .capa .botao { grid-column: 2; min-width: 170px; min-height: 44px; }
     .capa #notaDoSave { grid-column: 1 / -1; max-width: none; }
+    .capa.bigorna { grid-template-columns: auto minmax(180px, 1fr); padding: 14px 16px; }
+    .bigorna h2 { grid-column: 2; grid-row: 1; }
+    #bigornaTela { grid-column: 1; grid-row: 1 / span 3; width: auto; height: min(300px, calc(100vh - 64px)); }
+    .bigorna.capa > p { grid-column: 2; grid-row: 2; min-height: 0; }
+    .fila-da-bigorna { grid-column: 2; grid-row: 3; }
+    .fila-da-bigorna > .botao { min-width: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -967,7 +980,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 18:19)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 19:11)</p>
   </div>
 </div>
 
@@ -984,13 +997,13 @@
     <h2>Como jogar</h2>
     <div id="ajudaTopicos" class="lista">
       <details class="topico" name="ajuda" open><summary><svg class="ic"><use href="#i-coroa"/></svg>O jogo</summary><p>O rei está em guerra e encomenda armas. Você tira madeira e ferro da terra, forja, e decide o que entrega a ele e o que guarda para o seu povo.</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pergaminho"/></svg>Pedidos</summary><p>Em Pedidos fica o que o rei encomenda. Aceite, produza e <span class="no-dedo">toque</span><span class="no-rato">clique</span> na ficha acesa do mapa para entregar. Cada pedido paga ouro e prestígio, e é o prestígio que faz o povoado subir de nível e abrir peças novas. Prazo estourado custa multa e o favor do rei.</p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pergaminho"/></svg>Pedidos</summary><p>Em Pedidos fica o que o rei encomenda. Aceite, produza e <span class="no-dedo">toque</span><span class="no-rato">clique</span> na ficha acesa do mapa para entregar. Cada pedido paga ouro e prestígio, e é o prestígio que faz o povoado subir de nível e abrir peças novas. Prazo estourado custa multa e o favor do rei. Com bandido a caminho, mandar as armas embora custa apoio do povo: aí você decide se entrega ou guarda.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-marreta"/></svg>Construir</summary><p><span class="no-dedo">Escolha a peça na gaveta, toque no lugar e confirme. Dá para trocar de lugar antes de confirmar.</span><span class="no-rato">Escolha a peça na barra e clique no lugar, ou arraste a peça da barra e solte no mapa.</span> Peça com cadeado mostra o nível em que chega. Quem está livre busca o material e ergue a obra; sem ninguém livre, ela anda devagar.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-picareta"/></svg>Extrair</summary><p>O Lenhador vai na beira do mato: quanto mais árvores ao alcance, melhor. A Mina fica em cima de uma jazida. Árvores e jazidas acabam: o Colheitador replanta o mato, e a Picareta sonda a jazida antes de abrir a mina. Cada peça para sozinha quando o estoque já tem o bastante (Manter no estoque, no painel dela).</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-bigorna"/></svg>Forjar</summary><p>A Armaria já faz arcos e flechas só com madeira. Com a Mina e a Forja, o minério vira barra, e a barra, lança. Mais adiante vêm escudo, espada, cota e aço. Pedido aceito do rei passa na frente do que você escolheu.</p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-bigorna"/></svg>Forjar</summary><p>A Armaria já faz arcos e flechas só com madeira. Com a Mina e a Forja, o minério vira barra, e a barra, lança. Mais adiante vêm escudo, espada, cota e aço. Pedido aceito do rei passa na frente do que você escolheu. Quando o martelo aparece em cima da Armaria, você pode bater a arma: são quatro golpes, e golpe certo dá arma melhor.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pessoa"/></svg>Gente</summary><p>Cada morador tem nome, traço, ânimo e quatro perícias que sobem com a prática. Toda peça precisa de um operador, e quem leva e traz são os carregadores (Povoado, em Gente). Casa nova traz gente, se houver comida. <span class="no-rato">Arraste um morador até uma peça para lhe dar a tarefa.</span><span class="no-dedo">Toque num morador e use Dar tarefa.</span></p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-comida"/></svg>Comida e lenha</summary><p>Cada um come a cada <span id="ajudaRefeicao">80 s</span>; no inverno o povoado também queima madeira. A fazenda para no inverno: chegue nele com comida guardada. O Celeiro guarda comida; o Armazém, de tudo.</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-defesa"/></svg>Defender</summary><p>Do Vilarejo em diante os bandidos aparecem. O Quartel arma moradores com o que a armaria fez; toque num soldado e depois no chão para posicioná-lo. A Paliçada fecha o povoado, e o sino arma todo mundo numa emergência.</p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-defesa"/></svg>Defender</summary><p>Do Vilarejo em diante os bandidos aparecem. O Quartel arma moradores com o que a armaria fez; toque num soldado e depois no chão para posicioná-lo. A Paliçada fecha o povoado, e o sino arma todo mundo numa emergência. Obra-prima fica mais forte a cada ataque que segura: guarde a sua.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-castelo"/></svg>O rei e os quatro finais</summary><p>Toda primavera vem o cobrador. Pagar agrada o rei; recusar agrada o povo. Você pode virar cidade servindo o rei, vencer a guerra de independência, comprar a carta de foral ou unir as aldeias numa liga.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-relogio"/></svg>Tempo e mapa</summary><p>O povoado anda sem pressa, de propósito. Quando for só esperar, o botão 1×, no alto, apressa o tempo. <span class="no-rato">Arraste o chão para mover o mapa; a roda do mouse aproxima. No teclado: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> movem, <kbd>H</kbd> Centro, <kbd>G</kbd> povoado, <kbd>V</kbd> velocidade, <kbd>C</kbd> camadas, <kbd>B</kbd> sino.</span><span class="no-dedo">Arraste com um dedo; com dois, aproxime e afaste. Os botões da direita tocam o sino, mostram as camadas, voltam ao Centro e trocam o zoom. Segurar o dedo num botão explica o que ele faz.</span></p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-cadeado"/></svg>Privacidade</summary><p>O jogo não coleta nem envia nada sobre você. O povoado salvo fica só neste aparelho. A política completa está em <b>megashooterx.github.io/forja-do-reino/privacidade.html</b></p></details>
@@ -1014,6 +1027,18 @@
     <p id="batismoTexto"></p>
     <input type="text" id="batismoNome" maxlength="24" autocomplete="off">
     <button id="batismoOk" class="botao ouro">Batizar</button>
+  </div>
+</div>
+
+<div id="bigorna" class="cortina" hidden>
+  <div class="moldura janela capa bigorna">
+    <h2 id="bigornaTitulo"></h2>
+    <canvas id="bigornaTela" aria-hidden="true"></canvas>
+    <p id="bigornaTexto" aria-live="polite"></p>
+    <div class="fila-da-bigorna">
+      <button id="bigornaBater" class="botao ouro">Bater</button>
+      <button id="bigornaSair" class="botao quieto">Deixar com o ferreiro</button>
+    </div>
   </div>
 </div>
 
@@ -1389,6 +1414,7 @@ function novoJogo(s, livre, centro) {
   comecaRoca();
   comecaNegocio();
   comecaForja();
+  comecaObras();
   comecaGuerra();
   comecaMundo();
   comecaNarrador();
@@ -1970,6 +1996,7 @@ function tira(item, n, grauMinimo) {
       while (grau <= 2 && graus[item][grau] === 0) grau++;
       if (grau > 2) break;                             // não há mais peça com o grau pedido
       graus[item][grau]--;
+      if (grau === 2) saiObra(item);                   // obra-prima que vai embora leva a história dela
     }
     estoque[item]--;
     saiu.push(grau);
@@ -2294,8 +2321,8 @@ function poeNaBigorna(peca, receita) {
 function receitaDoPedido(peca) {
   const receitas = TIPOS[peca.tipo].receitas;
   let pedido = null;
-  for (const c of contratos) {
-    if (!receitas[c.item] || !receitaLiberada(peca, c.item) || quantos(c.item, c.grauMinimo) >= c.quantidade) continue;
+  for (const c of apelo ? contratos.concat({ item: apelo.item, quantidade: apelo.n, grauMinimo: 0, restante: apelo.restante }) : contratos) {   // a promessa feita a uma aldeia conta como pedido
+    if (!receitas[c.item] || !receitaLiberada(peca, c.item) || (quantos(c.item, c.grauMinimo) >= c.quantidade && estoque[c.item] >= prometido(c.item))) continue;
     if (!pedido || c.restante < pedido.restante) pedido = c;
   }
   return pedido ? pedido.item : null;
@@ -2398,7 +2425,8 @@ function atualizaPeca(peca) {
   if (TIPOS[peca.tipo].bicho) { atualizaCriacao(peca); return; }
   if (peca.pressa > 0) peca.pressa--;
   if (peca.folego > 0) peca.folego--;
-  const t = TIPOS[peca.tipo], m = peca.operador;
+  if (peca.brasa > 0) peca.brasa--;
+  const t = TIPOS[peca.tipo];
   if (peca.servico) { atualizaServico(peca); return; }  // afiar uma arma pronta ocupa a bigorna
   if (t.entregaSozinha && peca.saida > 0 && cabe(t.produz)) { peca.saida--; guarda(t.produz, 0); }   // o que ficou na porta com o depósito cheio segue quando abre espaço
   if (t.receitas && (peca.timer === 0 || !podeProduzir(peca))) {   // entre uma peça e outra (ou parada), a armaria vê o que forjar agora
@@ -2415,7 +2443,14 @@ function atualizaPeca(peca) {
   peca.timer += ritmoDaPeca(peca);
   if (peca.timer < duracao(peca)) return;
   peca.timer = 0;
-  const gasta = gastaDe(peca);
+  acabaUnidade(peca);
+}
+
+// Uma unidade ficou pronta: gasta o que pede, sai para a bandeja e ensina quem a fez. "nota" só vem quando foi o jogador quem
+// bateu (ver martela). Devolve o grau da arma, quando é arma.
+function acabaUnidade(peca, nota) {
+  const t = TIPOS[peca.tipo], m = peca.operador, gasta = gastaDe(peca);
+  let grau = 0;
   for (const item in gasta) peca.entrada[item] -= gasta[item];
 
   if (t.perto !== undefined) {                        // lenhador: a madeira sai de uma árvore de verdade
@@ -2428,7 +2463,7 @@ function atualizaPeca(peca) {
   }
   if (t.sobre !== undefined && reservas[indice(peca.x, peca.y)] > 0 && --reservas[indice(peca.x, peca.y)] === 0) emite({ tipo: 'profunda', peca });   // mina: a jazida vai acabando; no fim, vira mina profunda
 
-  if (t.receitas) forjaItem(peca, m);
+  if (t.receitas) grau = forjaItem(peca, m, nota);
   else {
     let unidades = t.rende || 1;
     if (m && t.oficio === 'extrair' && ehMestre(m, 'extrair') && acaso() < 0.2) unidades++;   // mestre da extração às vezes tira em dobro
@@ -2449,6 +2484,7 @@ function atualizaPeca(peca) {
     m.conta.produzidos++;
   }
   emite({ tipo: 'produziu', peca });
+  return grau;
 }
 
 // "posso te entregar isso?": o armazém e o posto recebem o que couber no estoque; as outras peças, só o que gastam, até encher
@@ -3879,6 +3915,7 @@ function segundoDaRoca() {
 function prometido(item) {
   let n = 0;
   for (const c of contratos) if (c.item === item) n += c.quantidade;
+  if (apelo && apelo.item === item) n += apelo.n;
   return n;
 }
 
@@ -5608,15 +5645,16 @@ function podeEntregar(c) { return quantos(c.item, c.grauMinimo) >= c.quantidade;
 function entregaContrato(id) {
   const k = contratos.findIndex(c => c.id === id);
   if (k === -1 || !podeEntregar(contratos[k])) return false;
-  const c = contratos.splice(k, 1)[0], resto = c.premio - (c.adiantado || 0);
+  const peso = pesoDeEntregar(contratos[k]), c = contratos.splice(k, 1)[0], resto = c.premio - (c.adiantado || 0);
   tira(c.item, c.quantidade, c.grauMinimo);
   ouro += resto;
   registra(resto, 'contratos');
   prestigio += c.prestigio;
   favor = limita(favor + 2);
   contratosCumpridos++;
-  comove(0, 'respeito', 1);
-  emite({ tipo: 'cumprido', contrato: c });
+  comove(peso ? -2 : 0, 'respeito', 1);
+  apoio = limita(apoio - peso);                       // arma que sai com bandido na estrada pesa no povo
+  emite({ tipo: 'cumprido', contrato: c, apoio: peso });
   confereNivel();
   return true;
 }
@@ -5636,6 +5674,7 @@ function confereNivel() {
 }
 
 function atualizaContratos() {
+  atualizaApelo();
   for (let k = contratos.length - 1; k >= 0; k--) {
     const c = contratos[k];
     if (--c.restante > 0) continue;
@@ -5806,28 +5845,36 @@ function chancesDeGrau(item, m) {
   return { obraPrima, boa };
 }
 
-function rolaGrau(peca, m) {
-  const item = peca.receita, sorte = sorteia(), { obraPrima, boa } = chancesDeGrau(item, m);
-  let grau = sorte < obraPrima ? 2 : sorte < obraPrima + boa ? 1 : 0;
+// A mão do jogador soma às chances do ferreiro: golpe certo dá peça boa quase sempre e, acima de 0,6 de nota, obra-prima às vezes.
+function chancesComAMao(item, m, nota) {
+  const { obraPrima, boa } = chancesDeGrau(item, m);
+  return nota === undefined ? { obraPrima, boa } : { obraPrima: obraPrima + Math.max(0, nota - 0.6) * 0.7, boa: boa + 0.5 * nota };
+}
+
+function rolaGrau(peca, m, nota) {
+  const item = peca.receita, sorte = sorteia(), { obraPrima, boa } = chancesComAMao(item, m, nota);
+  let grau = sorte < obraPrima ? 2 : sorte < obraPrima + boa || nota >= MAO_FIRME ? 1 : 0;
   if (gastaDe(peca).aco) grau = Math.min(2, grau + 1);
   if (gastaDe(peca).estrela) grau = 2;
   return grau;
 }
 
-// Uma unidade saiu da bigorna.
-function forjaItem(peca, m) {
+// Uma unidade saiu da bigorna. Devolve o grau dela (3: a peça que ganhou nome de relíquia).
+function forjaItem(peca, m, nota) {
   const item = peca.receita, comEstrela = !!gastaDe(peca).estrela;
+  let saiu = 0;
   if (!ITENS[item].forjado) for (let k = 0; k < rendeDe(peca); k++) peca.lotes.push({ item, grau: 0 });
   else {
-    const grau = rolaGrau(peca, m);
-    if (comEstrela && m && ehMestre(m, 'forjar')) criaReliquia(item, m.nome);   // mestre com ferro-estrela: a peça ganha nome e não vai para a pilha
-    else peca.lotes.push({ item, grau });
+    const grau = saiu = rolaGrau(peca, m, nota);
+    if (comEstrela && m && ehMestre(m, 'forjar')) { criaReliquia(item, m.nome); saiu = 3; }   // mestre com ferro-estrela: a peça ganha nome e não vai para a pilha
+    else { peca.lotes.push({ item, grau }); if (grau === 2) nasceObra(item, m ? m.nome : '', nota !== undefined); }
     if (m && grau === 2) m.conta.obras++;
   }
   peca.saida = peca.lotes.length;
   maestria[item]++;
   peca.embalo = Math.min(30, peca.embalo + 1);         // o ferreiro pega ritmo fazendo sempre a mesma peça
   if (m) m.conta.forjados++;
+  return saiu;
 }
 
 // O que cada marco de maestria já deu para uma peça: 0, 1 (mais rápido), 2 (mais peça boa) ou 3 (mais obra-prima).
@@ -5874,7 +5921,7 @@ function empunha(m, id) {
   if (!r || r.dono || !m.soldado || m.soldado.milicia || !m.titulo || CLASSES[m.soldado.classe].arma !== r.item) return false;
   const velha = m.soldado.arma;
   if (velha.reliquia) reliquias.find(x => x.id === velha.reliquia).dono = 0;
-  else guarda(velha.item, velha.grau);
+  else guardaArma(velha);
   m.soldado.arma = { item: r.item, grau: 2, fio: 100, reliquia: r.id };
   r.dono = m.id;
   return true;
@@ -5914,6 +5961,7 @@ function atualizaServico(peca) {
   peca.servico.resta -= ritmoDe(m, 'forjar');
   if (peca.servico.resta > 0) return;
   guarda(peca.servico.item, peca.servico.grau + 1);
+  if (peca.servico.grau === 1) nasceObra(peca.servico.item, m.nome);
   ganhaXp(m, 'forjar', 2);
   emite({ tipo: 'afiou', peca, item: peca.servico.item, grau: peca.servico.grau + 1 });
   peca.servico = null;
@@ -5934,6 +5982,232 @@ function bonusDoEstudo(tipo) {
   if (tipo === 'fazenda') return estudos.arado ? 1.2 : 1;
   if (tipo === 'lenhador' || tipo === 'serraria') return estudos.serra ? 1.2 : 1;
   return 1;
+}
+
+// ============================================================
+// OBRAS: a martelada do jogador, as armas com história, o peso de entregar e o apelo das aldeias
+// ============================================================
+
+let obrasPrimas, apelo, proximoApelo;
+
+function comecaObras() {
+  obrasPrimas = [];                                   // as armas de mão que saíram obra-prima: { id, item, nome, ferreiro, vez, ano, sua, dono, abates, ataques, maos }
+  apelo = null;                                       // a promessa feita a uma aldeia: { aldeia, item, n, restante, prazo }
+  proximoApelo = 240 * SEGUNDO;
+}
+
+// ---------- a martelada: o jogador bate ele mesmo ----------
+
+// Uma arma por vez, e só melhora: quem não bate continua com a sorte do ferreiro, como sempre. Depois de cada uma a brasa
+// leva um tempo para pegar de novo; sem isso, bater toda arma viraria obrigação, e o resto do povoado, espera.
+const GOLPES_DA_MARTELADA = 4;
+const TICKS_DA_BRASA = 20 * SEGUNDO;
+const MAO_FIRME = 0.6;                                // desta média em diante a arma sai, no mínimo, boa: cabe um golpe errado
+const GOLPE_CHEIO = 0.75;                             // desta nota em diante o golpe foi em cheio (a faixa clara da barra)
+
+// Por que não dá para bater agora, ou '' se dá. Além dos motivos de a peça parar, há três só daqui.
+function impedeMartelar(peca) {
+  if (peca.tipo !== 'armaria' || !pronta(peca)) return 'nada';
+  if (!ITENS[peca.receita].forjado) return 'flechas';  // feixe de flecha não tem grau
+  if (peca.servico) return 'servico';
+  if (peca.brasa > 0) return 'brasa';
+  const motivo = motivoDeParar(peca), gasta = gastaDe(peca);
+  if (motivo === 'meta') return Object.keys(gasta).every(item => peca.entrada[item] >= gasta[item]) ? '' : 'entrada';   // o estoque já tem o que é para manter, mas uma arma melhor sempre cabe
+  return motivo;
+}
+
+// "nota" vai de 0 a 1: a média de quão perto do meio cada golpe caiu. A arma sai na hora. Devolve o grau dela (3: ganhou nome de relíquia) ou -1.
+function martela(peca, nota) {
+  if (impedeMartelar(peca)) return -1;
+  peca.timer = 0;
+  peca.brasa = TICKS_DA_BRASA;
+  capitulos.martelou = true;                          // a dica que ensina a bater não aparece mais
+  return acabaUnidade(peca, Math.max(0, Math.min(1, nota)));
+}
+
+// ---------- as armas com história ----------
+
+// Toda obra-prima de mão (arco, lança ou espada) lembra quem a forjou, de quem foi e que ataques segurou. Cada ataque que
+// ela ajuda a repelir a deixa 5% mais forte, até três: não chega à relíquia de mestre, mas dá motivo para guardá-la.
+const FORCA_POR_ATAQUE = 0.05, ATAQUES_QUE_CONTAM = 3, OBRAS_LEMBRADAS = 40;
+function temHistoria(item) { return Object.keys(CLASSES).some(c => CLASSES[c].arma === item); }
+function obraDe(arma) { return arma && arma.obra ? obrasPrimas.find(o => o.id === arma.obra) || null : null; }
+function poderDaArma(arma) {
+  const o = obraDe(arma);
+  return arma.reliquia ? PODER_DA_RELIQUIA : PODER_DO_GRAU[arma.grau] * (o ? 1 + FORCA_POR_ATAQUE * Math.min(ATAQUES_QUE_CONTAM, o.ataques) : 1);
+}
+
+function nasceObra(item, ferreiro, sua) {
+  if (!temHistoria(item)) return null;
+  const vez = 1 + obrasPrimas.reduce((n, o) => (o.item === item && o.ferreiro === (ferreiro || '') ? Math.max(n, o.vez) : n), 0);   // a segunda lança do mesmo ferreiro não pode ter o nome da primeira
+  const o = { id: proximoId++, item, nome: '', ferreiro: ferreiro || '', vez, ano: ano(), sua: !!sua, dono: 0, abates: 0, ataques: 0, maos: [] };
+  obrasPrimas.push(o);
+  if (obrasPrimas.length > OBRAS_LEMBRADAS) saiObra();
+  if (!sua && o.ferreiro) emite({ tipo: 'obra-nasceu', obra: o });
+  return o;
+}
+
+// Das que estão no arsenal, a de mais feitos (para quem vai usar) ou a de menos (para quem vai levar embora).
+function obraGuardada(item, aDeMenos) {
+  const guardadas = obrasPrimas.filter(o => !o.dono && (!item || o.item === item)), feitos = o => o.ataques * 100 + o.abates * 10 + (o.nome ? 5 : 0) + (o.sua ? 1 : 0);
+  return guardadas.length ? guardadas.reduce((a, b) => ((aDeMenos ? feitos(b) < feitos(a) : feitos(b) > feitos(a)) ? b : a)) : null;
+}
+
+// Uma obra-prima deixou o povoado (vendida, entregue, saqueada): vai a de menos história.
+function saiObra(item) {
+  const o = obraGuardada(item, true);
+  if (o) obrasPrimas.splice(obrasPrimas.indexOf(o), 1);
+}
+
+// Tira do arsenal a melhor arma daquele tipo para esta pessoa. Obra-prima de antes de as armas terem história começa a dela agora.
+function pegaArma(item, m) {
+  const arma = { item, grau: tiraMelhor(item), fio: FIO_DA_ARMA };
+  if (arma.grau === 2) {
+    const o = obraGuardada(item) || nasceObra(item, '', false);
+    if (o) { o.dono = m.id; arma.obra = o.id; }
+  }
+  return arma;
+}
+
+function guardaArma(arma) {
+  guarda(arma.item, arma.grau);
+  const o = obraDe(arma);
+  if (o) o.dono = 0;
+}
+
+function lembraDeQuem(o, nome) { if (!o.maos.includes(nome)) { o.maos.push(nome); if (o.maos.length > 4) o.maos.shift(); } }
+
+// Quem caiu com uma obra na mão: ela é recolhida do campo e volta ao arsenal, com o nome dele. Devolve true se havia o que recolher.
+function recolheObra(m) {
+  const o = obraDe(m.soldado.arma);
+  if (!o) return false;
+  lembraDeQuem(o, m.nome);
+  guardaArma(m.soldado.arma);
+  return true;
+}
+
+// O ataque acabou sem levarem nada: cada obra que estava na mão de quem ficou de pé ganha mais uma linha.
+function obrasDoAtaque(a) {
+  for (const m of moradores) {
+    if (!m.soldado || m.soldado.fora) continue;
+    const o = obraDe(m.soldado.arma);
+    if (!o) continue;
+    lembraDeQuem(o, m.nome);
+    if (++o.ataques === 1) emite({ tipo: 'obra-segurou', obra: o, morador: m, ataque: a });
+  }
+}
+
+// Soldado que já tem arma troca pela melhor do arsenal, se ela for mesmo melhor. A dele volta para lá.
+function temArmaMelhor(m) {
+  const s = m.soldado;
+  return !!s && !s.milicia && !s.fora && !!s.arma && !s.arma.reliquia && melhorGrau(s.arma.item) > s.arma.grau;
+}
+function trocaArma(m) {
+  if (!temArmaMelhor(m)) return false;
+  const velha = m.soldado.arma;
+  m.soldado.arma = pegaArma(velha.item, m);
+  guardaArma(velha);
+  return true;
+}
+// Dá uma obra que está no arsenal a quem melhor a usaria: o mais experiente da classe que ainda não tem uma.
+function quemUsaria(o) {
+  const serve = soldados().filter(m => !m.soldado.fora && CLASSES[m.soldado.classe].arma === o.item && !m.soldado.arma.reliquia && !m.soldado.arma.obra);
+  return serve.length ? serve.reduce((a, b) => (b.nivel.lutar > a.nivel.lutar ? b : a)) : null;
+}
+function daObra(id, m) {
+  const o = obrasPrimas.find(x => x.id === id && !x.dono);
+  if (!o || !m || !m.soldado || m.soldado.milicia || CLASSES[m.soldado.classe].arma !== o.item || m.soldado.arma.reliquia || graus[o.item][2] < 1) return false;
+  const velha = m.soldado.arma;
+  graus[o.item][2]--; estoque[o.item]--;
+  m.soldado.arma = { item: o.item, grau: 2, fio: FIO_DA_ARMA, obra: o.id };
+  o.dono = m.id;
+  guardaArma(velha);
+  return true;
+}
+function daNomeAObra(id, nome) {
+  const o = obrasPrimas.find(x => x.id === id);
+  nome = String(nome || '').replace(/[<>"&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  if (!o || !nome) return false;
+  o.nome = nome;
+  return true;
+}
+
+// ---------- entregar ou guardar, com bandido na estrada ----------
+
+function bandoAVista() { return ataque && ataque.tipo === 'bandidos' ? ataque.quantos : mensageiro && mensageiro.tipo === 'tributo' ? mensageiro.quantos : 0; }
+function quemDefende() { return soldados().filter(m => !m.soldado.fora).length + pecas.filter(p => p.tipo === 'torre' && pronta(p) && p.operador).length; }
+
+// Mandar armas embora com um bando a caminho, e sem defesa que dê conta dele, custa apoio: o povo vê as carroças saírem.
+// Quanto menos defesa para cada bandido, mais pesa; com um soldado (ou torre com vigia) para cada um, ninguém reclama.
+function pesoDeEntregar(c) {
+  const vem = bandoAVista(), ha = quemDefende();
+  return !vem || classeDe(c.item) !== 'armas' || ha >= vem ? 0 : Math.max(3, Math.ceil(Math.min(12, 6 + c.quantidade) * (1 - ha / vem)));
+}
+
+// A outra resposta: as armas ficam para o povo. O pedido do rei acaba ali, sem prêmio e sem multa, e ele não gosta.
+const FAVOR_DE_GUARDAR = 6;
+function guardaParaOPovo(id) {
+  const c = contratos.find(x => x.id === id), peso = c ? pesoDeEntregar(c) : 0;
+  if (!peso || !podeEntregar(c)) return false;
+  contratos.splice(contratos.indexOf(c), 1);
+  if (c.adiantado) { ouro = Math.max(-DIVIDA_MAXIMA, ouro - c.adiantado); registra(-c.adiantado, 'contratos'); }
+  if (!finais.independente) favor = limita(favor - FAVOR_DE_GUARDAR);
+  apoio = limita(apoio + peso);
+  comove(3, 'afeto', 3);
+  emite({ tipo: 'guardou-para-o-povo', contrato: c, apoio: peso });
+  return true;
+}
+
+// ---------- o apelo: uma aldeia pede armas na mesma hora que o rei ----------
+
+const APOIO_DO_APELO = 8, CONFIANCA_DO_APELO = 20, FALTA_AO_APELO = { apoio: 6, confianca: 15 };
+
+// O pedido do rei com que a aldeia concorre: arma que o povoado sabe fazer, ainda por juntar e com prazo que dê para tentar.
+function pedidoDisputado() {
+  return contratos.find(c => ITENS[c.item].forjado && TIPOS.armaria.receitas[c.item] && c.restante > 50 * SEGUNDO && !podeEntregar(c) && pecas.some(p => p.tipo === 'armaria' && pronta(p) && receitaLiberada(p, c.item))) || null;
+}
+
+function prometeAAldeia(r) {
+  const passou = PRAZO_DO_MENSAGEIRO - r.restante, prazo = Math.max(25 * SEGUNDO, r.dados.prazo - passou);
+  apelo = { aldeia: r.dados.aldeia, item: r.dados.item, n: r.dados.n, restante: prazo, prazo };
+}
+
+function podeAtender() { return !!apelo && estoque[apelo.item] >= apelo.n; }
+
+// Quantas armas faltariam para a aldeia se este pedido do rei fosse entregue agora (0: dá para os dois, ou não é a mesma arma).
+function faltariaParaAldeia(c) { return apelo && apelo.item === c.item ? Math.max(0, Math.min(apelo.n, apelo.n + c.quantidade - estoque[c.item])) : 0; }
+
+function atendeApelo() {
+  if (!podeAtender()) return false;
+  const p = apelo, a = aldeiaDe(p.aldeia);
+  apelo = null;
+  tira(p.item, p.n);
+  a.armas += p.n;
+  a.confianca = limita(a.confianca + CONFIANCA_DO_APELO);
+  apoio = limita(apoio + APOIO_DO_APELO);
+  comove(2, 'afeto', 3);
+  let trouxe = 0;                                     // não têm ouro: pagam com o que fazem
+  for (; trouxe < 2 * p.n && cabe(a.vende[0]); trouxe++) guarda(a.vende[0], 0);
+  escreveDiario(`${a.nome} recebeu as armas que pediu e não esquece quem mandou.`);
+  emite({ tipo: 'atendeu', aldeia: a, apelo: p, item: a.vende[0], trouxe });
+  return true;
+}
+
+function atualizaApelo() {
+  if (!apelo || --apelo.restante > 0) return;
+  const p = apelo, a = aldeiaDe(p.aldeia);
+  apelo = null;
+  a.confianca = Math.max(0, a.confianca - FALTA_AO_APELO.confianca);
+  apoio = limita(apoio - FALTA_AO_APELO.apoio);
+  comove(-2);
+  escreveDiario(`${a.nome} esperou pelas armas prometidas, e elas não chegaram.`);
+  emite({ tipo: 'faltou', aldeia: a, apelo: p });
+}
+
+// Aldeia armada (três armas ou mais) segura um bandido na estrada quando o bando vem para cá; duas, no máximo, e sempre sobra um.
+function seguradosNaEstrada(quantos) {
+  const armadas = mundo.aldeias.filter(a => a.dono !== 'bandidos' && a.armas >= 3).slice(0, Math.min(2, quantos - 1));
+  return { n: armadas.length, aldeias: armadas.map(a => a.id) };
 }
 
 // ============================================================
@@ -6048,7 +6322,7 @@ function temLiderPerto(m) {
 function danoDe(m, alvo) {
   const s = m.soldado, inimigo = INVASORES[alvo.tipo], bando = alvo.tipo === 'bandido' || alvo.tipo === 'salteador';
   let d = CLASSES[s.classe].dano * (1 + 0.12 * (nivelEfetivo(m, 'lutar') - 1));
-  if (s.arma) d *= (s.arma.reliquia ? PODER_DA_RELIQUIA : PODER_DO_GRAU[s.arma.grau]) * (s.arma.fio <= 0 ? 0.6 : 1) * (s.milicia ? 1.5 : 1);
+  if (s.arma) d *= poderDaArma(s.arma) * (s.arma.fio <= 0 ? 0.6 : 1) * (s.milicia ? 1.5 : 1);
   let vantagem = (VANTAGEM[s.classe] && VANTAGEM[s.classe][inimigo.classe]) || 1;
   if (m.ramo === 'piqueiro' && inimigo.classe === 'cavaleiro') vantagem = 2;
   d *= vantagem;
@@ -6092,7 +6366,7 @@ function treina(quartel, classe, m) {
   if (c.cavalo) { if (daCasa) daCasa.cavalos--; else ouro -= c.cavalo; }
   const posto = postoDoQuartel(quartel);
   m.trabalho = { tipo: 'soldado', quartel };
-  m.soldado = novoCombatente(classe, { item: c.arma, grau: tiraMelhor(c.arma), fio: FIO_DA_ARMA }, posto.x + 0.5, posto.y + 0.5, posto, quartel.postura);
+  m.soldado = novoCombatente(classe, pegaArma(c.arma, m), posto.x + 0.5, posto.y + 0.5, posto, quartel.postura);
   m.soldado.vida = vidaMaxima(m);
   return true;
 }
@@ -6118,7 +6392,7 @@ function devolveEquipamento(m) {
   if (s.arma && s.arma.reliquia) {
     const r = reliquias.find(x => x.id === s.arma.reliquia);
     if (r) r.dono = 0;
-  } else if (s.arma) guarda(s.arma.item, s.arma.grau);
+  } else if (s.arma) guardaArma(s.arma);
   if (s.cota >= 0) guarda('cota', s.cota);
   if (s.escudo >= 0) guarda('escudo', s.escudo);
   m.soldado = null;
@@ -6323,7 +6597,7 @@ function tocaSino(liga) {
 
 function dispensaMiliciano(m) {
   const s = m.soldado, t = m.trabalho;
-  if (s.arma) guarda(s.arma.item, s.arma.grau);
+  if (s.arma) guardaArma(s.arma);
   if (s.cota >= 0) guarda('cota', s.cota);
   if (s.escudo >= 0) guarda('escudo', s.escudo);
   if (m.corpo) Object.assign(m.corpo, { x: s.x, y: s.y, caminho: null, chegou: false, passeio: null });   // larga as armas onde está e volta andando ao que fazia
@@ -6383,7 +6657,7 @@ function atualizaSoldado(m) {
     s.armando = false;
     s.caminho = null;
     if (!longe) {                                     // chegou: a melhor lança, a melhor cota e o melhor escudo que houver (sem caminho até lá, vai de forcado mesmo)
-      if (melhorGrau('lanca') >= 0) s.arma = { item: 'lanca', grau: tiraMelhor('lanca'), fio: FIO_DA_ARMA };
+      if (melhorGrau('lanca') >= 0) s.arma = pegaArma('lanca', m);
       if (melhorGrau('cota') >= 0) { s.cota = tiraMelhor('cota'); s.cotaFio = FIO_DA_COTA; }
       if (melhorGrau('escudo') >= 0) s.escudo = tiraMelhor('escudo');
     }
@@ -6433,6 +6707,8 @@ function ataca(m, alvo) {
   ganhaXp(m, 'lutar', abateu ? 4 : 1);
   if (abateu) {
     m.conta.abates++;
+    const o = obraDe(s.arma);
+    if (o) o.abates++;
     if (alvo.tipo === 'bandido' || alvo.tipo === 'salteador') { if (++m.conta.bandidos >= 5) ganhaFeito(m, 'matador'); }
   }
   emite({ tipo: 'golpe', de: { x: s.x, y: s.y }, para: { x: alvo.x, y: alvo.y }, flecha: atira });
@@ -6613,14 +6889,14 @@ function recolheCaidos() {
     if (s.arma && s.arma.reliquia) {                    // a relíquia é recolhida do campo e volta ao arsenal
       const r = reliquias.find(x => x.id === s.arma.reliquia);
       if (r) r.dono = 0;
-    }
+    } else recolheObra(m);                              // a obra-prima também
     const t = m.trabalho;
     abreVaga(m);
     if (t && t.tipo === 'peca') t.peca.operador = null;
     else if (t && t.tipo === 'rota') t.rota.trabalhadores.splice(t.rota.trabalhadores.indexOf(m), 1);
     lapides[m.nome] = { ano: ano(), abates: m.conta.abates, classe: s.classe, titulo: m.titulo };
     m.trabalho = null;
-    m.soldado = null;                                 // a arma e a cota se perdem com ele
+    m.soldado = null;                                 // a arma comum e a cota se perdem com ele
     moradores.splice(moradores.indexOf(m), 1);
     memorial.push(m.nome);
     apoio = limita(apoio - 4);
@@ -6664,6 +6940,7 @@ function fimDoAtaque() {
     if (++m.conta.batalhas >= 3) ganhaFeito(m, 'veterano');
     if (s.porUmFio) { ganhaFeito(m, 'sobrevivente'); s.porUmFio = false; }
   }
+  if (venceu) obrasDoAtaque(a);
   confereTitulos();
   if (sino) tocaSino(false);
   if (guerra) {
@@ -6843,7 +7120,7 @@ function trazDeVolta(m) {
 function poderDe(m) {
   if (!m.soldado) return 1 + 0.3 * nivelEfetivo(m, 'lutar');
   const c = CLASSES[m.soldado.classe], arma = m.soldado.arma;
-  return c.dano * 60 / c.recarga * (arma ? (arma.reliquia ? PODER_DA_RELIQUIA : PODER_DO_GRAU[arma.grau]) : 1) * (1 + 0.12 * (nivelEfetivo(m, 'lutar') - 1)) * (vidaMaxima(m) / 20) * (1 + protecaoDe(m));
+  return c.dano * 60 / c.recarga * (arma ? poderDaArma(arma) : 1) * (1 + 0.12 * (nivelEfetivo(m, 'lutar') - 1)) * (vidaMaxima(m) / 20) * (1 + protecaoDe(m));
 }
 
 function forcaDe(gente) { return gente.reduce((soma, m) => soma + poderDe(m), 0); }
@@ -6854,6 +7131,8 @@ function mantimento(dist, pessoas) { return pessoas * Math.max(1, Math.ceil(2 * 
 function morreLonge(m, onde) {
   lapides[m.nome] = { ano: ano(), abates: m.conta.abates, classe: m.soldado ? m.soldado.classe : '', titulo: m.titulo, longe: true };
   if (m.soldado && m.soldado.arma && m.soldado.arma.reliquia) reliquias.splice(reliquias.findIndex(r => r.id === m.soldado.arma.reliquia), 1);   // a relíquia fica por lá
+  const obra = m.soldado && obraDe(m.soldado.arma);
+  if (obra) obrasPrimas.splice(obrasPrimas.indexOf(obra), 1);   // e a obra-prima também
   moradores.splice(moradores.indexOf(m), 1);
   memorial.push(m.nome);
   apoio = limita(apoio - 4);
@@ -7253,6 +7532,7 @@ function acolhe(m) {
 // Um recado com duas respostas. Se já havia um sem resposta, vale a resposta padrão dele.
 function chamaMensageiro(tipo, valor, quantos, dados) {
   if (mensageiro) responde(mensageiro.opcoes[1]);
+  proximoApelo = Math.max(proximoApelo, tempo + 70 * SEGUNDO);   // o pedido de uma aldeia não chega colado em outro recado
   const opcoes = tipo === 'evento' ? EVENTOS[dados.evento].opcoes : tipo === 'expedicao' ? ENCONTROS[dados.encontro] : RESPOSTAS[tipo];
   mensageiro = { tipo, valor: valor || 0, quantos: quantos || 0, restante: PRAZO_DO_MENSAGEIRO, opcoes: opcoes.slice(), dados: dados || null };
   emite({ tipo: 'mensageiro' });
@@ -7276,7 +7556,8 @@ function responde(opcao) {
       // o rei manda cobrar à força, com tropa do tamanho do povoado; de um acampamento, que nem quartel pode ter, ele só guarda rancor
       if (favor < 25 && !ataque && nivelVila >= 2) ataque = { tipo: 'reais', quantos: Math.max(3, Math.min(3 + ano(), Math.ceil(moradores.length / 3))), chega: tempo + 60 * SEGUNDO, levou: 0, cobranca: valorDaCobranca(r.valor), recolhido: 0 };
     } else {
-      ataque = { tipo: 'bandidos', quantos: r.quantos, chega: tempo + 40 * SEGUNDO, levou: 0 };
+      r.segurou = seguradosNaEstrada(r.quantos);
+      ataque = { tipo: 'bandidos', quantos: r.quantos - r.segurou.n, chega: tempo + 40 * SEGUNDO, levou: 0 };
     }
   } else if (r.tipo === 'abrigo') {
     if (opcao === 'aceitar') acolhe(r.dados.candidato);
@@ -7386,6 +7667,21 @@ const EVENTOS = {
       missao = { soldados: 2, duracao: 60 * SEGUNDO, premio: 0, prestigio: 0, validade: SEGUNDO };
       if (aceitaMissao()) emServico.aldeia = a.id;
       missao = null;
+    },
+  },
+  apelo: {                                             // uma aldeia pede das mesmas armas que o rei espera, para a mesma hora
+    opcoes: ['prometer', 'negar'],
+    quando: () => nivelVila >= 2 && tempo >= proximoApelo && !apelo && !!pedidoDisputado() && mundo.aldeias.some(a => a.dono !== 'bandidos'),
+    prepara: () => {
+      const c = pedidoDisputado(), quem = mundo.aldeias.filter(a => a.dono !== 'bandidos').sort((a, b) => a.armas - b.armas || a.id - b.id);   // pede a mais desarmada
+      proximoApelo = tempo + Math.round((200 + acaso() * 140) * SEGUNDO);
+      proximoEvento = Math.max(proximoEvento, tempo + 90 * SEGUNDO);   // dois recados seguidos cansam
+      return { aldeia: quem[0].id, item: c.item, n: Math.max(2, Math.min(5, Math.ceil(c.quantidade * 0.6))), prazo: c.restante };
+    },
+    aplica: (opcao, r) => {
+      const a = aldeiaDe(r.dados.aldeia);
+      if (opcao === 'prometer') prometeAAldeia(r);
+      else a.confianca = Math.max(0, a.confianca - 4);
     },
   },
   herdeiro: {                                          // o povoado quer saber quem o conduz se algo acontecer
@@ -7576,6 +7872,7 @@ function narrador() {
     proximosLobos = tempo + Math.round((70 + acaso() * 60) * SEGUNDO);
     if (estacao() === 3 && (nivelVila >= 2 || ano() >= 2) && !(descanso && acaso() >= AMEACA_NO_DESCANSO)) { soltaLobos(2 + (acaso() < 0.4 ? 1 : 0)); return; }   // no primeiro inverno os lobos poupam o acampamento
   }
+  if (tempo % SEGUNDO === 0 && !descanso && chamaEvento('apelo')) return;   // este não espera a vez dos outros: vem quando há pedido do rei para disputar
   if (tempo >= proximoEvento) {
     if (descanso) { proximoEvento = tempo + 20 * SEGUNDO; return; }   // decisão nenhuma é cobrada de quem não está olhando
     proximoEvento = tempo + Math.round((170 + acaso() * 90) * SEGUNDO);
@@ -7708,6 +8005,7 @@ function exporta() {
     if (s.cota >= 0) { noArsenal.cota++; grausNoArsenal.cota[s.cota]++; }
     if (s.escudo >= 0) { noArsenal.escudo++; grausNoArsenal.escudo[s.escudo]++; }
   }
+  const comDono = new Set(moradores.filter(m => m.soldado && !m.soldado.milicia).map(m => m.id));
   return {
     v: VERSAO_DO_SAVE, semente, centro: [ARMAZEM.x, ARMAZEM.y], livre: !regras.terras, ouro, prestigio, nivelVila, tempo, estadoDoSorteio, estadoDoAcaso, proximoContrato, proximoId, contratosCumpridos,
     favor, apoio, proximaAmeaca, ferramentasGastas, ordens: 1,   // "ordens": as peças deste save já têm a ordem de manter de fábrica
@@ -7728,7 +8026,7 @@ function exporta() {
     lapides: JSON.parse(JSON.stringify(lapides)),
     pecas: pecas.map(p => ({
       tipo: p.tipo, x: p.x, y: p.y, nivel: p.nivel, entrada: { ...p.entrada }, saida: p.saida, timer: p.timer, investido: p.investido,
-      obra: p.obra, entrega: p.entrega, entregaTotal: p.entregaTotal, reforma: p.reforma ? { ...p.reforma } : undefined, planta: p.planta, ferramenta: p.ferramenta, manter: p.manter, pressa: p.pressa, folego: p.folego, conforto: p.conforto,
+      obra: p.obra, entrega: p.entrega, entregaTotal: p.entregaTotal, reforma: p.reforma ? { ...p.reforma } : undefined, planta: p.planta, ferramenta: p.ferramenta, manter: p.manter, pressa: p.pressa, folego: p.folego, brasa: p.brasa || undefined, conforto: p.conforto,
       receita: p.receita, padrao: p.padrao, lotes: p.lotes ? p.lotes.map(l => ({ ...l })) : undefined, material: p.material, embalo: p.embalo, vaga: p.vaga || undefined, vida: p.vida,
       servico: p.servico ? { ...p.servico } : p.servico,
       modelo: p.modelo ? { ...p.modelo } : undefined, postura: p.postura,
@@ -7751,7 +8049,7 @@ function exporta() {
     gente: { politicas: { ...politicas }, frio, herdeiro, guardar: { ...guardar } },
     terra: { terras: Array.from(terras), compradas: terrasCompradas, sondadas: medidas, achadas: achadas.map(a => a.slice()), ruinas: ruinas.map(r => ({ ...r })) },
     negocio: { comprador: comprador ? { ...comprador } : null, proximoComprador, sabido: JSON.parse(JSON.stringify(sabido)), campanha, emprestimo: emprestimo ? { ...emprestimo } : null },
-    forja: { descobertas: { ...descobertas }, maestria: { ...maestria }, estudos: Object.keys(estudos), reliquias: reliquias.map(r => ({ ...r })) },
+    forja: { descobertas: { ...descobertas }, maestria: { ...maestria }, estudos: Object.keys(estudos), reliquias: reliquias.map(r => ({ ...r })), obras: obrasPrimas.map(o => ({ ...o, maos: o.maos.slice(), dono: comDono.has(o.dono) ? o.dono : 0 })) },
     tropa: { municao, missao: missao ? { ...missao } : null, emServico: emServico ? { ...emServico, ids: emServico.ids.slice() } : null, proximaMissao },
     mundo: {
       aldeias: mundo.aldeias.map(a => ({ id: a.id, dono: a.dono, confianca: a.confianca, prosperidade: a.prosperidade, abastecida: a.abastecida, saturacao: { ...a.saturacao }, armas: a.armas, oficina: a.oficina, pedido: a.pedido ? { ...a.pedido } : null })),
@@ -7760,7 +8058,7 @@ function exporta() {
       expedicoes: mundo.expedicoes.map(e => ({ ...e, ids: e.ids.slice(), achou: { ouro: e.achou.ouro, itens: e.achou.itens.slice(), gente: e.achou.gente } })),
       diario: mundo.diario.map(d => ({ ...d })), licenca: mundo.licenca, proximoPedido: mundo.proximoPedido,
     },
-    narrador: { proximoEvento, ultimoEvento, proximoFurto, proximosLobos, capitulos: Object.keys(capitulos), gratidao },
+    narrador: { proximoEvento, ultimoEvento, proximoFurto, proximosLobos, capitulos: Object.keys(capitulos), gratidao, apelo: apelo ? { ...apelo } : null, proximoApelo },
   };
 }
 
@@ -7869,6 +8167,7 @@ function importa(dados) {
         for (const l of lista(s.lotes).slice(0, n.estoque)) if (t.receitas[l.item]) peca.lotes.push({ item: l.item, grau: ITENS[l.item].forjado ? grau(l.grau) : 0 });
         peca.saida = peca.lotes.length;
         peca.embalo = inteiro(s.embalo, 0, 30);
+        if (s.brasa) peca.brasa = inteiro(s.brasa, 0, TICKS_DA_BRASA);
         if (s.servico && ITENS[s.servico.item] && ITENS[s.servico.item].forjado) peca.servico = { item: s.servico.item, grau: inteiro(s.servico.grau, 0, 1), resta: numero(s.servico.resta, 0, 360) };
       } else if (n.estoque) {
         peca.saida = inteiro(s.saida, 0, n.estoque);
@@ -7970,6 +8269,7 @@ function importa(dados) {
         m.soldado = novoCombatente(s.soldado.classe, { item: c.arma, grau: grau(arma.grau), fio: antigo ? FIO_DA_ARMA : inteiro(arma.fio, 0, FIO_DA_ARMA) },
           numero(s.soldado.x, 0.5, LARGURA - 0.5), numero(s.soldado.y, 0.5, ALTURA - 0.5), celula(s.soldado.posto), s.soldado.postura === 'manter' ? 'manter' : 'avancar');
         if (arma.reliquia) m.soldado.arma.reliquia = inteiro(arma.reliquia, 1, 1e9);
+        else if (arma.obra) m.soldado.arma.obra = inteiro(arma.obra, 1, 1e9);
         m.soldado.cota = inteiro(s.soldado.cota, -1, 2);
         m.soldado.cotaFio = m.soldado.cota < 0 ? 0 : antigo ? FIO_DA_COTA : inteiro(s.soldado.cotaFio, 0, FIO_DA_COTA);
         m.soldado.escudo = inteiro(s.soldado.escudo === undefined ? -1 : s.soldado.escudo, -1, 2);
@@ -8050,6 +8350,12 @@ function importa(dados) {
       reliquias.push({ id: inteiro(r.id, 1, 1e9), item: r.item, nome: texto(r.nome || 'Sem nome', 24), ferreiro: texto(r.ferreiro, 20), ano: inteiro(r.ano, 1, 1e6), dono: dono ? dono.id : 0, batizada: !!r.batizada });
     }
     for (const m of moradores) if (m.soldado && m.soldado.arma.reliquia && !reliquias.some(r => r.id === m.soldado.arma.reliquia && r.dono === m.id)) delete m.soldado.arma.reliquia;
+    for (const o of lista(fj.obras).slice(0, OBRAS_LEMBRADAS)) {   // as armas com história; save de antes delas não tem nenhuma
+      if (!ITENS[o.item] || !temHistoria(o.item)) continue;
+      const id = inteiro(o.id, 1, 1e9), dono = moradores.find(m => m.id === o.dono && m.soldado && m.soldado.arma.obra === id && m.soldado.arma.item === o.item);
+      obrasPrimas.push({ id, item: o.item, nome: texto(o.nome, 24), ferreiro: texto(o.ferreiro, 20), vez: inteiro(o.vez, 1, 99), ano: inteiro(o.ano, 1, 1e6), sua: !!o.sua, dono: dono ? dono.id : 0, abates: inteiro(o.abates, 0, 1e6), ataques: inteiro(o.ataques, 0, 1e6), maos: lista(o.maos).slice(0, 4).map(n => texto(n, 20)) });
+    }
+    for (const m of moradores) if (m.soldado && m.soldado.arma.obra && !obrasPrimas.some(o => o.id === m.soldado.arma.obra && o.dono === m.id)) delete m.soldado.arma.obra;
     municao = inteiro(tp.municao, 0, 1e4);
     proximaMissao = inteiro(tp.proximaMissao === undefined ? tempo + 260 * SEGUNDO : tp.proximaMissao, 0, 1e12);
     const ms = tp.missao;
@@ -8110,14 +8416,18 @@ function importa(dados) {
     proximosLobos = inteiro(nr.proximosLobos === undefined ? tempo + 300 * SEGUNDO : nr.proximosLobos, 0, 1e12);
     for (const id of lista(nr.capitulos)) capitulos[texto(id, 20)] = true;
     gratidao = inteiro(nr.gratidao, 0, 1e12);
+    proximoApelo = inteiro(nr.proximoApelo === undefined ? tempo + 60 * SEGUNDO : nr.proximoApelo, 0, 1e12);
+    const ap = nr.apelo;
+    if (ap && ITENS[ap.item] && ITENS[ap.item].forjado && aldeiaDe(ap.aldeia)) apelo = { aldeia: aldeiaDe(ap.aldeia).id, item: ap.item, n: inteiro(ap.n, 1, 9), restante: inteiro(ap.restante, 1, 1e7), prazo: inteiro(ap.prazo, 1, 1e7) };
 
     const r = dados.mensageiro;
     mensageiro = null;
     if (r && (r.tipo === 'imposto' || r.tipo === 'tributo')) {
       mensageiro = { tipo: r.tipo, valor: inteiro(r.valor, 0, 1e6), quantos: inteiro(r.quantos, 0, 20), restante: inteiro(r.restante, 1, PRAZO_DO_MENSAGEIRO), opcoes: RESPOSTAS[r.tipo].slice(), dados: null };
-    } else if (r && r.tipo === 'evento' && r.dados && EVENTOS[r.dados.evento]) {
+    } else if (r && r.tipo === 'evento' && r.dados && EVENTOS[r.dados.evento] && (r.dados.evento !== 'apelo' || (ITENS[r.dados.item] && ITENS[r.dados.item].forjado && aldeiaDe(r.dados.aldeia)))) {
       const d = { evento: r.dados.evento };
-      for (const campo of ['quem', 'aldeia', 'primeiro', 'segundo', 'reliquia']) if (r.dados[campo] !== undefined) d[campo] = inteiro(r.dados[campo], 0, 1e9);
+      for (const campo of ['quem', 'aldeia', 'primeiro', 'segundo', 'reliquia', 'n', 'prazo']) if (r.dados[campo] !== undefined) d[campo] = inteiro(r.dados[campo], 0, 1e9);
+      if (d.evento === 'apelo') d.item = r.dados.item;
       mensageiro = { tipo: 'evento', valor: 0, quantos: 0, restante: inteiro(r.restante, 1, PRAZO_DO_MENSAGEIRO), opcoes: EVENTOS[d.evento].opcoes.slice(), dados: d };
     } else if (r && r.tipo === 'expedicao' && r.dados && ENCONTROS[r.dados.encontro]) {
       const e = mundo.expedicoes.find(x => x.id === r.dados.expedicao);
@@ -11847,6 +12157,7 @@ const TEXTO_DO_EVENTO = {
   nomades: ['Um grupo de quatro nômades quer se fixar aqui. São quatro pares de braços, quatro bocas e, infelizmente, um alaúde.', { aceitar: 'Aceitar', recusar: 'Recusar' }],
   viajante: ['Um mercador ferido ficou na estrada. Socorrê-lo custa 6 de comida e a paciência de ouvir a vida dele inteira.', { socorrer: 'Socorrer', ignorar: 'Ignorar' }],
   vizinhos: [r => `${nomeDaAldeia(r.dados.aldeia)} pede dois soldados emprestados por ${emTempo(MINUTO)}, contra os lobos.`, { ajudar: 'Ajudar', negar: 'Negar' }],
+  apelo: [r => `<b>${nomeDaAldeia(r.dados.aldeia)}</b> pede <b>${quantia(r.dados.item, r.dados.n)}</b>: há bandido na estrada dela. São as mesmas armas que o rei espera, no mesmo prazo. Cumprir rende ${APOIO_DO_APELO} de apoio e a confiança dela; faltar custa ${FALTA_AO_APELO.apoio}.`, { prometer: 'Prometer', negar: 'Negar' }],
   herdeiro: [r => `O povoado quer saber quem o conduz se algo lhe acontecer: ${nomeDoMorador(r.dados.primeiro)} ou ${nomeDoMorador(r.dados.segundo)}?`, r => ({ primeiro: nomeDoMorador(r.dados.primeiro), segundo: nomeDoMorador(r.dados.segundo) })],
   reliquia: [r => `O rei ouviu falar de ${nomeDaReliquia(r.dados.reliquia)} e a quer para si.`, { entregar: 'Entregar', negar: 'Negar' }],
   arrependido: ['Um bandido cansado da estrada pede uma chance de viver aqui. Ninguém confia nele ainda, e ele jura que aquela bolsa sempre foi dele.', { aceitar: 'Aceitar', expulsar: 'Expulsar' }],
@@ -12735,7 +13046,7 @@ function trocaVelocidade() {
   velocidade = velocidade % 3 + 1;
 }
 
-const JANELAS = ['inicio', 'menu', 'ajuda', 'gloria', 'batismo'];
+const JANELAS = ['inicio', 'menu', 'ajuda', 'gloria', 'batismo', 'bigorna'];
 function abre(id) {
   for (const j of JANELAS) $(j).hidden = j !== id;
   janelaAberta = id !== null;
@@ -13315,6 +13626,7 @@ function dica() {
     const semInsumo = Object.keys(gasta).filter(i => armaria.entrada[i] < gasta[i] && estoque[i] === 0);
     if (semInsumo.length) return leva(mostra({ peca: armaria }), `O rei espera ${quantia(deArma.item, deArma.quantidade)}, e a armaria parou: não há ${lista(semInsumo.map(i => TEXTO_DO_ITEM[i].nome))} no estoque.`);
   }
+  if (armaria && !capitulos.martelou && impedeMartelar(armaria) === '' && Math.floor(performance.now() / 20000) % 2 === 0) return leva(mostra({ peca: armaria }), `A brasa da Armaria pegou: ${dedo ? 'toque aqui e bata' : 'selecione-a e bata'} ${TEXTO_DO_ITEM[armaria.receita].m ? 'o próximo' : 'a próxima'} ${TEXTO_DO_ITEM[armaria.receita].nome} você mesmo.`);   // reveza com o passo seguinte: bater é convite, não obrigação
   if (!tem('mina')) return 'Abra uma Mina de ferro (grupo Extração) numa jazida, as pedras com veios ruivos: é o ferro das lanças.';
   if (!tem('forja')) return 'Erga uma Forja (grupo Forja): o minério vira barra, e com barra a armaria faz lanças.';
   const gasta = pecas.find(p => p.ferramenta !== undefined && p.ferramenta <= 0);
@@ -13573,9 +13885,29 @@ function htmlDoComprador() {
 // toque, para o dedo que ia na antiga não aceitar um pedido que ninguém leu.
 const ofertaVistaEm = new Map();
 
+// O pé do cartão de um pedido. Em paz é um botão; com bandido a caminho e armas prontas são duas respostas, cada uma com o que custa.
+function htmlDaEntrega(c) {
+  const prazo = `<span class="prazo" title="Prazo do pedido">${icone('relogio')}<b data-campo="tempo${c.id}"></b></span>`, peso = podeEntregar(c) ? pesoDeEntregar(c) : 0, falta = podeEntregar(c) ? faltariaParaAldeia(c) : 0;
+  const nota = falta ? `<p class="falta">Entregando agora, ${falta === 1 ? 'falta 1' : `faltam ${falta}`} para o que você prometeu a ${nomeDaAldeia(apelo.aldeia)}.</p>` : '';
+  if (!peso) return nota + `<div class="pe-do-cartao">${prazo}<button class="botao ouro" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}">Entregar</button></div>`;
+  return nota + `<div class="pe-do-cartao">${prazo}<span class="nota">${p1(bandoAVista(), 'bandido vem', 'bandidos vêm')} aí e ${quemDefende() ? `há ${quemDefende()} na defesa` : 'não há defesa'}.</span></div>` +
+    `<div class="fileira"><button class="botao duplo tom" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}"><span>Entregar ao rei</span><span>−${peso} de apoio</span></button>` +
+    `<button class="botao duplo ouro" data-acao="guardar-povo" data-id="${c.id}" title="O pedido acaba ali, sem prêmio e sem multa, e as armas ficam"><span>Guardar para o povo</span><span>+${peso} de apoio${finais.independente ? '' : `, −${FAVOR_DE_GUARDAR} de favor`}</span></button></div>`;
+}
+
+// A promessa feita a uma aldeia: ocupa um cartão como o dos pedidos do rei, mas quem busca são eles.
+function htmlDoApelo() {
+  if (!apelo) return '';
+  const a = aldeiaDe(apelo.aldeia), doRei = contratos.find(c => c.item === apelo.item), falta = podeAtender() && doRei ? Math.max(0, Math.min(doRei.quantidade, doRei.quantidade + apelo.n - estoque[apelo.item])) : 0;
+  return `<h4>Prometido a uma aldeia</h4><div class="cartao" data-campo="linhaApelo"><div class="mercadoria">${figuraDoItem(apelo.item)}<div class="duas"><b>${maiuscula(quantia(apelo.item, apelo.n))} para ${a.nome}</b><small data-campo="temApelo"></small></div></div>` +
+    `<div class="medidor"><div data-campo="barraApelo"></div></div><p>Cumprir: +${APOIO_DO_APELO} de apoio e +${CONFIANCA_DO_APELO} de confiança. Faltar: −${FALTA_AO_APELO.apoio} e −${FALTA_AO_APELO.confianca}.</p>` +
+    (falta ? `<p class="falta">Mandando agora, ${falta === 1 ? 'falta 1' : `faltam ${falta}`} para o pedido do rei.</p>` : '') +
+    `<div class="pe-do-cartao"><span class="prazo" title="Prazo da promessa">${icone('relogio')}<b data-campo="tempoApelo"></b></span><button class="botao ouro" data-acao="atender" data-campo="botaoApelo">Mandar à aldeia</button></div></div>`;
+}
+
 function htmlDoNegocio() {
   let h = htmlDaMeta();
-  if (guerra) h += `<p class="nota">O reino cortou os pedidos. Vença as três ondas de tropas para ser livre; o mercado continua comprando.</p>`;
+  if (guerra) h += `<p class="nota">O reino cortou os pedidos. Vença as três ondas de tropas para ser livre; o mercado continua comprando.</p>` + htmlDoApelo();
   else {
     const limite = VILA[nivelVila - 1].contratos;
     h += `<h4>Aceitos<small>${contratos.length} de ${limite}</small></h4>`;
@@ -13583,9 +13915,9 @@ function htmlDoNegocio() {
     for (const c of contratos) {
       h += `<div class="cartao" data-campo="linha${c.id}">${cabecaDoPedido(c, ` data-campo="tem${c.id}">`)}<div class="medidor"><div data-campo="barra${c.id}"></div></div>` +
         (c.adiantado ? `<p>Já recebeu ${c.adiantado} adiantado.</p>` : '') +
-        `<div class="pe-do-cartao"><span class="prazo" title="Prazo do pedido">${icone('relogio')}<b data-campo="tempo${c.id}"></b></span>` +
-        `<button class="botao ouro" data-acao="entregar" data-id="${c.id}" data-campo="botao${c.id}">Entregar</button></div></div>`;
+        htmlDaEntrega(c) + `</div>`;
     }
+    h += htmlDoApelo();
     h += `<h4>${finais.independente ? 'Encomendas de mercadores' : 'O rei encomenda'}</h4>`;
     if (ofertaVistaEm.size > 60) ofertaVistaEm.clear();
     for (const o of ofertas) {
@@ -13639,6 +13971,15 @@ function numerosDoNegocio(f) {
     }
     for (const o of ofertas) if (f['vence' + o.id]) escreve(f['vence' + o.id], `sai em ${relogio(o.validade)}`);
     if (missao && f.missao) escreve(f.missao, `some em ${relogio(missao.validade)}`);
+  }
+  if (apelo && f.temApelo) {
+    const tem = Math.min(estoque[apelo.item], apelo.n);
+    escreve(f.temApelo, `${tem} de ${apelo.n} no estoque`);
+    f.barraApelo.style.width = `${100 * tem / apelo.n}%`;
+    escreve(f.tempoApelo, relogio(apelo.restante));
+    f.tempoApelo.classList.toggle('urgente', apelo.restante < 20 * SEGUNDO);
+    f.botaoApelo.disabled = !podeAtender();
+    f.linhaApelo.classList.toggle('pronto', podeAtender());
   }
   if (emServico && f.servico) escreve(f.servico, relogio(emServico.volta - tempo));
   if (emprestimo && f.divida) escreve(f.divida, `vence em ${relogio(emprestimo.vence - tempo)}`);
@@ -13865,6 +14206,7 @@ function htmlDaTropa() {
       `<div class="fileira"><button class="botao pequeno" data-acao="posicionar" data-peca="${i}">Posicionar</button><button class="botao pequeno" data-acao="ver-peca" data-peca="${i}">Ver o quartel</button></div>` +
       tropa.map(linhaDeGente).join('') + `</div>`;
   });
+  h += htmlDasObras();
   if (reliquias.length) {
     h += `<h4>Obras com nome</h4>`;
     for (const r of reliquias) {
@@ -13877,6 +14219,19 @@ function htmlDaTropa() {
   return h;
 }
 
+// As obras-primas que o povoado guardou, com o que cada uma já viveu. Primeiro as de mais feitos.
+function htmlDasObras() {
+  if (!obrasPrimas.length) return '';
+  const feitos = o => o.ataques * 100 + o.abates * 10 + (o.nome ? 5 : 0) + (o.sua ? 1 : 0), ordem = obrasPrimas.slice().sort((a, b) => feitos(b) - feitos(a) || b.id - a.id);
+  let h = `<h4>Armas com história<small>${obrasPrimas.length}</small></h4><p class="nota">Cada ataque que uma obra-prima ajuda a segurar a deixa ${Math.round(FORCA_POR_ATAQUE * 100)}% mais forte, até ${Math.round(FORCA_POR_ATAQUE * ATAQUES_QUE_CONTAM * 100)}%.</p>`;
+  for (const o of ordem.slice(0, 8)) {
+    const dono = o.dono ? moradores.find(m => m.id === o.dono) : null, para = dono ? null : quemUsaria(o);
+    h += `<div class="cartao"><h5>${nomeDaObra(o)}<span class="etiqueta ouro">${TEXTO_DO_ITEM[o.item].nome}</span></h5><p>${historiaDaObra(o)} ${dono ? 'Nas mãos de ' + nomeCompleto(dono) + '.' : `${TEXTO_DO_ITEM[o.item].m ? 'Guardado' : 'Guardada'} no arsenal.`}</p>` +
+      `<div class="fileira">${para ? `<button class="botao pequeno tom" data-acao="dar-obra" data-id="${o.id}" data-morador2="${para.id}">Dar a ${para.nome}</button>` : ''}<button class="botao pequeno" data-acao="nome-da-obra" data-id="${o.id}">Mudar o nome</button></div></div>`;
+  }
+  return h + (ordem.length > 8 ? `<p class="nota">E mais ${ordem.length - 8} no arsenal.</p>` : '');
+}
+
 // ---------- o quadro inteiro ----------
 
 function assinaturaDoQuadro() {
@@ -13884,14 +14239,14 @@ function assinaturaDoQuadro() {
   if (propria) return propria;
   if (aba === 'negocio') {
     const c = comprador;
-    return `n|${contratos.map(x => x.id)}|${ofertas.map(o => o.id)}|${VILA[nivelVila - 1].contratos}|${!!guerra}|${finais.independente}|${missao ? 1 : 0}|${emServico ? 1 : 0}|${emprestimo ? emprestimo.deve : 0}|${limiteDeEmprestimo()}|` +
+    return `n|${contratos.map(x => x.id + (podeEntregar(x) ? `p${pesoDeEntregar(x)}.${faltariaParaAldeia(x)}.${pesoDeEntregar(x) ? quemDefende() + '.' + bandoAVista() : ''}` : ''))}|${apelo ? `${apelo.aldeia}${apelo.item}${podeAtender() ? estoque[apelo.item] : ''}` : ''}|${ofertas.map(o => o.id)}|${VILA[nivelVila - 1].contratos}|${!!guerra}|${finais.independente}|${missao ? 1 : 0}|${emServico ? 1 : 0}|${emprestimo ? emprestimo.deve : 0}|${limiteDeEmprestimo()}|` +
       (c ? `${c.tipo}${c.reacao}${pedidoDePreco}${JSON.stringify(sabido[c.tipo] || 0)}${COMPRADORES[c.tipo].quer.filter(i => estoque[i] > 0)}` : '');
   }
   if (aba === 'gente') return `g|${vagas()}|${residentes().length}|${livres().length}|${selecao && selecao.morador ? selecao.morador.id : 0}|${travas().map(t => t[0] + t[1].length).join()}|${herdeiro}|` +
     moradores.map(m => `${m.id}${ocupacaoDe(m)}${nivelEfetivo(m, oficioDe(m))}${m.fome > 0 ? 'f' : ''}${m.animo <= 30 ? 'b' : m.animo >= 75 ? 'a' : ''}${promocoesPendentes(m) > 0 ? 'p' : ''}${m.titulo}`).join();
   if (aba === 'mundo') return `m|${JSON.stringify(formulario)}|${mundo.licenca}|${finais.independente}|${mundo.diario.length}|${mundo.rotas.map(r => r.id)}|${mundo.caravanas.map(c => c.id + (c.ida ? 'i' : 'v'))}|${mundo.expedicoes.map(e => e.id + ':' + e.ids.length)}|` +
     mundo.aldeias.map(a => `${a.dono}${a.oficina}${a.armas}${a.pedido ? a.pedido.item + a.pedido.n : ''}`).join() + (formulario ? `|${moradores.filter(podeSair).map(m => m.id)}|${itensVisiveis().filter(i => estoque[i] > 0)}` : '');
-  return `t|${sino}|${nivelVila >= 2 ? textoDaCerca() : ''}|${ataque && ataque.cobranca ? ataque.cobranca + ':' + !!ataque.emCurso + ':' + !!ataque.resiste : ''}|${reliquias.map(r => r.id + ':' + r.dono + r.nome)}|` + pecas.filter(p => p.tipo === 'quartel' && pronta(p)).map(q => `${pecas.indexOf(q)}${q.nivel}${JSON.stringify(q.modelo)}${q.postura}${JSON.stringify(faltaNoModelo(q))}${tropaDe(q).map(m => m.id + ocupacaoDe(m) + m.nivel.lutar + m.titulo + (promocoesPendentes(m) > 0))}`).join(';');
+  return `t|${obrasPrimas.map(o => `${o.id}${o.nome}${o.dono}${o.ataques}.${o.abates}`)}|${sino}|${nivelVila >= 2 ? textoDaCerca() : ''}|${ataque && ataque.cobranca ? ataque.cobranca + ':' + !!ataque.emCurso + ':' + !!ataque.resiste : ''}|${reliquias.map(r => r.id + ':' + r.dono + r.nome)}|` + pecas.filter(p => p.tipo === 'quartel' && pronta(p)).map(q => `${pecas.indexOf(q)}${q.nivel}${JSON.stringify(q.modelo)}${q.postura}${JSON.stringify(faltaNoModelo(q))}${tropaDe(q).map(m => m.id + ocupacaoDe(m) + m.nivel.lutar + m.titulo + (promocoesPendentes(m) > 0))}`).join(';');
 }
 
 function atualizaQuadro() {
@@ -13906,7 +14261,7 @@ function atualizaQuadro() {
     $('conteudoDaAba').scrollTop = rolagem;
     marcaCustos($('conteudoDaAba').querySelectorAll('[data-custo]'));
   }
-  const pendencias = contratos.filter(podeEntregar).length + (mensageiro ? 1 : 0) + (comprador ? 1 : 0);
+  const pendencias = contratos.filter(podeEntregar).length + (podeAtender() ? 1 : 0) + (mensageiro ? 1 : 0) + (comprador ? 1 : 0);
   $('seloDoQuadro').hidden = pendencias === 0;
   escreve($('seloDoQuadro'), String(pendencias));
 
@@ -13964,6 +14319,8 @@ $('quadro').addEventListener('click', ev => {
     else if (oferta && (MISTURAS[oferta.item] || oferta.item === 'la')) avisa(`O que o pedido pede (${quantia(oferta.item, oferta.quantidade)}) fica guardado no estoque: até a entrega, não vai para ${oferta.item === 'la' ? 'os agasalhos' : 'a mesa'}.`);
   }
   else if (acao === 'entregar') entregaContrato(id);
+  else if (acao === 'guardar-povo') guardaParaOPovo(id);
+  else if (acao === 'atender') atendeApelo();
   else if (acao === 'missao') { if (!aceitaMissao() && missao) avisa(`Faltam soldados: o rei pede ${missao.soldados}, e campeão não vai.`, 'ruim'); }
   else if (acao === 'pedir') pedidoDePreco = Number(d.valor);
   else if (acao === 'vender-comprador') {
@@ -14004,6 +14361,8 @@ $('quadro').addEventListener('click', ev => {
   else if (acao === 'posicionar') { quartelAlvo = peca; escolheFerramenta('posicionar'); $('hud').classList.remove('quadro-aberto'); }
   else if (acao === 'ver-peca') seleciona({ peca });
   else if (acao === 'empunhar') { const quem = moradores.find(m => m.id === Number(d.morador2)); if (quem) empunha(quem, id); }
+  else if (acao === 'dar-obra') { const quem = moradores.find(m => m.id === Number(d.morador2)), o = obrasPrimas.find(x => x.id === id); if (daObra(id, quem)) avisa(`${quem.nome} agora usa ${nomeDaObra(o)}.`, 'bom'); }
+  else if (acao === 'nome-da-obra') { const o = obrasPrimas.find(x => x.id === id); if (o) pedeNomeDaObra(o); }
   else if (acao === 'rebatizar') pedeBatismo(reliquias.find(r => r.id === id) || null);
   else if (acao === 'vender-reliquia') { if (confirmaNoQuadro('vender' + id)) { const valor = vendeReliquia(id); if (valor) avisa(`Obra vendida por ${valor} de ouro.`, 'bom'); } else avisa('Toque de novo para vender a obra: não há como desfazer.'); }
   assinaturaDaAba = '';
@@ -14025,6 +14384,9 @@ $('construcao').addEventListener('click', ev => {
 // ============================================================
 
 let assinaturaDoPainel = '', campos = {}, custosDoPainel = [], alvoRevelado = null;
+
+// A arma que a armaria faz por conta própria é para um pedido do rei ou para a promessa feita a uma aldeia.
+const deQuemEOPedido = item => (apelo && apelo.item === item && !contratos.some(c => c.item === item) ? `para ${nomeDaAldeia(apelo.aldeia)}` : 'para o pedido do rei');
 
 function resumoDosGraus(item) {
   const g = graus[item], partes = [];
@@ -14054,8 +14416,9 @@ function trancaDaReceita(p, r) {
 function htmlDaArmaria(p) {
   const t = TIPOS[p.tipo];
   const doRei = receitaDoPedido(p) === p.receita && p.receita !== p.padrao;   // a bigorna está com um pedido do rei, não com a escolha do jogador
-  let h = `<div class="bloco"><h4>O que forjar</h4>` +
-    (doRei ? `<p class="nota do-rei">${icone('coroa')}<span>Na bigorna: <b>${TEXTO_DO_ITEM[p.receita].nome}</b>, para o pedido do rei. Depois a armaria volta a fazer ${TEXTO_DO_ITEM[p.padrao].nome}.</span></p>` : '');
+  let h = `<div class="bloco"><button class="botao tom largo" data-acao="bigorna" data-campo="bater">${icone('bigorna')}<span>${ITENS[p.receita].forjado ? rotuloDoGolpe(p.receita) : 'Bater você mesmo'}</span></button><p class="nota" data-campo="baterNota"></p></div>` +
+    `<div class="bloco"><h4>O que forjar</h4>` +
+    (doRei ? `<p class="nota do-rei">${icone('coroa')}<span>Na bigorna: <b>${TEXTO_DO_ITEM[p.receita].nome}</b>, ${deQuemEOPedido(p.receita)}. Depois a armaria volta a fazer ${TEXTO_DO_ITEM[p.padrao].nome}.</span></p>` : '');
   for (const r in t.receitas) {
     const tranca = trancaDaReceita(p, r), marcos = ['', ' · mais rápido', ' · mais peça boa', ' · mais obra-prima'][marcoDeMaestria(r)];
     h += `<div class="rota-linha${(p.padrao || p.receita) === r ? ' escolhida' : ''}${p.receita === r && doRei ? ' do-rei' : ''}"><button class="receita" data-acao="receita" data-receita="${r}"${tranca ? ' disabled' : ''}>${figuraDoItem(r)}<b>${maiuscula(TEXTO_DO_ITEM[r].nome)}</b>` +
@@ -14216,7 +14579,7 @@ function htmlDoMorador(m) {
   if (s && !s.milicia) {
     const opcoes = opcoesDePromocao(m), marcas = [m.ramo ? TEXTO_DO_RAMO[m.ramo][0] : ''].concat(m.vantagens.map(v => TEXTO_DA_VANTAGEM[v][0])).filter(Boolean);
     h += `<div class="bloco">${dado('Classe', NOME_DA_CLASSE[s.classe] + (marcas.length ? ' · ' + marcas.join(', ') : ''))}` +
-      `${dado('Arma', s.arma.reliquia ? nomeDaReliquia(s.arma.reliquia) : `${TEXTO_DO_ITEM[s.arma.item].nome} ${grauDe(s.arma.item, s.arma.grau)}`, 'arma')}` +
+      `${dado('Arma', s.arma.reliquia ? nomeDaReliquia(s.arma.reliquia) : `${TEXTO_DO_ITEM[s.arma.item].nome} ${grauDe(s.arma.item, s.arma.grau)}`, 'arma')}` + (obraDe(s.arma) ? `<p class="nota">${historiaDaObra(obraDe(s.arma))}</p>` : '') +
       `${dado('Cota', s.cota >= 0 ? NOME_DO_GRAU[s.cota] : 'sem cota', 'cota')}${dado('Escudo', s.escudo >= 0 ? grauDe('escudo', s.escudo) : CLASSES[s.classe].flecha ? 'não usa' : 'sem escudo')}` +
       `${dado('Vida', '', 'vida')}<div class="medidor"><div data-campo="vidaBarra" style="background: var(--verde)"></div></div></div>`;
     if (opcoes.length) {
@@ -14226,6 +14589,7 @@ function htmlDoMorador(m) {
       h += `<div class="segmento"><button class="botao pequeno${s.postura === 'avancar' ? ' ativo' : ''}" data-acao="postura" data-valor="avancar" title="Persegue quem entrar na visão">Avançar</button>` +
         `<button class="botao pequeno${s.postura === 'manter' ? ' ativo' : ''}" data-acao="postura" data-valor="manter" title="Só ataca o que estiver ao alcance, sem sair do posto">Manter posição</button></div>` +
         `<p class="nota">Toque no chão para mandá-lo guardar outro ponto, ou num invasor para atacá-lo.</p><div class="fileira">` +
+        (temArmaMelhor(m) ? `<button class="botao pequeno tom" data-acao="trocar-arma">${imgItem(s.arma.item)}Pegar a melhor</button>` : '') + (obraDe(s.arma) ? `<button class="botao pequeno" data-acao="nome-da-obra">Dar nome à arma</button>` : '') +
         (s.cota < 0 ? `<button class="botao pequeno" data-acao="vestir">${imgItem('cota')}Vestir cota</button>` : '') +
         (s.escudo < 0 && !CLASSES[s.classe].flecha ? `<button class="botao pequeno" data-acao="escudo">${imgItem('escudo')}Pegar escudo</button>` : '') +
         `<button class="botao perigo pequeno" data-acao="libertar">Dispensar</button></div>`;
@@ -14291,7 +14655,7 @@ function atualizaPainel() {
       `${descobertas.aco}${descobertas.estrela}:` +
       (p.tipo === 'armazem' ? `${itensVisiveis()}|${frota.carrinho}|${JSON.stringify(frota.reserva)}|${itensDasOficinas()}` : p.tipo === 'quartel' ? tropaDe(p).map(x => x.id + ocupacaoDe(x) + x.nivel.lutar) + '|' + pecas.some(q => q.tipo === 'estabulo' && pronta(q)) : TIPOS[p.tipo].receitas ? `${Object.values(maestria)}|${Object.keys(graus).map(i => graus[i][0] + graus[i][1] > 0)}` : '') + (p.talhoes ? ':' + assinaturaDaRoca(p) : '') + (PAINEL_DO_CAMPO[p.tipo] && PAINEL_DO_CAMPO[p.tipo].assinatura ? ':' + PAINEL_DO_CAMPO[p.tipo].assinatura(p) : '');
   } else if (m) assinatura = `m${m.id}:${ocupacaoDe(m)}:${m.prefere}:${m.titulo}:${m.ramo}:${m.vantagens}:${m.feitos}:${opcoesDePromocao(m)}:${herdeiro === m.id}:${OFICIOS.map(o => ehMestre(m, o))}:` +
-    (m.soldado ? `${m.soldado.cota}/${m.soldado.escudo}/${m.soldado.arma ? m.soldado.arma.grau + ':' + (m.soldado.arma.reliquia || 0) : ''}/${m.soldado.postura}` : '') + `:${m.conta.produzidos + m.conta.entregas + m.conta.forjados + m.conta.abates}`;
+    (m.soldado ? `${m.soldado.cota}/${m.soldado.escudo}/${m.soldado.arma ? m.soldado.arma.grau + ':' + (m.soldado.arma.reliquia || 0) + ':' + (m.soldado.arma.obra ? nomeDaObra(obraDe(m.soldado.arma)) + obraDe(m.soldado.arma).ataques : '') + temArmaMelhor(m) : ''}/${m.soldado.postura}` : '') + `:${m.conta.produzidos + m.conta.entregas + m.conta.forjados + m.conta.abates}`;
   else if (cel) assinatura = `c${cel.x},${cel.y}:${terreno[indice(cel.x, cel.y)]}:${sondadas[indice(cel.x, cel.y)]}:${ruinas.length}:${(ruinaEm(cel.x, cel.y) || {}).vasculhada}:${terraNossa(cel.x, cel.y)}`;
   else assinatura = `s${setor}:${terras[setor]}:${terrasCompradas}:${Array.from(sondadas).reduce((a, b) => a + b, 0)}`;
 
@@ -14334,7 +14698,7 @@ function numerosDoMorador(m) {
   if (!s || s.milicia || !campos.vida) return;
   escreve(campos.vida, `${Math.ceil(s.vida)} de ${vidaMaxima(m)}`);
   campos.vidaBarra.style.width = `${100 * Math.max(0, s.vida) / vidaMaxima(m)}%`;
-  if (!s.arma.reliquia) escreve(campos.arma, `${TEXTO_DO_ITEM[s.arma.item].nome} ${grauDe(s.arma.item, s.arma.grau)}${s.arma.fio <= 20 ? ' (sem fio)' : ''}`);
+  if (!s.arma.reliquia) escreve(campos.arma, `${obraDe(s.arma) ? nomeDaObra(obraDe(s.arma)) : `${TEXTO_DO_ITEM[s.arma.item].nome} ${grauDe(s.arma.item, s.arma.grau)}`}${s.arma.fio <= 20 ? ' (sem fio)' : ''}`);
   if (s.cota >= 0) escreve(campos.cota, NOME_DO_GRAU[s.cota] + (s.cotaFio <= 10 ? ' (gasta)' : ''));
 }
 
@@ -14409,6 +14773,7 @@ function numerosDaPeca(p) {
   escreve(campos.estado, motivo === '' ? (p.pressa > 0 ? 'Produzindo com pressa' : 'Produzindo') + (p.embalo ? ` · embalo +${p.embalo}%` : '') : motivo === 'entrada' ? `Parada: falta ${lista(faltando)}.` : textoDaParada(p, motivo));
   campos.estado.className = 'estado ' + (motivo === '' ? 'ok' : 'alerta');
   if (t.receitas) for (const r in t.receitas) if (campos['ha-' + r]) escreve(campos['ha-' + r], String(estoque[r]));
+  if (campos.bater) { campos.bater.disabled = impedeMartelar(p) !== ''; escreve(campos.baterNota, notaDaMartelada(p)); }
   if (campos.servico && p.servico) escreve(campos.servico, `Falta ${emSegundos(p.servico.resta / (p.operador ? ritmoDe(p.operador, 'forjar') : 1))}.`);
   if (campos.apressar) {
     campos.apressar.disabled = !p.operador || p.folego > 0 || motivo !== '';
@@ -14420,8 +14785,8 @@ function numerosDaPeca(p) {
 const ALVO_DA_ACAO = {
   melhorar: 'peca', demolir: 'peca', erguer: 'peca', 'trocar-operador': 'peca', 'tirar-operador': 'peca', receita: 'peca', material: 'peca', afiar: 'peca',
   talhao: 'peca', cultura: 'peca', colher: 'peca', 'comprar-casal': 'peca', arrancar: 'peca', 'fechar-talhao': 'peca', 'abrir-talhao': 'peca', afagar: 'peca', recolher: 'peca', abater: 'peca',
-  experimentar: 'peca', meta: 'peca', apressar: 'peca', treinar: 'peca', posicionar: 'peca',
-  libertar: 'morador', prefere: 'morador', promover: 'morador', postura: 'morador', vestir: 'morador', escudo: 'morador', 'dar-tarefa': 'morador',
+  experimentar: 'peca', bigorna: 'peca', meta: 'peca', apressar: 'peca', treinar: 'peca', posicionar: 'peca',
+  libertar: 'morador', prefere: 'morador', promover: 'morador', postura: 'morador', vestir: 'morador', escudo: 'morador', 'trocar-arma': 'morador', 'nome-da-obra': 'morador', 'dar-tarefa': 'morador',
   sondar: 'celula', prospectar: 'celula', vasculhar: 'celula', restaurar: 'celula',
 };
 
@@ -14449,6 +14814,7 @@ function acaoDoPainel(acao, botao) {
   else if (acao === 'receita') escolheReceita(p, d.receita);
   else if (acao === 'material') defineMaterial(p, d.valor);
   else if (acao === 'afiar') { if (!afia(p, d.item)) avisa(!p.operador ? 'Sem ferreiro, nada feito.' : faltaPara(custoDeAfiar(graus[d.item][0] > 0 ? 0 : 1)) || 'A bigorna está ocupada.', 'ruim'); }
+  else if (acao === 'bigorna') { abreBigorna(p); return; }
   else if (acao === 'experimentar') {
     const deu = experimenta(p);
     if (deu === null) avisa(!p.operador ? 'Sem ferreiro, nada feito.' : faltaPara(CUSTO_DO_EXPERIMENTO), 'ruim');
@@ -14462,6 +14828,8 @@ function acaoDoPainel(acao, botao) {
   else if (acao === 'prefere') defineOficio(m, d.valor);
   else if (acao === 'promover') promove(m, d.valor);
   else if (acao === 'postura') definePostura(m, d.valor);
+  else if (acao === 'trocar-arma') { if (trocaArma(m)) avisa(`${m.nome} agora usa ${obraDe(m.soldado.arma) ? nomeDaObra(obraDe(m.soldado.arma)) : `${TEXTO_DO_ITEM[m.soldado.arma.item].nome} ${grauDe(m.soldado.arma.item, m.soldado.arma.grau)}`}.`, 'bom'); }
+  else if (acao === 'nome-da-obra') { const o = m.soldado && obraDe(m.soldado.arma); if (o) pedeNomeDaObra(o); }
   else if (acao === 'vestir') { if (!vesteCota(m)) avisa('Não há cota no arsenal. A armaria forja cotas depois de muita espada.', 'ruim'); }
   else if (acao === 'escudo') { if (!pegaEscudo(m)) avisa('Não há escudo no arsenal. A armaria forja escudos depois de cinco lanças.', 'ruim'); }
   else if (acao === 'posicionar') { quartelAlvo = p; escolheFerramenta('posicionar'); seleciona(null); }   // o painel sai da frente do mapa
@@ -14503,6 +14871,265 @@ function htmlDaReforma(p) {
   if (p.reforma) return `<p class="nota">Casa em reforma: o povo livre leva o material e ergue o nível ${p.nivel + 1}.</p>`;
   return custo ? `<button class="botao ouro largo" data-acao="reformar">Reformar agora ${custoHtml(custo)}</button>` : '';
 }
+
+// ============================================================
+// JOGO, a bigorna: a janela em que o jogador bate a arma ele mesmo, no ritmo da brasa
+// ============================================================
+
+const emRomano = n => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n] || String(n);
+// O nome de uma arma com história: o que o jogador deu ou, sem isso, o de quem a forjou.
+const nomeDaObra = o => o.nome || `${maiuscula(TEXTO_DO_ITEM[o.item].nome)} ${o.ferreiro ? 'de ' + o.ferreiro : 'do povoado'}${o.vez > 1 ? ' ' + emRomano(o.vez) : ''}`;
+// O que ela já viveu, em uma ou duas frases.
+function historiaDaObra(o) {
+  const dela = TEXTO_DO_ITEM[o.item].m ? 'Forjado' : 'Forjada', dono = o.dono ? moradores.find(m => m.id === o.dono) : null, antes = o.maos.filter(n => !dono || n !== dono.nome);
+  return `${dela} ${o.ferreiro ? 'por ' + o.ferreiro : 'no povoado'}${o.sua ? ', com os seus golpes,' : ''} no ano ${o.ano}.` +
+    (o.ataques ? ` Segurou ${p1(o.ataques, 'ataque', 'ataques')}${o.abates ? ` e derrubou ${o.abates}` : ''}.` : o.abates ? ` Derrubou ${o.abates}.` : dono ? ' Ainda não viu batalha.' : '') +
+    (antes.length ? ` Já foi de ${lista(antes.map(n => n + (memorial.includes(n) ? ', que caiu' : '')))}.` : '');
+}
+
+const TELA_DA_BIGORNA = { l: 720, a: 540 };
+const PALAVRAS_DO_GOLPE = ['Em cheio!', 'Bom golpe', 'De raspão'];
+let bigorna = null;                                   // a arma que está sendo batida: { p, item, notas, fase, ... }
+const pincelDaBigorna = $('bigornaTela').getContext('2d'), brasaDaArma = document.createElement('canvas');
+$('bigornaTela').width = TELA_DA_BIGORNA.l; $('bigornaTela').height = TELA_DA_BIGORNA.a;
+brasaDaArma.width = brasaDaArma.height = 300;
+
+const deMadeira = item => item === 'arco';            // o arco se talha na bancada: sem brasa, com apara em vez de fagulha
+function rotuloDoGolpe(item) { return deMadeira(item) ? 'Talhar o arco você mesmo' : `Bater ${TEXTO_DO_ITEM[item].m ? 'o' : 'a'} ${TEXTO_DO_ITEM[item].nome} você mesmo`; }
+
+// O que o painel da Armaria diz embaixo do botão.
+function notaDaMartelada(p) {
+  const porque = impedeMartelar(p);
+  if (porque === '') return `São ${GOLPES_DA_MARTELADA} golpes, no tempo certo. Acertando, sai no mínimo ${grauDe(p.receita, 1)}, e às vezes obra-prima.`;
+  if (porque === 'brasa') return `A brasa pega de novo em ${relogio(p.brasa)}. Enquanto isso, o ferreiro segue sozinho.`;
+  if (porque === 'flechas') return 'Flecha não tem grau: escolha uma arma para bater você mesmo.';
+  if (porque === 'servico') return 'A bigorna está ocupada com uma arma que está sendo melhorada.';
+  if (porque === 'entrada') return 'Falta material na armaria: assim que chegar, dá para bater.';
+  return 'A armaria está parada: quando ela voltar a trabalhar, dá para bater.';
+}
+
+function abreBigorna(p) {
+  if (janelaAberta || impedeMartelar(p) !== '') return false;
+  const item = p.receita, quem = p.operador;
+  bigorna = { p, item, quem, notas: [], fase: 'bate', angulo: -1.4, relogio: 0, golpe: 0, calor: 1, tremor: 0, brilho: 0, faiscas: [], grito: '', gritoEm: 0, ultima: 0, antes: performance.now(), grau: 0,
+    calmo: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  escreve($('bigornaTitulo'), maiuscula(TEXTO_DO_ITEM[item].nome));
+  escreve($('bigornaTexto'), `${quem ? `${quem.nome} segura ${deMadeira(item) ? 'a vara' : 'o ferro'}. ` : ''}${noDedo() ? 'Toque' : 'Clique'} quando a ${deMadeira(item) ? 'marca' : 'brasa'} passar no meio da barra.`);
+  escreve($('bigornaBater'), deMadeira(item) ? 'Talhar' : 'Bater');
+  $('bigornaSair').hidden = false;
+  abre('bigorna');
+  toca('clique');
+  requestAnimationFrame(quadroDaBigorna);
+  return true;
+}
+
+function fechaBigorna() {
+  if (!bigorna) return;
+  bigorna = null;
+  assinaturaDoPainel = '';
+  abre(null);
+  salva();
+  proximaJanela();
+}
+
+// Onde a brasa está na barra, de 0 a 1: vai e volta, um pouco mais ligeira a cada golpe.
+const ondeEstaABrasa = () => 0.5 + 0.5 * Math.sin(bigorna.angulo);
+
+function bateNaBigorna() {
+  const b = bigorna, agora = performance.now();
+  if (!b) return;
+  if (b.fase === 'mostra') { if (agora - b.ultima > 700) fechaBigorna(); return; }   // o último toque do golpe não pode fechar a janela sem querer
+  if (b.fase !== 'bate' || agora - b.ultima < 170) return;   // dois toques colados contam um só
+  const nota1 = Math.max(0, 1 - Math.abs(ondeEstaABrasa() - 0.5) * 2.2), madeira = deMadeira(b.item);
+  b.ultima = agora;
+  b.notas.push(nota1);
+  b.golpe = 1; b.calor = Math.min(1, b.calor + 0.12); b.tremor = b.calmo ? 0 : 5 + nota1 * 12;
+  b.grito = PALAVRAS_DO_GOLPE[nota1 >= GOLPE_CHEIO ? 0 : nota1 >= 0.42 ? 1 : 2]; b.gritoEm = agora;
+  for (let k = 0; k < (madeira ? 8 : 12) + nota1 * (madeira ? 10 : 34); k++) b.faiscas.push({ x: 440 + (Math.random() - 0.5) * 90, y: 312, vx: (Math.random() - 0.5) * 680, vy: -140 - Math.random() * 420, v: 0.5 + Math.random() * 0.6, giro: Math.random() * 6 });
+  toca(madeira ? 'talho' : nota1 >= 0.42 ? 'malho' : 'raspao');
+  if (navigator.vibrate) navigator.vibrate(12 + nota1 * 18);
+  if (b.notas.length >= GOLPES_DA_MARTELADA) { b.fase = 'espera'; setTimeout(() => { if (bigorna === b) terminaNaBigorna(); }, 460); }
+}
+
+function terminaNaBigorna() {
+  const b = bigorna, media = b.notas.reduce((n, x) => n + x, 0) / b.notas.length, grau = martela(b.p, media);
+  leEventos();
+  if (grau < 0) { fechaBigorna(); return; }
+  b.fase = 'mostra'; b.grau = Math.min(2, grau); b.ultima = performance.now();
+  const t = TEXTO_DO_ITEM[b.item], obra = grau === 2 ? obrasPrimas.filter(o => o.item === b.item && o.sua).pop() : null;
+  const serve = contratos.some(c => c.item === b.item && c.grauMinimo > 0 && grau >= c.grauMinimo) ? ' Serve ao pedido do rei.' : '';
+  escreve($('bigornaTitulo'), grau >= 2 ? 'Obra-prima!' : `${maiuscula(t.nome)} ${grauDe(b.item, grau)}`);
+  escreve($('bigornaTexto'), (grau === 3 ? 'Como esta nunca se viu por aqui. Ela merece um nome.'
+    : obra ? `${nomeDaObra(obra)}. Guarde-a, e ela vai lembrar quem a usou e cada ataque que segurar.`
+    : grau === 2 ? 'Vale três vezes mais que a comum.'
+    : grau === 1 ? 'Vale mais e protege melhor que a comum.'
+    : `Saiu como a do ferreiro. A ${deMadeira(b.item) ? 'marca' : 'brasa'} precisa estar no meio na hora do golpe.`) + serve);
+  escreve($('bigornaBater'), 'Mandar para o estoque');
+  $('bigornaSair').hidden = true;
+  toca(grau >= 2 ? 'nivel' : grau === 1 ? 'moeda' : 'clique');
+}
+
+// ---------- a cena ----------
+
+// A arma em brasa: o desenho dela pintado de laranja, tanto quanto está quente.
+function armaEmBrasa(c, item, x, y, tamanho, giro, quente, alfa) {
+  if (alfa <= 0) return;
+  const a = brasaDaArma.getContext('2d');
+  a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, 300, 300);
+  a.save(); a.translate(150, 150); a.scale(22, 22); desenhaItem(a, 0, 0, item, 1); a.restore();
+  if (quente > 0.01) {
+    a.globalCompositeOperation = 'source-atop';
+    const g = a.createRadialGradient(150, 150, 8, 150, 150, 150);
+    g.addColorStop(0, `rgba(255, 238, 150, ${quente * 0.95})`); g.addColorStop(0.5, `rgba(255, 150, 40, ${quente * 0.9})`); g.addColorStop(1, `rgba(214, 60, 16, ${quente * 0.85})`);
+    a.fillStyle = g; a.fillRect(0, 0, 300, 300);
+  }
+  c.save(); c.globalAlpha = Math.min(1, alfa); c.translate(x, y); c.rotate(giro); c.drawImage(brasaDaArma, -tamanho / 2, -tamanho / 2, tamanho, tamanho); c.restore();
+}
+
+function brilhoDaBigorna(c, x, y, r, cor, alfa) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${cor}, ${alfa})`); g.addColorStop(1, `rgba(${cor}, 0)`);
+  c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+
+// A oficina por trás: a parede de pedra, o chão, a fornalha acesa e o ferreiro segurando a peça.
+function desenhaAOficina(c, b) {
+  const { l, a } = TELA_DA_BIGORNA, t = b.relogio;
+  c.fillStyle = '#33241a'; c.fillRect(-20, -20, l + 40, a + 40);
+  for (let y = 0; y < 8; y++) for (let x = -1; x < 8; x++) { caixa(c, x * 112 + (y % 2) * 56 + 3, y * 56 + 3, 106, 50, 8); c.fillStyle = (x * 7 + y * 13) % 3 ? '#3e2d21' : '#473527'; c.fill(); }
+  c.fillStyle = '#241710'; c.fillRect(-20, 432, l + 40, a);
+  c.fillStyle = '#2d1d13'; for (let x = 0; x < 7; x++) c.fillRect(x * 112 - 14, 436, 104, a);
+  const pulsa = 0.88 + Math.sin(t * 5) * 0.06 + Math.sin(t * 13) * 0.04;
+  c.beginPath(); c.moveTo(22, 440); c.lineTo(22, 236); c.arc(122, 236, 100, Math.PI, 0); c.lineTo(222, 440); c.closePath(); pinta(c, '#8f7c66', TRACO, 7);
+  c.beginPath(); c.moveTo(50, 440); c.lineTo(50, 246); c.arc(122, 246, 72, Math.PI, 0); c.lineTo(194, 440); c.closePath(); pinta(c, '#1a0d05', TRACO, 6);
+  c.save(); c.clip();
+  brilhoDaBigorna(c, 122, 440, 180 * pulsa, '255, 140, 40', 0.95); brilhoDaBigorna(c, 122, 450, 100 * pulsa, '255, 226, 130', 0.9);
+  for (let k = 0; k < 5; k++) { const f = Math.sin(t * (4 + k) + k * 2) * 10; trilha(c, [[60 + k * 27, 442], [74 + k * 27 + f, 350 - (k % 2) * 30], [90 + k * 27, 442]], true); c.fillStyle = k % 2 ? '#ffb23c' : '#ff7a1e'; c.fill(); }
+  c.restore();
+  brilhoDaBigorna(c, 122, 380, 360 * pulsa, '255, 130, 40', 0.26);
+  // o ferreiro que opera a peça, com a cara dele
+  if (b.quem) {
+    c.save(); c.translate(268, 452); c.scale(9.4, 9.4);
+    desenhaTrabalhador(c, 0, 0, 1, 0, false, null, TUNICAS[b.quem.id % TUNICAS.length], b.quem.id, undefined, false, 'frente');
+    c.restore();
+  }
+}
+
+function desenhaABigorna(c, b) {
+  if (deMadeira(b.item)) {                              // a bancada do arco: tampo grosso em dois pés
+    for (const x of [340, 540]) { caixa(c, x, 372, 34, 84, 4); pinta(c, '#6e4a2b', TRACO, 6); }
+    caixa(c, 312, 342, 292, 36, 8); pinta(c, '#a9743f', TRACO, 7);
+    c.beginPath(); c.moveTo(330, 356); c.lineTo(560, 356); c.moveTo(380, 366); c.lineTo(590, 366); risca(c, 'rgba(60, 34, 14, 0.4)', 3);
+    return;
+  }
+  trilha(c, [[340, 462], [354, 412], [530, 412], [544, 462]], true); pinta(c, '#7a5230', TRACO, 7);
+  c.fillStyle = 'rgba(0, 0, 0, 0.22)'; c.fillRect(358, 420, 168, 8);
+  trilha(c, [[372, 414], [398, 388], [398, 372], [488, 372], [488, 388], [514, 414]], true); pinta(c, '#565f6b', TRACO, 7);
+  trilha(c, [[316, 340], [578, 340], [668, 352], [578, 376], [500, 388], [386, 388], [316, 376]], true); pinta(c, '#8a95a3', TRACO, 7);
+  c.fillStyle = 'rgba(255, 255, 255, 0.28)'; c.fillRect(326, 346, 250, 7);
+}
+
+// O malho (ou a enxó do arco) desce no golpe e volta devagar.
+function desenhaOMalho(c, b) {
+  const volta = 0.9 * (1 - b.golpe * b.golpe) + (b.golpe ? 0 : Math.sin(b.relogio * 2.2) * 0.03);
+  c.save(); c.translate(708, 316); c.rotate(volta);
+  caixa(c, -262, -12, 290, 24, 8); pinta(c, '#8a5a33', TRACO, 6);
+  if (deMadeira(b.item)) { trilha(c, [[-286, -30], [-232, -30], [-236, 28], [-262, 58], [-290, 40]], true); pinta(c, '#b9c4d2', TRACO, 7); }
+  else { caixa(c, -306, -54, 78, 106, 10); pinta(c, '#9fabb8', TRACO, 7); c.fillStyle = 'rgba(255, 255, 255, 0.35)'; c.fillRect(-298, -46, 12, 88); }
+  c.restore();
+}
+
+// A barra: o trilho escuro, a faixa boa, o meio que vale mais e a brasa indo e vindo. Em cima, um ponto para cada golpe.
+function desenhaABarra(c, b) {
+  const x0 = 70, l = 580, y = 486, meio = x0 + l / 2, bom = l * 0.29, certo = l * (1 - GOLPE_CHEIO) / 2.2;
+  caixa(c, x0 - 8, y - 22, l + 16, 44, 22); pinta(c, '#1b110a', TRACO, 6);
+  caixa(c, meio - bom, y - 14, 2 * bom, 28, 14); c.fillStyle = '#7a3d14'; c.fill();
+  caixa(c, meio - certo, y - 16, 2 * certo, 32, 10); c.fillStyle = '#ffb347'; c.fill();
+  c.fillStyle = '#fff2c4'; c.fillRect(meio - 2, y - 16, 4, 32);
+  if (b.fase === 'bate') {
+    const x = x0 + l * ondeEstaABrasa();
+    brilhoDaBigorna(c, x, y, 46, '255, 190, 90', 0.8);
+    bola(c, x, y, 17); pinta(c, deMadeira(b.item) ? '#f1e3bd' : '#fff0b0', TRACO, 6);
+  }
+  for (let k = 0; k < GOLPES_DA_MARTELADA; k++) {
+    const n = b.notas[k];
+    bola(c, 360 + (k - (GOLPES_DA_MARTELADA - 1) / 2) * 38, 40, 12);
+    pinta(c, n === undefined ? '#1b110a' : n >= GOLPE_CHEIO ? '#ffd76a' : n >= 0.42 ? '#d9822b' : '#8f7c66', TRACO, 5);
+  }
+}
+
+function desenhaOPremio(c, b) {
+  const y = 236 + (b.calmo ? 0 : Math.sin(b.relogio * 2) * 6);
+  c.fillStyle = 'rgba(16, 9, 4, 0.6)'; c.fillRect(-20, -20, TELA_DA_BIGORNA.l + 40, TELA_DA_BIGORNA.a + 40);
+  if (b.grau) {                                         // raios atrás da peça boa; mais fortes na obra-prima
+    c.save(); c.translate(360, y); c.rotate(b.calmo ? 0 : b.relogio * 0.35);
+    const raio = c.createRadialGradient(0, 0, 40, 0, 0, 330 * b.brilho + 1);
+    raio.addColorStop(0, `rgba(255, 220, 130, ${b.grau === 2 ? 0.5 : 0.24})`); raio.addColorStop(1, 'rgba(255, 200, 90, 0)');
+    c.fillStyle = raio;
+    for (let k = 0; k < 10; k++) { c.rotate(Math.PI / 5); trilha(c, [[0, 0], [-40, -340], [40, -340]], true); c.fill(); }
+    c.restore();
+    brilhoDaBigorna(c, 360, y, 220, '255, 200, 100', b.grau === 2 ? 0.5 : 0.28);
+  }
+  armaEmBrasa(c, b.item, 360, y, 300, 0, deMadeira(b.item) ? 0 : b.calor, 1);
+  for (let k = 0; k < 3; k++) {
+    const e = k <= b.grau ? 1 : 0.72;
+    c.save(); c.translate(360 + (k - 1) * 82, 446); c.scale(e, e);
+    c.beginPath(); for (let q = 0; q < 10; q++) { const r = q % 2 ? 14 : 32, g = -Math.PI / 2 + q * Math.PI / 5; c.lineTo(Math.cos(g) * r, Math.sin(g) * r); } c.closePath();
+    pinta(c, k <= b.grau ? '#f0c257' : '#4a3a28', TRACO, 6);
+    c.restore();
+  }
+}
+
+function quadroDaBigorna(agora) {
+  const b = bigorna, c = pincelDaBigorna;
+  if (!b) return;
+  const dt = Math.min(0.05, Math.max(0, (agora - b.antes) / 1000)), madeira = deMadeira(b.item);
+  b.antes = agora; b.relogio += dt; b.angulo += dt * (b.calmo ? 1.5 : 2.1 + 0.35 * b.notas.length);
+  b.golpe = Math.max(0, b.golpe - dt * 3.4);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  if (b.tremor > 0.2) { c.translate((Math.random() - 0.5) * b.tremor, (Math.random() - 0.5) * b.tremor); b.tremor *= 0.86; }
+  desenhaAOficina(c, b);
+  desenhaABigorna(c, b);
+  if (b.fase === 'mostra') { b.calor = Math.max(0, b.calor - dt * 0.9); b.brilho = Math.min(1, b.brilho + dt * 2.2); desenhaOPremio(c, b); }
+  else {
+    // de barra (ou de tora) vira a arma, um tanto a cada golpe
+    const quanto = b.notas.length / GOLPES_DA_MARTELADA, afunda = b.golpe * 5;
+    b.calor = Math.max(0.55, b.calor - dt * 0.04);
+    if (!madeira) brilhoDaBigorna(c, 440, 316, 170, '255, 150, 50', 0.4 * b.calor);
+    armaEmBrasa(c, madeira ? 'madeira' : 'barra', 440, 322 + afunda, 150 + quanto * 40, 0, madeira ? 0 : b.calor, 1 - Math.max(0, quanto - 0.35) * 1.6);
+    armaEmBrasa(c, b.item, 440, 300 + afunda, 210 + quanto * 20, madeira ? Math.PI / 2 : ['cota', 'escudo'].includes(b.item) ? 0 : Math.PI / 4, madeira ? 0 : b.calor * (1 - quanto * 0.25), quanto * 1.35 - 0.2);
+    desenhaOMalho(c, b);
+    desenhaABarra(c, b);
+  }
+  for (let k = b.faiscas.length - 1; k >= 0; k--) {
+    const f = b.faiscas[k];
+    f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 900 * dt; f.v -= dt * (madeira ? 1.1 : 1.5);
+    if (f.v <= 0) { b.faiscas.splice(k, 1); continue; }
+    c.globalAlpha = Math.min(1, f.v * 1.4);
+    if (madeira) { c.beginPath(); c.arc(f.x, f.y, 8, f.giro, f.giro + 3.6); risca(c, '#ecd3a0', 5); }
+    else { bola(c, f.x, f.y, 5 * f.v + 1); c.fillStyle = f.v > 0.6 ? '#fff0b0' : '#ff9a35'; c.fill(); }
+    c.globalAlpha = 1;
+  }
+  const passou = agora - b.gritoEm;
+  if (b.grito && passou < 800 && b.fase !== 'mostra') {
+    c.globalAlpha = Math.min(1, (800 - passou) / 300);
+    c.font = "700 46px 'Forja Título', Georgia, serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.lineWidth = 9; c.strokeStyle = TRACO; c.strokeText(b.grito, 440, 170 - passou * 0.04); c.fillStyle = '#ffe2a0'; c.fillText(b.grito, 440, 170 - passou * 0.04);
+    c.globalAlpha = 1;
+  }
+  requestAnimationFrame(quadroDaBigorna);
+}
+
+$('bigornaBater').addEventListener('click', bateNaBigorna);
+$('bigornaTela').addEventListener('pointerdown', () => { if (bigorna && bigorna.fase === 'bate') bateNaBigorna(); });
+$('bigornaSair').addEventListener('click', fechaBigorna);
+window.addEventListener('keydown', ev => {
+  if (!bigorna) return;
+  if (ev.key === 'Escape') { if (bigorna.fase !== 'espera') fechaBigorna(); }
+  else if (ev.key === ' ' || ev.key === 'Enter') { if (!ev.repeat) bateNaBigorna(); }
+  else return;
+  ev.preventDefault();
+});
 
 // ============================================================
 // JOGO, quarta parte: efeitos, o que a simulação avisa e o desenho do mapa
@@ -14556,6 +15183,7 @@ function animaEfeitos(dt) {
 }
 
 // O que a simulação avisou neste quadro vira efeito na tela ou recado discreto.
+let obrasQueSeguraram = [];
 function leEventos() {
   for (const e of eventos.splice(0)) {
     const t = e.tipo;
@@ -14606,10 +15234,30 @@ function leEventos() {
     } else if (t === 'cumprido') {
       reage(FALAS.ouro, 'feliz', 2);
       const c = e.contrato;
-      avisa(`Pedido entregue: ${quantia(c.item, c.quantidade)}. Prêmio de ${c.premio} de ouro e ${c.prestigio} de prestígio.`, 'bom');
+      if (e.apoio) { reage(FALAS.armasFora, 'triste', 2, null, 1500); avisa(`O rei pagou ${c.premio} de ouro, mas o povo viu as armas saírem com bandido na estrada: −${e.apoio} de apoio.`, 'ruim'); }
+      else avisa(`Pedido entregue: ${quantia(c.item, c.quantidade)}. Prêmio de ${c.premio} de ouro e ${c.prestigio} de prestígio.`, 'bom');
       textos.push({ x: (ARMAZEM.x + 0.5) * CEL, y: ARMAZEM.y * CEL - 24, texto: '+' + (c.premio - (c.adiantado || 0)), vida: 1, cor: '#ffd76a' });
       carrocas.push({ x: (ARMAZEM.x + 1.4) * CEL });
       salva();
+    } else if (t === 'guardou-para-o-povo') {
+      reage(FALAS.guardou, 'feliz', 3);
+      avisa(`As armas ficam com o povo: +${e.apoio} de apoio.${finais.independente ? '' : ` O rei desfez o pedido, e o favor caiu ${FAVOR_DE_GUARDAR}.`}`, 'bom');
+      salva();
+    } else if (t === 'atendeu') {
+      reage(FALAS.guardou, 'feliz', 2);
+      avisa(`${e.aldeia.nome} buscou as armas: +${APOIO_DO_APELO} de apoio, +${CONFIANCA_DO_APELO} de confiança${e.trouxe ? ` e ${quantia(e.item, e.trouxe)} de agrado` : ''}.`, 'bom');
+      carrocas.push({ x: (ARMAZEM.x - 6) * CEL });
+      salva();
+    } else if (t === 'faltou') {
+      reage(FALAS.faltou, 'triste', 1);
+      avisa(`${e.aldeia.nome} esperou pelas armas prometidas, e elas não chegaram: −${FALTA_AO_APELO.apoio} de apoio e −${FALTA_AO_APELO.confianca} de confiança.`, 'ruim');
+    } else if (t === 'obra-nasceu') {
+      soltaFaiscas((ARMAZEM.x + 0.5) * CEL, ARMAZEM.y * CEL - 10, 14, '#f0c257');
+      avisa(`Obra-prima! ${nomeDaObra(e.obra)} entra no arsenal.`, 'bom');
+    } else if (t === 'obra-segurou') {
+      const f = figuras.find(x => x.m === e.morador);
+      obrasQueSeguraram.push(`${nomeDaObra(e.obra)}, com ${e.morador.nome}, segurou o primeiro ataque dela.`);   // o aviso sai junto do fim do ataque
+      if (f && textos.length < 24) textos.push({ x: f.x, y: f.y - 34, texto: '★ ' + nomeDaObra(e.obra), vida: 2.4, cor: '#ffd76a' });
     } else if (t === 'falhou') {
       reage(FALAS.multa, 'triste', 1);
       avisa(`Pedido vencido: ${quantia(e.contrato.item, e.contrato.quantidade)}. Multa de ${e.multa} de ouro, e o rei gostou menos de você.`, 'ruim');
@@ -14642,11 +15290,11 @@ function leEventos() {
       avisa(e.item ? `${maiuscula(quantia(e.item, e.quantos))} ${e.item === 'leite' ? 'azedou' : e.quantos === 1 ? 'passou do ponto' : 'passaram do ponto'}: ${e.item === 'leite' ? 'leite' : 'ovo'} não espera a estação seguinte.` : `Estragou ${e.quantos} de comida que estava fora do celeiro. As moscas agradecem.`, 'ruim');
     } else if (t === 'mensageiro') {
       alertaFora('Recado esperando resposta', 'Ele espera você voltar: o prazo não corre enquanto o jogo está ao fundo.');
-      avisa('Chegou um recado: a resposta fica nos Pedidos.', 'ruim');
+      avisa(mensageiro && mensageiro.dados && mensageiro.dados.evento === 'apelo' ? `${nomeDaAldeia(mensageiro.dados.aldeia)} pede armas: a resposta fica nos Pedidos.` : 'Chegou um recado: a resposta fica nos Pedidos.', 'ruim');
     } else if (t === 'resposta') {
       const pagou = e.opcao === 'pagar';
       if (e.recado.tipo === 'imposto') avisa(pagou ? 'Imposto pago: o favor do rei subiu.' : ataque && ataque.tipo === 'reais' ? `Imposto recusado: o rei manda tropas cobrar à força. Chegam em ${emTempo(MINUTO)}.` : 'Imposto recusado: o povo gostou, o rei não.', pagou ? 'bom' : 'ruim');
-      else if (e.recado.tipo === 'tributo') avisa(pagou ? 'Tributo pago: os bandidos foram embora, mas o povo não gostou.' : `Tributo recusado: os bandidos chegam em ${emTempo(40 * SEGUNDO)}.`, pagou ? '' : 'ruim');
+      else if (e.recado.tipo === 'tributo') avisa(pagou ? 'Tributo pago: os bandidos foram embora, mas o povo não gostou.' : `Tributo recusado: os bandidos chegam em ${emTempo(40 * SEGUNDO)}.${e.recado.segurou && e.recado.segurou.n ? ` ${lista(e.recado.segurou.aldeias.map(nomeDaAldeia))}, com armas suas, ${e.recado.segurou.n === 1 ? 'segurou um deles' : 'seguraram dois deles'} na estrada.` : ''}`, pagou ? '' : 'ruim');
     } else if (t === 'invasao') {
       alertaFora(e.ataque.cobranca ? 'O cobrador do rei chegou' : 'Ataque ao povoado!', e.ataque.cobranca ? 'A tropa do rei veio buscar o imposto.' : `${e.ataque.quantos} ${e.ataque.tipo === 'bandidos' ? 'bandidos entraram' : 'soldados do rei entraram'} no povoado.`);
       reage(e.ataque.cobranca ? FALAS.cobrador : FALAS.alarme, 'medo', e.ataque.cobranca ? 2 : 3);
@@ -14676,7 +15324,8 @@ function leEventos() {
       avisa(`${e.nome} caiu ${e.milicia ? 'na milícia, defendendo o Centro' : 'em combate'}. O nome está no memorial.`, 'ruim');
     } else if (t === 'fim-do-ataque') {
       if (e.venceu) { festaAte = performance.now() + 45000; reage(FALAS.vitoria, 'feliz', 3); } else reage(FALAS.derrota, 'triste', 2);
-      avisa(e.venceu ? 'Ataque repelido: nada saiu do povoado. O povo comemora, e a galinha desce do telhado.' : e.ataque.cobranca ? `A tropa do rei cobrou o imposto à força: levou ${e.ataque.levou} em ouro e mercadoria. O rei se dá por pago.` : `Os invasores fugiram levando ${e.ataque.levou} em ouro e mercadoria.`, e.venceu ? 'bom' : 'ruim');
+      const dasObras = obrasQueSeguraram.splice(0);
+      avisa(e.venceu ? (dasObras.length ? 'Ataque repelido! ' + dasObras[0] : 'Ataque repelido: nada saiu do povoado. O povo comemora, e a galinha desce do telhado.') : e.ataque.cobranca ? `A tropa do rei cobrou o imposto à força: levou ${e.ataque.levou} em ouro e mercadoria. O rei se dá por pago.` : `Os invasores fugiram levando ${e.ataque.levou} em ouro e mercadoria.`, e.venceu ? 'bom' : 'ruim');
       salva();
     } else if (t === 'sino') {
       if (e.liga) reage(FALAS.sino, 'medo', 2);
@@ -14698,6 +15347,7 @@ function leEventos() {
     } else if (t === 'onda-vencida') {
       festaAte = performance.now() + 30000; reage(FALAS.vitoria, 'feliz', 2);
       avisa(`Onda ${e.onda} vencida! A próxima chega em ${emTempo(75 * SEGUNDO)}.`, 'bom');
+      obrasQueSeguraram = [];
     } else if (t === 'rendicao') {
       avisa('O povoado se rendeu: o rei levou boa parte do ouro e você volta a servir.', 'ruim');
     } else if (t === 'independencia' || t === 'foral' || t === 'liga') {
@@ -15036,6 +15686,17 @@ function desenhaAchadas(c, vista) {
   }
 }
 
+// O martelo no canto da Armaria: a brasa pegou, e o jogador pode bater a próxima arma. Quem nunca bateu vê o sinal pulsar.
+function desenhaConvite(c, x, y, agora) {
+  const pulo = capitulos.martelou ? 1 : 1.08 + Math.sin(agora / 260) * 0.14;
+  c.save(); c.translate(x, y); c.scale(pulo, pulo);
+  bola(c, 0, 0, 8.4); pinta(c, '#ff9330', TRACO, 1.4);
+  c.rotate(-0.75);
+  caixa(c, -1.1, -1.6, 2.2, 7, 0.8); pinta(c, '#7a4a26', TRACO, 0.8);
+  caixa(c, -4, -5, 8, 4, 1); pinta(c, '#dbe3ea', TRACO, 1);
+  c.restore();
+}
+
 // O sinal pequeno no canto de uma peça que não está rendendo o que podia.
 function desenhaAlerta(c, x, y, cor) {
   bola(c, x, y, 5.6); pinta(c, cor, TRACO, 1.1);
@@ -15116,6 +15777,7 @@ function desenhaPeca(c, p, agora) {
     caixa(c, x - 12, y + 12.4, 24 * Math.min(1, p.timer / duracao(p)), 2.7, 1.3); pinta(c, p.pressa > 0 ? '#ffb03a' : '#8fe07a', null);
   }
   const topo = y - ALTURA_DA_PECA[p.tipo] + 14, gasta = p.ferramenta !== undefined && p.ferramenta <= 0;
+  if (p.tipo === 'armaria' && impedeMartelar(p) === '') desenhaConvite(c, x - 20, topo - 2, agora);
   if (!produzindo && motivo !== 'inverno' && motivo !== 'meta' && motivo !== 'abelhas' && motivo !== 'folga' && motivo !== 'caminho') desenhaAlerta(c, x + 19, topo, motivo === 'operador' || motivo === 'esgotada' || motivo === 'ferido' || motivo === 'fome' ? '#ff8a70' : '#f0c257');   // parada: algo falta
   else if (gasta) desenhaAlerta(c, x + 19, topo, '#c9b891');
   if (camada === 3 && (!produzindo || gasta)) rotulo(c, x, topo - 12, produzindo ? 'ferramenta gasta' : { operador: 'sem operador', sino: 'no sino', ferido: 'operador ferido', descanso: 'descansando', saida: 'saída cheia', meta: 'meta cheia', inverno: 'inverno', esgotada: 'esgotada', arvores: 'sem árvores', entrada: 'falta insumo', vazio: 'sem bichos', fome: 'bichos com fome', abelhas: 'abelhas dormindo', mato: 'sem mato', folga: 'à espera de campo maduro', caminho: 'operador a caminho' }[motivo] || 'parada', '#ffe08a');
@@ -15219,6 +15881,9 @@ const FALAS = {
     'Nasci para brilhar. Estou no escuro.', 'Vida de galinha é que é boa.', 'Quem canta seus males espanta. E os vizinhos.', 'Filho de peixe sabe nadar. Eu não.', 'Se conselho fosse bom, o rei cobrava.',
     'Coceira no nariz: visita ou poeira?', 'Meu chapéu sabe mais que eu.', 'Um bocejo puxa outro. Uaaah.', 'Aquela nuvem parece um nabo. Socorro.', 'Eu ia fazer uma coisa. Qual era?'],
   // o povo reage ao que acontece
+  armasFora: ['Foram-se as lanças. E os bandidos vêm.', 'O rei fica armado. E nós?', 'Alguém me empresta um garfo de feno?'],
+  guardou: ['Essas ficam conosco!', 'Hoje eu durmo.', 'Assim, sim!', 'O rei que espere.'],
+  faltou: ['Eles contavam com a gente.', 'Não gosto de olhar para aquela estrada.'],
   ouro: ['Ouro! Eu ouvi ouro!', 'O rei pagou! Anotem a data.', 'Hoje tem sopa com dois nabos!', 'Somos ricos! Por uns minutos.'],
   multa: ['Multa? Eu nem estava aqui.', 'O rei cobra até atraso de nabo.'],
   cresceu: ['Viramos gente importante!', 'Agora sim, eu tenho endereço.', 'Viva nós!', 'Daqui a pouco tem até praça.'],
@@ -15732,6 +16397,12 @@ function linhasDaFala(c, texto) {
   return corte < 0 ? [texto] : [texto.slice(0, corte), texto.slice(corte + 1)];
 }
 
+// O que fica nas beiras do mapa no telefone: as fichas dos pedidos, à esquerda, e a coluna de botões, à direita.
+function ladosDaTela() {
+  const a = $('tocarSino').getBoundingClientRect(), z = $('lupa').getBoundingClientRect();
+  return { fichas: $('pedidos').getBoundingClientRect(), botoes: { left: Math.min(a.left, z.left), top: a.top, bottom: z.bottom, height: z.bottom - a.top } };
+}
+
 function desenhaFalas(c, agora) {
   if (!comecou || cam.zoom < 0.7) { baloes = []; conversa = null; falasMarcadas = []; return; }   // de longe não dá para ler: ninguém fala
   sorteiaFala(agora, invasores.length > 0);
@@ -15739,17 +16410,22 @@ function desenhaFalas(c, agora) {
   c.font = '600 12.5px Forja, sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
+  const aberta = baloes.length ? areaLivre() : null, lados = baloes.length && telaDeCelular() ? ladosDaTela() : null;
   const postos = [], cheio = Math.min(1.25, 1 / cam.zoom) * 1.05;   // onde já há balão neste quadro, e o tamanho deles
   for (const b of baloes) {
     const p = lugarDoBalao(b);
     if (!p) { b.ate = 0; continue; }
+    if (telaA / 2 + (p.y - cam.y) * cam.zoom > aberta.y1) b.ate = Math.min(b.ate, agora + 120);   // abriu um painel (ou a dica subiu) por cima de quem falava: o balão some em vez de ficar cortado
     if (!b.linhas) { b.linhas = linhasDaFala(c, b.texto); b.largura = Math.max(...b.linhas.map(t => c.measureText(t).width)) + 12; }
     // Quem fala anda: se dois balões se encontram, o mais novo sobe até caber em cima do outro, com o bico esticado até a cabeça.
     const meio = b.largura / 2 * cheio, h = (b.linhas.length * 13 + 7) * cheio;
     // Perto da beira da tela o balão escorrega para dentro, e o bico continua na cabeça de quem fala.
-    const beira = telaL / 2 / cam.zoom - meio - 5 / cam.zoom, folga = Math.max(0, meio - 9 * cheio);
-    b.lado = Math.max(-folga, Math.min(folga, Math.max(cam.x - beira, Math.min(cam.x + beira, p.x)) - p.x));
+    // No telefone a coluna de botões e as fichas dos pedidos contam como beira, na altura delas.
+    const folga = Math.max(0, meio - 9 * cheio), naTelaY = telaA / 2 + (p.y - cam.y) * cam.zoom, tapa = r => r.height > 0 && naTelaY > r.top && naTelaY - (h + 4 * cheio) * cam.zoom < r.bottom;
+    const x0 = lados && tapa(lados.fichas) ? lados.fichas.right : 0, x1 = lados && tapa(lados.botoes) ? lados.botoes.left : telaL, doMapa = sx => cam.x + (sx - telaL / 2) / cam.zoom;
+    b.lado = Math.max(-folga, Math.min(folga, Math.max(doMapa(x0 + 5) + meio, Math.min(doMapa(x1 - 5) - meio, p.x)) - p.x));
     const x = p.x + b.lado;
+    if (x - meio < doMapa(x0) || x + meio > doMapa(x1)) b.ate = Math.min(b.ate, agora + 120);   // quem fala está atrás da ficha ou do botão: melhor calar que falar cortado
     let alvo = 0;
     for (const o of postos) if (Math.abs(o.x - x) < o.meio + meio && p.y - alvo > o.y - o.h && o.y > p.y - alvo - h) alvo = Math.max(0, p.y - (o.y - o.h));
     b.sobe = b.sobe === undefined ? alvo : b.sobe + (alvo - b.sobe) * 0.2;
@@ -17798,17 +18474,17 @@ function htmlDoBicho(p, a) {
     `</div></div>`;
 }
 
-// ---------- o nome de um bicho (a janela é a do batismo das obras) ----------
+// ---------- o nome de um bicho ou de uma arma com história (a janela é a do batismo das relíquias) ----------
 
-let nomeParaBicho = null;             // { peca, id } ou { canil }: de quem é o nome que a janela está pedindo
+let nomeParaBicho = null;             // { peca, id }, { canil } ou { obra }: de quem é o nome que a janela está pedindo
 function pedeNomeDeBicho(alvo) {
-  const atual = alvo.canil ? alvo.canil.cao.nome : (bichoDe(alvo.peca, alvo.id) || {}).nome;
+  const atual = alvo.obra ? nomeDaObra(alvo.obra) : alvo.canil ? alvo.canil.cao.nome : (bichoDe(alvo.peca, alvo.id) || {}).nome;
   if (!atual) return;
   nomeParaBicho = alvo;
   $('batismo').querySelector('h2').textContent = 'Um nome novo';
-  $('batismoTexto').textContent = `Como ${atual} vai se chamar daqui em diante?`;
+  $('batismoTexto').textContent = alvo.obra ? 'Como esta arma vai se chamar daqui em diante?' : `Como ${atual} vai se chamar daqui em diante?`;
   $('batismoOk').textContent = 'Dar o nome';
-  $('batismoNome').maxLength = 16;
+  $('batismoNome').maxLength = alvo.obra ? 24 : 16;
   $('batismoNome').value = atual;
   abre('batismo');
   $('batismoNome').select();
@@ -17820,12 +18496,15 @@ function fechaNomeDeBicho() {
   $('batismo').querySelector('h2').textContent = 'Uma obra com nome';
   $('batismoOk').textContent = 'Batizar';
   $('batismoNome').maxLength = 24;
-  if (alvo.canil ? pecas.includes(alvo.canil) && renomeiaCao(alvo.canil, nome) : pecas.includes(alvo.peca) && renomeiaBicho(alvo.peca, alvo.id, nome)) avisa('Nome dado. Ele ainda não atende, mas vai aprender.', 'bom');
+  if (alvo.obra) { if (daNomeAObra(alvo.obra.id, nome)) avisa(`A arma agora se chama ${alvo.obra.nome}.`, 'bom'); }
+  else if (alvo.canil ? pecas.includes(alvo.canil) && renomeiaCao(alvo.canil, nome) : pecas.includes(alvo.peca) && renomeiaBicho(alvo.peca, alvo.id, nome)) avisa('Nome dado. Ele ainda não atende, mas vai aprender.', 'bom');
   assinaturaDoPainel = '';
+  assinaturaDaAba = '';
   abre(null);
   salva();
   proximaJanela();
 }
+function pedeNomeDaObra(o) { pedeNomeDeBicho({ obra: o }); }
 
 // Os botões do painel que são do sítio (bichos com história e boi). Devolve true se o botão era daqui.
 function acaoDoSitio(acao, p, d) {
@@ -18183,6 +18862,9 @@ const RECEITAS_DE_SOM = {
   agua: () => { nota('sine', 500, 900, 0.07, 0.16); nota('sine', 700, 1200, 0.06, 0.12, 0.08); },
   trovoada: () => { chiado(110, 1.6, 0.2, 0, 'lowpass'); chiado(230, 0.7, 0.1, 0.08, 'lowpass'); },   // longe, abafada
   martelo: () => { chiado(700, 0.03, 0.34); nota('square', 230, 140, 0.045, 0.2); },
+  malho: () => { nota('sine', 1180, 1150, 0.5, 0.4); nota('sine', 2310, 2280, 0.35, 0.2); nota('sine', 3470, 3440, 0.2, 0.1); nota('triangle', 190, 120, 0.09, 0.6); chiado(4200, 0.03, 0.3); },   // o golpe do jogador: cheio e comprido
+  raspao: () => { nota('triangle', 1500, 1320, 0.12, 0.18); chiado(2600, 0.09, 0.24); },
+  talho: () => { chiado(900, 0.09, 0.4); chiado(2200, 0.12, 0.2, 0.03); nota('square', 200, 120, 0.05, 0.16); },
   bigorna: () => { nota('triangle', 2100, 1950, 0.22, 0.13); nota('sine', 3150, 3000, 0.12, 0.06); chiado(4200, 0.025, 0.16); },
 };
 
@@ -18282,11 +18964,12 @@ function somDoEvento(e) {
   else if (t === 'corvo') toca('corvo');
   else if (t === 'espantou' && e.naMao) toca('xo');
   else if (t === 'pronta' || t === 'melhorada') toca('obra');
+  else if (t === 'atendeu' || t === 'guardou-para-o-povo') toca('nivel');
   else if (t === 'cumprido' || t === 'gratidao' || t === 'taverna' || t === 'quitou') toca('moeda');
   else if (t === 'cresceu' || t === 'feira' || t === 'descoberta' || t === 'campeao' || t === 'festa' || t === 'liga') toca('nivel');
   else if (t === 'invasao' || t === 'lobos' || t === 'guerra') toca('alerta');
   else if (t === 'sino') toca('sino');
-  else if (t === 'caiu' || t === 'partiu' || t === 'predador' || t === 'falhou' || t === 'geada' || t === 'morreu') toca('triste');
+  else if (t === 'caiu' || t === 'partiu' || t === 'predador' || t === 'falhou' || t === 'faltou' || t === 'geada' || t === 'morreu') toca('triste');
   else if (t === 'golpe') { if (Math.random() < 0.3) toca('golpe'); }
   else if (t === 'clima') { somDaChuva(e.agora === 'chuva'); if (e.agora === 'chuva' && Math.random() < 0.4) setTimeout(() => toca('trovoada'), 5000 + Math.random() * 6000); }   // nem toda chuva troveja, e nunca de cara
   else if (t === 'potro' || t === 'boi') toca('vaca');
@@ -19270,7 +19953,7 @@ function htmlDaGestao() { return aba === 'reino' ? htmlDoReino() : aba === 'merc
 
 // O topo da gestão, as abas que aparecem e os selos de cada uma: valem em qualquer área.
 const SELOS_DA_GESTAO = {
-  negocio: () => contratos.filter(podeEntregar).length + (mensageiro ? 1 : 0) + (comprador ? 1 : 0),
+  negocio: () => contratos.filter(podeEntregar).length + (podeAtender() ? 1 : 0) + (mensageiro ? 1 : 0) + (comprador ? 1 : 0),
   gente: () => pecas.filter(p => pronta(p) && TIPOS[p.tipo].oficio && !TIPOS[p.tipo].bicho && !p.operador && p.nivel < 3).length,
 };
 // O nome da área no alto da gestão. No telefone em pé, Governo, Estudos e Mundo dividem a área do Reino.
@@ -19330,10 +20013,15 @@ function acaoGeral(acao, d) {
 // Uma ficha para cada pedido aceito (o que já há no estoque, de quanto, e o prazo correndo) e, na frente, a coroa, que
 // abre a área dos pedidos. O que já há enche a ficha por dentro; pedido pronto acende, e um toque entrega. É o relógio do jogo, sempre à vista.
 let assinaturaDosPedidos = '', camposDosPedidos = {};
+// Entregar não é um toque só quando pesa: há bandido na estrada, ou as mesmas armas foram prometidas a uma aldeia.
+function entregaPedeEscolha(c) { return pesoDeEntregar(c) > 0 || faltariaParaAldeia(c) > 0; }
+function apeloPedeEscolha() { return contratos.some(c => c.item === apelo.item && estoque[c.item] - apelo.n < c.quantidade); }
+
 function atualizaPedidos() {
   const el = $('pedidos'), prontos = contratos.map(podeEntregar);
   const limite = VILA[nivelVila - 1].contratos, vagos = guerra ? 0 : Math.max(0, limite - contratos.length);
-  const assinatura = `${contratos.map((c, k) => c.id + (prontos[k] ? 'p' : '')).join()}|${vagos}|${!!guerra}|${finais.independente}`;
+  const promessa = apelo ? podeAtender() ? apeloPedeEscolha() ? 'e' : 'p' : 'n' : '';
+  const assinatura = `${contratos.map((c, k) => c.id + (prontos[k] ? entregaPedeEscolha(c) ? 'e' : 'p' : '')).join()}|${promessa}|${vagos}|${!!guerra}|${finais.independente}`;
   $('docaPedidos').classList.toggle('chama', !guerra && contratos.length === 0 && ofertas.length > 0);
   if (assinatura !== assinaturaDosPedidos) {
     assinaturaDosPedidos = assinatura;
@@ -19343,10 +20031,16 @@ function atualizaPedidos() {
     let h = guerra ? '' : `<button class="pedido coroa${semNenhum ? ' chama' : ''}" data-pedido="ofertas" title="Pedidos: o que o reino encomenda, por ouro e prestígio" aria-label="Pedidos do rei">${icone('coroa')}` +
       (semNenhum ? `<b>${finais.independente ? 'Encomendas' : 'Pedidos do rei'}</b>` : '') + (vagos ? `<small>${semNenhum ? 'escolher' : '+' + vagos}</small>` : '') + `</button>`;
     contratos.forEach((c, k) => {
-      h += prontos[k]
+      h += prontos[k] && entregaPedeEscolha(c)
+        ? `<button class="pedido pronto" data-pedido="${c.id}" title="${maiuscula(quantia(c.item, c.quantidade))}: entregar ao rei ou guardar">${imgItem(c.item)}<b>Decidir</b></button>`
+        : prontos[k]
         ? `<button class="pedido pronto" data-pedido="${c.id}" title="Entregar ${quantia(c.item, c.quantidade)}">${imgItem(c.item)}<b>Entregar</b><small>+${c.premio - (c.adiantado || 0)}</small></button>`
         : `<button class="pedido" data-pedido="${c.id}" title="${maiuscula(quantia(c.item, c.quantidade))} para o rei">${imgItem(c.item)}<b data-campo="pt${c.id}"></b><small data-campo="pr${c.id}"></small></button>`;
     });
+    if (apelo) {
+      h += promessa === 'n' ? `<button class="pedido" data-pedido="apelo" title="${maiuscula(quantia(apelo.item, apelo.n))} para ${nomeDaAldeia(apelo.aldeia)}">${icone('povoado')}${imgItem(apelo.item)}<b data-campo="ptApelo"></b><small data-campo="prApelo"></small></button>`
+        : `<button class="pedido pronto" data-pedido="apelo" title="${maiuscula(quantia(apelo.item, apelo.n))} para ${nomeDaAldeia(apelo.aldeia)}">${icone('povoado')}${imgItem(apelo.item)}<b>${promessa === 'e' ? 'Decidir' : 'Mandar'}</b></button>`;
+    }
     el.innerHTML = h;
     camposDosPedidos = camposDe(el);
   }
@@ -19359,13 +20053,21 @@ function atualizaPedidos() {
     escreve(camposDosPedidos['pr' + c.id], relogio(c.restante));
     tem.parentNode.classList.toggle('urgente', c.restante < 20 * SEGUNDO);
   }
+  const daAldeia = apelo && camposDosPedidos.ptApelo;
+  if (daAldeia) {
+    escreve(daAldeia, `${Math.min(estoque[apelo.item], apelo.n)}/${apelo.n}`);
+    daAldeia.parentNode.style.setProperty('--parte', Math.min(1, estoque[apelo.item] / apelo.n));
+    escreve(camposDosPedidos.prApelo, relogio(apelo.restante));
+    daAldeia.parentNode.classList.toggle('urgente', apelo.restante < 20 * SEGUNDO);
+  }
 }
 
 $('pedidos').addEventListener('click', ev => {
   const ficha = ev.target.closest('[data-pedido]');
   if (!ficha) return;
   const c = contratos.find(x => x.id === Number(ficha.dataset.pedido));
-  if (c && podeEntregar(c)) { entregaContrato(c.id); assinaturaDaAba = ''; salva(); }
+  if (c && podeEntregar(c) && !entregaPedeEscolha(c)) { entregaContrato(c.id); assinaturaDaAba = ''; salva(); }
+  else if (ficha.dataset.pedido === 'apelo' && podeAtender() && !apeloPedeEscolha()) { atendeApelo(); assinaturaDaAba = ''; }
   else abreQuadro('negocio');
 });
 $('docaPedidos').addEventListener('click', () => abreQuadro('negocio'));
@@ -19435,6 +20137,7 @@ function cronica() {
     if (c.entregas) partes.push(`fez ${c.entregas} ${c.entregas === 1 ? 'entrega' : 'entregas'}`);
     linhas.push(`<b>${nomeCompleto(m)}</b>, no povoado desde o ano ${m.chegou}${partes.length ? ': ' + lista(partes) : ''}.` + (m.id === herdeiro ? ' É o herdeiro do povoado.' : ''));
   }
+  for (const o of obrasPrimas.filter(x => x.ataques || x.abates).sort((a, b) => b.ataques - a.ataques || b.abates - a.abates).slice(0, 4)) linhas.push(`<b>${nomeDaObra(o)}</b>. ${historiaDaObra(o)}`);   // as armas que viram batalha
   for (const nome of memorial) {
     const l = lapides[nome];
     linhas.push(`<b>${nome}${l && l.titulo ? ', ' + l.titulo : ''}</b> caiu ${l && l.longe ? 'longe de casa' : 'defendendo o povoado'}` + (l ? ` no ano ${l.ano}` : '') + (l && l.abates ? `, depois de ${l.abates} ${l.abates === 1 ? 'abate' : 'abates'}` : '') + '.');
