@@ -980,7 +980,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 19:11)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 19:17)</p>
   </div>
 </div>
 
@@ -13716,10 +13716,10 @@ function atualizaTabela(agora, visiveis) {
   }
 }
 
-// O ouro em poucas letras, para a ficha do telefone: 99999, 123k, 1,2M.
-function ouroCurto(n) {
+// O ouro em poucas letras, para a ficha do telefone: 9999, 12k, 1,2M. Deitado há lugar para cinco algarismos (o teto).
+function ouroCurto(n, teto = 100000) {
   const a = Math.abs(n), sinal = n < 0 ? '−' : '';
-  if (a < 100000) return String(n);
+  if (a < teto) return String(n);
   if (a < 1000000) return sinal + Math.floor(a / 1000) + 'k';
   return sinal + (Math.floor(a / 100000) / 10).toFixed(1).replace('.', ',') + 'M';
 }
@@ -13734,7 +13734,7 @@ function atualizaTextos(agora) {
     ouroMostrado = ouro;
     $('ouro').classList.toggle('falta', ouro < 0);
   }
-  escreve($('ouro'), telaDeCelular() ? ouroCurto(ouro) : String(ouro));
+  escreve($('ouro'), telaDeCelular() ? ouroCurto(ouro, telaEstreita() ? 10000 : 100000) : String(ouro));   // em pé, cinco algarismos cortariam o nome do que vem a seguir; o número inteiro está no alto do Povoado
   const saldo = saldoPorMinuto();
   escreve($('saldo'), tempo < 30 * SEGUNDO || saldo === 0 ? '' : `${saldo > 0 ? '+' : '−'}${comVirgula(Math.abs(saldo) * RITMO_DO_JOGO)}/min`);
   $('saldo').classList.toggle('negativo', saldo < 0);
