@@ -156,7 +156,7 @@
     if (fundo && fundo.naturalWidth) { const e = 1350 / fundo.naturalHeight, l = fundo.naturalWidth * e; f.drawImage(fundo, 540 - l * 0.53, 0, l, 1350); }
     const v = f.createLinearGradient(0, 0, 0, 1350); v.addColorStop(0, 'rgba(24,14,8,0.55)'); v.addColorStop(0.3, 'rgba(24,14,8,0.35)'); v.addColorStop(0.55, 'rgba(24,14,8,0.86)'); v.addColorStop(1, 'rgba(24,14,8,0.97)'); f.fillStyle = v; f.fillRect(0, 0, 1080, 1350);
     f.fillStyle = '#ff9a3c'; f.fillRect(0, 1338, 1080, 12);
-    if (letreiro && letreiro.naturalWidth) f.drawImage(letreiro, 330, 70, 420, 420 * letreiro.naturalHeight / letreiro.naturalWidth);
+    if (letreiro && letreiro.naturalWidth) f.drawImage(letreiro, 360, 54, 360, 360 * letreiro.naturalHeight / letreiro.naturalWidth);
     f.textAlign = 'center';
     feitas.forEach((x, k) => {
       const cx = 230 + k * 310, i = imagem('item-' + x.item);
