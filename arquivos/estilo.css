@@ -36,7 +36,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--texto);
 .clara, .pe { position: relative; }
 .clara::before, .pe::before { top: 0; }
 /* pergaminho: tudo que se lê, com letra de tinta. É a mesma folha de nove fatias do jogo */
-.cartao, .perguntas details, .passos article, .pedido, .virada .frente, .virada .verso, .papel {
+.cartao, .perguntas details, .passos article, .pedido, .virada .frente, .virada .verso, .papel, .saida li {
   --texto: #34200f; --texto-suave: #6f5133; --brasa: #c2560f; --brasa-viva: #a4430c; --fio: rgba(74, 44, 18, 0.2);
   color: var(--texto); border: 1px solid transparent; border-image: var(--papel) 16 fill / 16px / 4px stretch;
 }
@@ -84,6 +84,12 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--texto);
 .abertura .letreiro { width: auto; max-width: min(520px, 74vw); height: auto; max-height: 26vh; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5)); }
 .abertura h1 { font-size: clamp(30px, min(5.4vw, 7.4vh), 64px); line-height: 1.04; color: var(--texto); text-shadow: 0 2px 24px rgba(20, 11, 5, 0.75); }
 .abertura h1 span { display: block; }
+.abertura h1 small { display: block; margin-bottom: 10px; font: 600 clamp(16px, 1.9vw, 20px)/1.3 var(--letra); letter-spacing: 0; color: var(--brasa-viva); }
+/* o selo da Google Play: a arte já traz a margem dela, por isso ele sobe e desce um pouco do botão ao lado */
+.selo-da-play { display: block; width: 194px; margin: -8px -6px -8px -2px; }
+.selo-da-play img { width: 100%; }
+.acoes { align-items: center; }
+.final .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .abertura h1 span + span { color: var(--brasa); }
 .abertura p { max-width: 40em; color: var(--texto); text-shadow: 0 1px 14px rgba(20, 11, 5, 0.85); }
 .abertura .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
@@ -169,7 +175,8 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .final img { width: min(420px, 70vw); }
 .final p { color: var(--texto-suave); }
 .pe { background: linear-gradient(rgba(20, 11, 6, 0.72), rgba(20, 11, 6, 0.72)), var(--madeira); padding-block: 52px 28px; font-size: 16.5px; }
-.pe .colunas { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 28px; }
+.pe .colunas { display: grid; grid-template-columns: 1.3fr 1.2fr 1.2fr repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pe h3 a { color: var(--texto); }
 .pe h3 { font: 700 16.5px var(--letra); letter-spacing: 0; color: var(--texto); margin-bottom: 10px; }
 .pe ul { padding: 0; list-style: none; display: grid; gap: 7px; }
 .pe a { color: var(--texto-suave); }
@@ -293,6 +300,62 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .outros { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 760px) { .entrada, .passos { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .virada { transition: none; } .grito.salta { animation-duration: 0.01s; } }
+
+/* ---------- os jogos parecidos ---------- */
+.trilha { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 22px; font-size: 16px; color: var(--texto-suave); }
+.trilha a + *::before { content: '›'; margin-right: 8px; color: var(--texto-suave); }
+.parecido h2 { font-size: clamp(27px, 3.6vw, 40px); }
+.parecido .entrada + h2 { margin-top: clamp(40px, 6vw, 72px); }
+.parecido h2 + .passos { margin-top: 22px; }
+.parecido .entrada h1 { font-size: clamp(31px, 4.4vw, 50px); }
+.entrada.so-texto { grid-template-columns: minmax(0, 1fr); }
+.entrada.so-texto > div { max-width: 46em; }
+.passos h3 { font-size: 22px; }
+.passos h3 a { color: var(--brasa-viva); }
+.passos.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+.de-jogo img { float: right; width: 54px; height: 54px; object-fit: contain; margin: -4px -2px 6px 12px; }
+.compara { width: 100%; margin-top: 24px; padding: 4px 10px 6px; border-collapse: separate; border-spacing: 0; font-size: 17px; line-height: 1.35; }
+.compara th, .compara td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fio); overflow-wrap: break-word; }
+.compara tr:last-child th, .compara tr:last-child td { border-bottom: 0; }
+.compara thead th { font: 700 19px/1.2 var(--titulo); }
+.compara tbody th { font-weight: 600; color: var(--texto-suave); }
+.compara.todos tbody th { width: 19%; color: var(--texto); }
+.compara td:last-child:not(.todos td) { font-weight: 600; }
+.aviso { margin-top: 22px; font-size: 15px; color: var(--texto-suave); max-width: 52em; }
+
+/* a balança: três pesos de um lado, os três jogos mais perto do outro */
+.combina { margin-top: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 44px); align-items: start; }
+.pesos { display: grid; gap: 16px; }
+.pesos p { color: var(--texto-suave); }
+.pesos label { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-weight: 600; }
+.peso { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; --ate: 50%; }
+.peso::-webkit-slider-runnable-track { height: 16px; border: 2px solid var(--traco); border-radius: 8px; background: linear-gradient(90deg, var(--brasa) var(--ate), var(--rebaixo) var(--ate)); }
+.peso::-moz-range-track { height: 12px; border: 2px solid var(--traco); border-radius: 8px; background: linear-gradient(90deg, var(--brasa) var(--ate), var(--rebaixo) var(--ate)); }
+.peso::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 44px; margin-top: -16px; border: 2px solid var(--traco); border-radius: 9px; background: linear-gradient(#7f8c9a, #5d6976 60%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -5px 0 #333c46; }
+.peso::-moz-range-thumb { width: 34px; height: 40px; border: 2px solid var(--traco); border-radius: 9px; background: linear-gradient(#7f8c9a, #5d6976 60%); box-shadow: inset 0 -5px 0 #333c46; }
+.peso:focus-visible { outline: 2px solid var(--brasa-viva); outline-offset: 2px; border-radius: 9px; }
+.condicoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.saida { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.saida li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 2px 16px; padding: 14px 16px; min-height: 142px; align-content: center; }
+.saida img { grid-row: 1 / 4; width: 66px; height: 66px; object-fit: contain; align-self: center; }
+.saida b { font: 700 24px/1.15 var(--titulo); }
+.saida p { font-size: 17px; line-height: 1.35; color: var(--texto-suave); }
+.saida .botao { justify-self: start; margin-top: 8px; }
+.saida .vazio { display: block; min-height: 0; }
+
+/* os estandartes da página inicial: um pano por jogo, com a ponta cortada */
+.vem > .miolo:last-child { margin-top: 6px; }
+.estandartes a { flex: none; display: grid; justify-items: center; align-content: start; gap: 12px; width: 158px; min-height: 206px; padding: 22px 12px 46px; scroll-snap-align: center; text-align: center; color: #fdf3da;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.16)), var(--pano); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 26px), 0 100%); }
+.estandartes a:nth-child(4n + 1) { --pano: #8a2a1c; } .estandartes a:nth-child(4n + 2) { --pano: #2d4d6c; } .estandartes a:nth-child(4n + 3) { --pano: #45592b; } .estandartes a:nth-child(4n) { --pano: #7d5714; }
+.estandartes a:hover { text-decoration: none; filter: brightness(1.12); }
+.estandartes img { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(20, 11, 5, 0.35)); border: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+.estandartes b { font: 700 19px/1.15 var(--titulo); }
+@media (max-width: 760px) {
+  .combina, .passos.dois { grid-template-columns: minmax(0, 1fr); }
+  .compara { font-size: 15.5px; } .compara th, .compara td { padding: 9px 7px; } .compara thead th { font-size: 16.5px; }
+  .compara.todos th:nth-child(n + 4), .compara.todos td:nth-child(n + 4) { display: none; } .compara.todos tbody th { width: 34%; }
+}
 
 /* a barra do alto não tapa o título de quem chega por um link */
 html { scroll-padding-top: 34px; }

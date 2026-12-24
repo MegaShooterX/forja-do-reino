@@ -9,7 +9,7 @@
 <script>
 (() => {
   const de = (new URLSearchParams(location.search).get('s') || 'link').replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || 'link';
-  const play = "", microsoft = "", ua = navigator.userAgent;
+  const play = "https://play.google.com/store/apps/details?id=br.com.praiamar.forjadoreino", microsoft = "", ua = navigator.userAgent;
   let destino = '../';
   if (play && /Android/i.test(ua)) destino = play + (play.includes('?') ? '&' : '?') + 'referrer=' + encodeURIComponent('utm_source=' + de + '&utm_medium=go');
   else if (microsoft && /Windows NT/i.test(ua)) destino = microsoft + (microsoft.includes('?') ? '&' : '?') + 'cid=' + encodeURIComponent(de);
