@@ -57,8 +57,8 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--texto);
 .topo.rolou, .topo.aberto { background: var(--viga) 0 0 / auto 64px; }
 .topo.rolou .miolo::after, .topo.aberto .miolo::after { top: 64px; }
 .topo .miolo { display: flex; align-items: center; gap: 18px; min-height: 64px; }
-.topo .marca { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 700 21px var(--titulo); color: var(--texto); }
-.topo .marca img { width: 36px; height: 36px; border-radius: 9px; }
+.topo .marca { display: block; margin-right: auto; }
+.topo .marca img { width: 186px; height: auto; }
 .topo nav { display: flex; gap: 22px; }
 .topo nav a { color: var(--texto); font-weight: 600; font-size: 16.5px; text-shadow: 0 1.5px 0 rgba(36, 22, 12, 0.7); }
 .topo .botao { min-height: 40px; padding: 0 18px; font-size: 16.5px; }
@@ -70,7 +70,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--texto);
   .topo nav { display: none; position: absolute; inset: 64px 0 auto 0; flex-direction: column; gap: 0; padding: 14px var(--beira) 14px; background: var(--madeira); border-bottom: 2px solid var(--traco); }
   .topo.aberto nav { display: flex; }
   .topo nav a { padding: 12px 0; border-top: 1px solid var(--fio); font-size: 17px; }
-  .topo .marca span { display: none; }
+  .topo .marca img { width: 158px; }
 }
 
 /* ---------- abertura: o filme do jogo na tela inteira ---------- */
@@ -81,7 +81,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--texto);
 .abertura::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(24, 14, 8, 0.55) 0%, rgba(24, 14, 8, 0.05) 24%, rgba(24, 14, 8, 0.6) 56%, var(--fundo) 100%); }
 @media (max-width: 700px) { .abertura::after { background: linear-gradient(180deg, rgba(24, 14, 8, 0.5) 0%, rgba(24, 14, 8, 0.1) 14%, rgba(24, 14, 8, 0.72) 38%, rgba(24, 14, 8, 0.88) 62%, var(--fundo) 100%); } }   /* no telefone o texto ocupa quase tudo: o véu sobe junto */
 .abertura .miolo { display: grid; justify-items: center; gap: clamp(9px, 1.7vh, 16px); padding-block: 84px clamp(18px, 4vh, 48px); text-align: center; }
-.abertura .letreiro { width: auto; max-width: min(520px, 74vw); height: auto; max-height: 26vh; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5)); }
+.abertura .letreiro { width: auto; max-width: min(520px, 74vw); height: auto; max-height: 30vh; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5)); }
 .abertura h1 { font-size: clamp(30px, min(5.4vw, 7.4vh), 64px); line-height: 1.04; color: var(--texto); text-shadow: 0 2px 24px rgba(20, 11, 5, 0.75); }
 .abertura h1 span { display: block; }
 .abertura h1 small { display: block; margin-bottom: 10px; font: 600 clamp(16px, 1.9vw, 20px)/1.3 var(--letra); letter-spacing: 0; color: var(--brasa-viva); }
@@ -170,7 +170,9 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 /* ---------- chamada final e rodapé ---------- */
 .final { position: relative; text-align: center; overflow: hidden; isolation: isolate; }
 .final { background: none; }
-.final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(30, 18, 10, 0.72), rgba(30, 18, 10, 0.96)), var(--foto) center / cover; }
+.final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(36, 22, 12, 0) 55%, #24160c 97%) 50% 0 / 100% 56.3vw no-repeat, var(--foto) 50% 0 / 100% 56.3vw no-repeat, #24160c; }
+.final { padding-top: min(46vw, 620px); }                          /* a capa pintada aparece inteira em cima, e o texto vai no chão escuro dela */
+@media (max-width: 620px) { .final { padding-top: 96vw; } .final::before { background-image: linear-gradient(180deg, rgba(36, 22, 12, 0) 55%, #24160c 97%), var(--foto-em-pe); background-size: 100% 150vw; } }
 .final .miolo { display: grid; justify-items: center; gap: 14px; }
 .final img { width: min(420px, 70vw); }
 .final p { color: var(--texto-suave); }
@@ -182,7 +184,7 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .pe a { color: var(--texto-suave); }
 .pe a:hover { color: var(--texto); }
 .pe .sobre p { color: var(--texto-suave); margin-top: 8px; max-width: 26em; }
-.pe .sobre .marca { display: flex; align-items: center; gap: 10px; font: 700 21px var(--titulo); color: var(--texto); }
+.pe .sobre .assinatura { width: 210px; }
 .pe .sobre img { width: 40px; height: 40px; border-radius: 10px; }
 .pe .fim { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--fio); color: var(--texto-suave); font-size: 13.5px; }
 @media (max-width: 760px) { .pe .colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pe .sobre { grid-column: 1 / -1; } }
@@ -203,6 +205,12 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .folha .galeria a { display: block; border: 2px solid var(--traco); border-radius: 10px; overflow: hidden; background: var(--rebaixo); }
 .folha .galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .folha .galeria .alto img { aspect-ratio: 9 / 16; }
+.folha .galeria small { display: block; padding: 8px 10px 10px; color: var(--texto-suave); font-size: 15px; }
+.folha .marcas img { aspect-ratio: 16 / 10; padding: 14px; object-fit: contain; }
+.folha .cores { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.folha .cores span { display: grid; gap: 2px; min-width: 92px; font-weight: 600; }
+.folha .cores i { display: block; height: 46px; border: 2px solid var(--traco); border-radius: 8px; }
+.folha .cores small { color: var(--texto-suave); font-weight: 400; }
 .folha table { margin-top: 14px; width: 100%; border-collapse: collapse; }
 .folha td { padding: 8px 10px; border-bottom: 1px solid var(--fio); vertical-align: top; overflow-wrap: anywhere; }
 .folha td:first-child { color: var(--texto-suave); width: 34%; }
@@ -280,7 +288,8 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .virada > span { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 22px 18px; border-radius: var(--raio); backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; }
 .virada:hover .frente { filter: brightness(1.04); }
 .virada .verso { transform: rotateY(180deg); }
-.virada img { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 4px 0 rgba(74, 44, 18, 0.25)); }
+.virada img { width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 4px 0 rgba(74, 44, 18, 0.25)); }
+.virada .frente { align-content: start; padding-top: 34px; }
 .virada b { font: 700 21px/1.2 var(--titulo); }
 .virada .frente b { color: var(--texto); }
 .virada small { font-size: 17px; line-height: 1.38; }
