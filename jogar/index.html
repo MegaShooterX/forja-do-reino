@@ -980,7 +980,7 @@
       <button id="menuMedidor" class="botao" title="Mostra no canto do mapa quantos quadros por segundo o aparelho está fazendo">Medidor de desempenho: desligado</button>
       <button id="menuNovo" class="botao perigo">Começar um jogo novo</button>
     </details>
-    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 22:19)</p>
+    <p class="nota" id="carimbo">Versão 1.0.0 (23/12 às 22:42)</p>
   </div>
 </div>
 
@@ -1003,7 +1003,7 @@
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-bigorna"/></svg>Forjar</summary><p>A Armaria já faz arcos e flechas só com madeira. Com a Mina e a Forja, o minério vira barra, e a barra, lança. Mais adiante vêm escudo, espada, cota e aço. Pedido aceito do rei passa na frente do que você escolheu. Quando o martelo aparece em cima da Armaria, você pode bater a arma: são quatro golpes, e golpe certo dá arma melhor. Quanto mais o ferreiro sabe, mais os seus golpes rendem. Com muitas obras-primas ele vira lendário e, sozinho, faz mais que você com um ferreiro comum.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-pessoa"/></svg>Gente</summary><p>Cada morador tem nome, traço, ânimo e quatro perícias que sobem com a prática. Toda peça precisa de um operador, e quem leva e traz são os carregadores (Povoado, em Gente). Casa nova traz gente, se houver comida. O tempo passa para todos: aos 60 a pessoa rende menos, e um dia morre de velha. Ponha um aprendiz na Armaria para o ofício não ir junto. <span class="no-rato">Arraste um morador até uma peça para lhe dar a tarefa.</span><span class="no-dedo">Toque num morador e use Dar tarefa.</span></p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-comida"/></svg>Comida e lenha</summary><p>Cada um come a cada <span id="ajudaRefeicao">80 s</span>; no inverno o povoado também queima madeira. A fazenda para no inverno: chegue nele com comida guardada. O Celeiro guarda comida; o Armazém, de tudo.</p></details>
-      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-defesa"/></svg>Defender</summary><p>Do Vilarejo em diante os bandidos aparecem. O Quartel arma moradores com o que a armaria fez; toque num soldado e depois no chão para posicioná-lo. A Paliçada fecha o povoado, e o sino arma todo mundo numa emergência. Obra-prima fica mais forte a cada ataque que segura: guarde a sua.</p></details>
+      <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-defesa"/></svg>Defender</summary><p>Do Vilarejo em diante os bandidos aparecem. O Quartel arma moradores com o que a armaria fez; toque num soldado e depois no chão para posicioná-lo. A Paliçada fecha o povoado, e o sino arma todo mundo numa emergência. Quem cai na luta quase sempre só se fere e volta depois de uns minutos de cama. Obra-prima fica mais forte a cada ataque que segura: guarde a sua.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-castelo"/></svg>O rei e os quatro finais</summary><p>Toda primavera vem o cobrador. Pagar agrada o rei; recusar agrada o povo. Você pode virar cidade servindo o rei, vencer a guerra de independência, comprar a carta de foral ou unir as aldeias numa liga. Servindo ou livre, a Cidade ergue a Grande Forja: a obra que leva o ouro, o aço e três obras-primas. Bando que recebe tributo volta pedindo mais, até perder uma luta.</p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-relogio"/></svg>Tempo e mapa</summary><p>O povoado anda sem pressa, de propósito. Quando for só esperar, o botão 1×, no alto, apressa o tempo. <span class="no-rato">Arraste o chão para mover o mapa; a roda do mouse aproxima. No teclado: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> movem, <kbd>H</kbd> Centro, <kbd>G</kbd> povoado, <kbd>V</kbd> velocidade, <kbd>C</kbd> camadas, <kbd>B</kbd> sino.</span><span class="no-dedo">Arraste com um dedo; com dois, aproxime e afaste. Os botões da direita tocam o sino, mostram as camadas, voltam ao Centro e trocam o zoom. Segurar o dedo num botão explica o que ele faz.</span></p></details>
       <details class="topico" name="ajuda"><summary><svg class="ic"><use href="#i-cadeado"/></svg>Privacidade</summary><p>O jogo não coleta nem envia nada sobre você. O povoado salvo fica só neste aparelho. A política completa está em <b>megashooterx.github.io/forja-do-reino/privacidade.html</b></p></details>
@@ -1059,7 +1059,7 @@ const TICKS_POR_CELULA = 20;          // quem anda faz 3 células por segundo da
 const TICKS_DE_CARGA = 15;            // tempo para pegar ou largar a carga
 const MORADORES_INICIAIS = 5;
 const OURO_INICIAL = 90;
-const COMIDA_INICIAL = 30;            // dá para cinco refeições: tempo de erguer o lenhador e a fazenda sem ninguém passar fome
+const COMIDA_INICIAL = 45;            // dá para nove refeições: tempo de erguer o lenhador e a fazenda sem ninguém passar fome
 const TICKS_DA_REFEICAO = 40 * SEGUNDO;   // cada morador come 1 de comida a cada 40 s
 const TICKS_DA_ESTACAO = 100 * SEGUNDO;   // quatro estações fazem um ano
 const TICKS_DO_SOLDO = 20 * SEGUNDO;      // cada soldado recebe 1 de ouro a cada 20 s
@@ -2901,7 +2901,9 @@ function vagas() {
 function residentes() { return moradores.filter(m => !m.temporario); }
 function livres() { return moradores.filter(m => m.trabalho === null); }
 function soldados() { return moradores.filter(m => m.trabalho !== null && m.trabalho.tipo === 'soldado'); }
-function combatentes() { return moradores.filter(m => m.soldado && !m.soldado.fora); }
+// Quem pode lutar agora: é da tropa (ou da milícia), está no povoado e não está de cama.
+function podeLutar(m) { return !!m.soldado && !m.soldado.fora && !(m.ferido > 0); }
+function combatentes() { return moradores.filter(podeLutar); }
 function tropaDe(quartel) { return moradores.filter(m => m.trabalho !== null && m.trabalho.quartel === quartel && m.soldado); }
 
 // O melhor morador livre para um ofício. Quem tem o ofício como preferência vem primeiro; quem prefere outro, por último.
@@ -5563,7 +5565,7 @@ function vigiaDoSino() {
   if (!sino) vigia.tocou = false;
   const hostis = invasores.filter(i => i.vida > 0 && !cobradorEmPaz(i));
   if (!sino && hostis.length) {
-    const armados = hostis.filter(i => i.tipo !== 'lobo').length, guarda = soldados().filter(m => !m.soldado.fora).length + pecas.filter(p => p.tipo === 'torre' && pronta(p) && p.operador).length;
+    const armados = hostis.filter(i => i.tipo !== 'lobo').length, guarda = soldados().filter(podeLutar).length + pecas.filter(p => p.tipo === 'torre' && pronta(p) && p.operador).length;
     if (armados > guarda && tocaSino(true)) { vigia.tocou = true; vigia.calmaDesde = 0; }
   } else if (sino && vigia.tocou) {
     if (hostis.length) vigia.calmaDesde = 0;
@@ -6123,7 +6125,7 @@ function recolheObra(m) {
 // O ataque acabou sem levarem nada: cada obra que estava na mão de quem ficou de pé ganha mais uma linha.
 function obrasDoAtaque(a) {
   for (const m of moradores) {
-    if (!m.soldado || m.soldado.fora) continue;
+    if (!podeLutar(m)) continue;
     const o = obraDe(m.soldado.arma);
     if (!o) continue;
     lembraDeQuem(o, m.nome);
@@ -6169,7 +6171,7 @@ function daNomeAObra(id, nome) {
 // ---------- entregar ou guardar, com bandido na estrada ----------
 
 function bandoAVista() { return ataque && ataque.tipo === 'bandidos' ? ataque.quantos : mensageiro && mensageiro.tipo === 'tributo' ? mensageiro.quantos : 0; }
-function quemDefende() { return soldados().filter(m => !m.soldado.fora).length + pecas.filter(p => p.tipo === 'torre' && pronta(p) && p.operador).length; }
+function quemDefende() { return soldados().filter(podeLutar).length + pecas.filter(p => p.tipo === 'torre' && pronta(p) && p.operador).length; }
 
 // Mandar armas embora com um bando a caminho, e sem defesa que dê conta dele, custa apoio: o povo vê as carroças saírem.
 // Quanto menos defesa para cada bandido, mais pesa; com um soldado (ou torre com vigia) para cada um, ninguém reclama.
@@ -6577,7 +6579,7 @@ function bloqueioDe(m) { return m.soldado.escudo >= 0 ? BLOQUEIO_DO_ESCUDO[m.sol
 // Um campeão ou um mestre de armas por perto anima quem luta ao lado.
 function temLiderPerto(m) {
   for (const outro of moradores) {
-    if (outro === m || !outro.soldado || outro.soldado.fora || outro.soldado.milicia) continue;
+    if (outro === m || !podeLutar(outro) || outro.soldado.milicia) continue;
     if ((outro.titulo || ehMestre(outro, 'lutar')) && distancia(m.soldado, outro.soldado) <= 3) return true;
   }
   return false;
@@ -6742,7 +6744,7 @@ function resisteACobranca() {
 
 function foca(m, idDoInvasor) {
   const inv = invasores.find(i => i.id === idDoInvasor);
-  if (!m.soldado || m.soldado.fora || !inv) return false;
+  if (!podeLutar(m) || !inv) return false;
   if (cobradorEmPaz(inv)) resisteACobranca();
   m.soldado.foco = idDoInvasor;
   return true;
@@ -6795,7 +6797,7 @@ function soldo() {
 // No pátio, o soldado aprende devagar até o nível 5; daí em diante, só em combate.
 function treinoNoPatio() {
   if (invasores.length) return;
-  for (const m of soldados()) if (m.nivel.lutar < 5 && !m.soldado.fora) ganhaXp(m, 'lutar', 1);
+  for (const m of soldados()) if (m.nivel.lutar < 5 && podeLutar(m)) ganhaXp(m, 'lutar', 1);
 }
 
 // Entre as lutas, quem está com a arma sem fio ou a cota gasta conserta com material do armazém: barra para o ferro, madeira para o arco.
@@ -6863,7 +6865,7 @@ function ondeEsta(m) {
 }
 
 // Tocar o sino arma todo morador que está no povoado: eles largam o que fazem e defendem o armazém até o sino parar.
-// Lutam mal, e quem cai não volta. A economia fica parada enquanto isso. Só o vigia de torre pronta fica onde está.
+// Lutam mal, e quem cai vai para a cama (ou morre). A economia fica parada enquanto isso. Só o vigia de torre pronta fica onde está.
 function tocaSino(liga) {
   liga = !!liga;
   if (liga === sino) return false;
@@ -6952,7 +6954,7 @@ function andaAte(e, destino, passo, inimigo) {
 
 function atualizaSoldado(m) {
   const s = m.soldado;
-  if (s.fora) return;
+  if (!podeLutar(m)) return;
   if (s.recarga > 0) s.recarga--;
   if (tempo % SEGUNDO === 0) soltaIlhado(s);
   if (s.vao) {
@@ -7183,7 +7185,7 @@ function atualizaInvasor(inv) {
   let alvo = null, menor = tempo < inv.segueReto ? dados.alcance : Math.max(4, dados.alcance + 0.5);   // combatente por perto? enfrenta antes de saquear
   for (const m of moradores) {
     const s = m.soldado;
-    if (!s || s.fora || s.vida <= 0 || cobradorEmPaz(inv)) continue;
+    if (!podeLutar(m) || s.vida <= 0 || cobradorEmPaz(inv)) continue;
     const d = distancia(inv, s);
     if (d < menor) { menor = d; alvo = m; }
   }
@@ -7206,11 +7208,33 @@ function atualizaInvasor(inv) {
   if (inv.recarga === 0 && (inv.tipo === 'lobo' || Math.abs(tempo - ultimoSaque) >= ENTRE_SAQUES)) { inv.recarga = 90; ultimoSaque = tempo; saqueia(inv); }
 }
 
-// Tira do jogo quem caiu. Quem morre lutando não volta: o nome vai para o memorial.
+// Quem cai em combate quase sempre volta: é levado ferido para a cama e fica fora da luta por um tempo. Um em cada três
+// morre, e nunca mais de dois no mesmo ataque. Antes todo caído morria, e um bando forte levava quinze pessoas com nome,
+// ofício e história de uma vez só: perder a luta já custa o que o bando carrega.
+const CHANCE_DE_MORRER = 1 / 3, MORTES_POR_ATAQUE = 2, CAMA_DO_FERIDO = 90 * SEGUNDO, MESMO_ATAQUE = 60 * SEGUNDO;
+let mortesDoAtaque = 0, caidosDoAtaque = 0, quandoCairam = 0;
+function seSalva() {
+  if (Math.abs(tempo - quandoCairam) > MESMO_ATAQUE) mortesDoAtaque = caidosDoAtaque = 0;
+  quandoCairam = tempo; caidosDoAtaque++;
+  if (mortesDoAtaque >= MORTES_POR_ATAQUE || acaso() >= CHANCE_DE_MORRER) return true;
+  mortesDoAtaque++;
+  return false;
+}
+function vaiParaACama(m) {
+  const s = m.soldado, milicia = s.milicia;
+  if (milicia) { caidosNoSino++; dispensaMiliciano(m); }
+  else Object.assign(s, { vida: vidaMaxima(m), x: s.posto.x + 0.5, y: s.posto.y + 0.5, caminho: null, vao: null, foco: 0 });   // reaparece no posto quando sarar
+  m.ferido = CAMA_DO_FERIDO;
+  apoio = limita(apoio - 1);
+  emite({ tipo: 'feriu', nome: m.nome, milicia });
+}
+
+// Tira do combate quem caiu. Quem morre lutando não volta: o nome vai para o memorial.
 function recolheCaidos() {
   for (const m of moradores.slice()) {
     const s = m.soldado;
     if (!s || s.fora || s.vida > 0) continue;
+    if (seSalva()) { vaiParaACama(m); continue; }
     if (s.arma && s.arma.reliquia) {                    // a relíquia é recolhida do campo e volta ao arsenal
       const r = reliquias.find(x => x.id === s.arma.reliquia);
       if (r) r.dono = 0;
@@ -7254,19 +7278,28 @@ function recolheCaidos() {
   if (ataque && ataque.emCurso && !invasores.some(i => i.doAtaque)) fimDoAtaque();
 }
 
+// Defender tem prêmio: o bando vencido larga o que trazia. É melhor dar gosto a quem se defende do que castigar quem não se defende.
+const ESPOLIO_POR_BANDIDO = 10;
 function fimDoAtaque() {
   const a = ataque, venceu = a.levou === 0;
   ataque = null;
   debandada = false;
-  if (!venceu && !guerra) proximaAmeaca = Math.max(proximaAmeaca, tempo + 300 * SEGUNDO);   // quem acabou de ser saqueado tem pouco a dar: os bandidos demoram a voltar
+  // Quem acabou de ser saqueado tem pouco a dar, e quem perdeu gente ou ficou com três ou mais de cama precisa de fôlego: os bandidos demoram a voltar.
+  const sangrou = Math.abs(tempo - quandoCairam) <= MESMO_ATAQUE && (mortesDoAtaque > 0 || caidosDoAtaque >= 3);
+  if ((!venceu || sangrou) && !guerra) proximaAmeaca = Math.max(proximaAmeaca, tempo + 300 * SEGUNDO);
   for (const m of soldados()) {                       // quem lutou e está de pé ganha estrada
     const s = m.soldado;
-    if (s.fora) continue;
+    if (!podeLutar(m)) continue;
     if (++m.conta.batalhas >= 3) ganhaFeito(m, 'veterano');
     if (s.porUmFio) { ganhaFeito(m, 'sobrevivente'); s.porUmFio = false; }
   }
   if (venceu) obrasDoAtaque(a);
-  if (venceu && a.tipo === 'bandidos') fregues = 0;     // apanharam: param de contar com o dinheiro do povoado
+  const espolio = venceu && a.tipo === 'bandidos' ? ESPOLIO_POR_BANDIDO * a.quantos : 0;
+  if (espolio) {
+    fregues = 0;                                        // apanharam: param de contar com o dinheiro do povoado
+    ouro += espolio;
+    registra(espolio, 'reino');
+  }
   confereTitulos();
   if (sino) tocaSino(false);
   if (guerra) {
@@ -7288,7 +7321,7 @@ function fimDoAtaque() {
   apoio = limita(apoio + (venceu ? (a.tipo === 'bandidos' ? 8 : 10) : -5));
   if (a.cobranca && !venceu) favor = Math.max(favor, 30);   // cobrado à força, o rei se dá por pago: a dívida não passa para o ano seguinte
   if (venceu) comove(5, 'respeito', 5); else comove(-4);
-  emite({ tipo: 'fim-do-ataque', ataque: a, venceu });
+  emite({ tipo: 'fim-do-ataque', ataque: a, venceu, espolio });
 }
 
 // ---------- missão do rei: emprestar soldados ----------
@@ -7302,7 +7335,7 @@ function novaMissao() {
 // Vão os soldados menos experientes que não sejam campeões. Enquanto servem, não defendem o povoado nem custam soldo.
 function aceitaMissao() {
   if (!missao || emServico || guerra) return false;
-  const quem = soldados().filter(m => !m.soldado.fora && !m.titulo).sort((a, b) => a.nivel.lutar - b.nivel.lutar).slice(0, missao.soldados);
+  const quem = soldados().filter(m => podeLutar(m) && !m.titulo).sort((a, b) => a.nivel.lutar - b.nivel.lutar).slice(0, missao.soldados);
   if (quem.length < missao.soldados) return false;
   for (const m of quem) {
     m.soldado.fora = true;
@@ -7818,8 +7851,8 @@ function segundoDoMundo() {
 // NARRADOR: o reino, os recados, os acontecimentos e o passo da simulação
 // ============================================================
 
-// O foral custa o que o rei deixa de receber: dez anos do imposto de hoje, e nunca menos que isto.
-const PRECO_MINIMO_DO_FORAL = 2500, ANOS_DE_IMPOSTO_NO_FORAL = 10;
+// O foral custa o que o rei deixa de receber: sete anos do imposto de hoje, e nunca menos que isto.
+const PRECO_MINIMO_DO_FORAL = 2500, ANOS_DE_IMPOSTO_NO_FORAL = 7;
 function precoDoForal() { return Math.max(PRECO_MINIMO_DO_FORAL, ANOS_DE_IMPOSTO_NO_FORAL * impostoPorCabeca()); }
 // As duas respostas possíveis a cada tipo de recado. A segunda é a que vale se o jogador não responder a tempo.
 const RESPOSTAS = {
@@ -7828,9 +7861,9 @@ const RESPOSTAS = {
   abrigo: ['aceitar', 'recusar'],
 };
 const MAIOR_BANDO = [4, 8, 11, 14];                    // quantos bandidos vêm no máximo, pelo tamanho do povoado: a Cidade atrai bando de verdade
-// Da Cidade em diante o bando ainda cresce, com os anos e com a Grande Forja, que se vê de longe: até mais seis. Com o teto
-// parado em 14, uma tropa de doze não perdia mais ninguém e o fim do jogo ficava sem perigo.
-function maiorBando() { return MAIOR_BANDO[nivelVila - 1] + (nivelVila === 4 ? Math.min(6, etapasDaGrande() + Math.max(0, ano() - 8)) : 0); }
+// Da Cidade em diante o bando ainda cresce, com os anos e com a Grande Forja, que se vê de longe: até mais quatro. É o
+// bastante para o fim do jogo ter perigo sem virar castigo.
+function maiorBando() { return MAIOR_BANDO[nivelVila - 1] + (nivelVila === 4 ? Math.min(4, etapasDaGrande() + Math.max(0, ano() - 8)) : 0); }
 const ENCONTROS = { bando: ['lutar', 'recuar'], sobrevivente: ['acolher', 'seguir'] };
 
 let fregues;                                          // quantas vezes seguidas o povoado pagou aos bandidos para não ser atacado
@@ -8001,7 +8034,7 @@ const EVENTOS = {
   },
   vizinhos: {                                          // uma aldeia pede dois soldados emprestados por um minuto
     opcoes: ['ajudar', 'negar'],
-    quando: () => !emServico && !guerra && soldados().filter(m => !m.soldado.fora && !m.titulo).length >= 3 && mundo.aldeias.some(a => a.dono !== 'bandidos'),
+    quando: () => !emServico && !guerra && soldados().filter(m => podeLutar(m) && !m.titulo).length >= 3 && mundo.aldeias.some(a => a.dono !== 'bandidos'),
     prepara: () => { const quem = mundo.aldeias.filter(a => a.dono !== 'bandidos'); return { aldeia: quem[Math.floor(acaso() * quem.length)].id }; },
     aplica: (opcao, r) => {
       const a = aldeiaDe(r.dados.aldeia);
@@ -8184,7 +8217,7 @@ function proclamaLiga() {
 
 // Há soldado de guarda ou torre com vigia perto do armazém? Então ninguém se atreve a furtar.
 function armazemGuardado() {
-  for (const m of soldados()) if (!m.soldado.fora && Math.abs(m.soldado.posto.x - ARMAZEM.x) + Math.abs(m.soldado.posto.y - ARMAZEM.y) <= 4) return true;
+  for (const m of soldados()) if (podeLutar(m) && Math.abs(m.soldado.posto.x - ARMAZEM.x) + Math.abs(m.soldado.posto.y - ARMAZEM.y) <= 4) return true;
   for (const p of pecas) if (p.tipo === 'torre' && pronta(p) && p.operador && Math.abs(p.x - ARMAZEM.x) + Math.abs(p.y - ARMAZEM.y) <= 6) return true;
   return false;
 }
@@ -12757,7 +12790,7 @@ const comVirgula = n => String(Math.round(n * 10) / 10).replace('.', ',');
 function ocupacaoDe(m) {
   const t = m.trabalho;
   if (m.soldado && m.soldado.milicia) return 'Na milícia';
-  if (m.ferido > 0) return 'Ferido';
+  if (m.ferido > 0) return 'De cama, sarando';
   if (!t) return m.descansa ? 'Descansando' : 'Livre';
   if (t.tipo === 'peca') return `Opera: ${TIPOS[t.peca.tipo].nome.toLowerCase()}` + (m.descansa ? ' (descansando)' : m.obra ? ' (ajuda na obra)' : '');
   if (t.tipo === 'aprende') return 'Aprendiz na armaria';
@@ -14731,7 +14764,7 @@ function htmlDaTropa() {
         : `<button class="botao pequeno perigo" data-acao="resistir" title="A tropa do rei passa a atacar, e os seus soldados e torres também. Vencê-la agrada o povo; o rei não esquece.">Resistir à cobrança</button>`) + `</div>`;
   }
   h += `<div class="cartao"><h5>Sino da milícia<span class="etiqueta${sino ? ' ruim' : ''}">${sino ? 'tocando' : 'calado'}</span></h5>` +
-    `<p>Todo morador larga o trabalho e defende o Centro. Lutam mal, quem cai não volta, e se um terço cair o povo debanda.</p>` +
+    `<p>Todo morador larga o trabalho e defende o Centro. Lutam mal, e, se um terço cair, o povo debanda. Quem cai quase sempre só se fere.</p>` +
     `<button class="botao${sino ? ' ouro' : ' perigo'}" data-acao="sino">${icone('sino')}${sino ? 'Parar o sino' : 'Tocar o sino'}</button></div>` +
     `<div class="rota-linha">${figuraDoItem('flechas')}<span class="duas"><b data-campo="flechas"></b><small>Arqueiro e torre gastam uma flecha por tiro.</small></span></div>`;
   if (nivelVila >= 2) h += `<div class="cartao"><h5>Cerca do povoado<span class="etiqueta${povoadoFechado() ? '' : ' ruim'}">${povoadoFechado() ? 'fechada' : 'aberta'}</span></h5><p>${textoDaCerca()}</p></div>`;
@@ -15258,8 +15291,8 @@ function numerosDoMorador(m) {
   campos.cansacoBarra.style.width = m.cansaco + '%';
   const s = m.soldado;
   if (!s || s.milicia || !campos.vida) return;
-  escreve(campos.vida, `${Math.ceil(s.vida)} de ${vidaMaxima(m)}`);
-  campos.vidaBarra.style.width = `${100 * Math.max(0, s.vida) / vidaMaxima(m)}%`;
+  escreve(campos.vida, m.ferido > 0 ? `de cama por ${emTempo(m.ferido)}` : `${Math.ceil(s.vida)} de ${vidaMaxima(m)}`);
+  campos.vidaBarra.style.width = `${m.ferido > 0 ? Math.max(4, 100 - 100 * m.ferido / CAMA_DO_FERIDO) : 100 * Math.max(0, s.vida) / vidaMaxima(m)}%`;
   if (!s.arma.reliquia) escreve(campos.arma, `${obraDe(s.arma) ? nomeDaObra(obraDe(s.arma)) : `${TEXTO_DO_ITEM[s.arma.item].nome} ${grauDe(s.arma.item, s.arma.grau)}`}${s.arma.fio <= 20 ? ' (sem fio)' : ''}`);
   if (s.cota >= 0) escreve(campos.cota, NOME_DO_GRAU[s.cota] + (s.cotaFio <= 10 ? ' (gasta)' : ''));
 }
@@ -15943,6 +15976,9 @@ function leEventos() {
     } else if (t === 'saque') {
       reage(FALAS.saque, 'bravo', 1);
       avisa(e.lobo ? 'Os lobos estão comendo do estoque.' : 'Estão saqueando o povoado! O que levarem volta se forem abatidos antes de fugir.', 'ruim');
+    } else if (t === 'feriu') {
+      reage([`Aguenta firme, ${e.nome}!`, `Levem ${e.nome} para a cama!`], 'bravo', 1);
+      avisa(`${e.nome} se feriu ${e.milicia ? 'na milícia' : 'no combate'}, mas vai sarar: volta em ${emTempo(CAMA_DO_FERIDO)}.`, 'ruim');
     } else if (t === 'caiu') {
       reage([`Descansa em paz, ${e.nome}.`, `Vai fazer falta, ${e.nome}.`, `Guardem o lugar de ${e.nome} na mesa.`], 'triste', 1);
       avisa(`${e.nome} caiu ${e.milicia ? 'na milícia, defendendo o Centro' : 'em combate'}. O nome está no memorial.`, 'ruim');
@@ -15964,7 +16000,7 @@ function leEventos() {
     } else if (t === 'fim-do-ataque') {
       if (e.venceu) { festaAte = performance.now() + 45000; reage(FALAS.vitoria, 'feliz', 3); } else reage(FALAS.derrota, 'triste', 2);
       const dasObras = obrasQueSeguraram.splice(0);
-      avisa(e.venceu ? (dasObras.length ? 'Ataque repelido! ' + dasObras[0] : 'Ataque repelido: nada saiu do povoado. O povo comemora, e a galinha desce do telhado.') : e.ataque.cobranca ? `A tropa do rei cobrou o imposto à força: levou ${e.ataque.levou} em ouro e mercadoria. O rei se dá por pago.` : `Os invasores fugiram levando ${e.ataque.levou} em ouro e mercadoria.`, e.venceu ? 'bom' : 'ruim');
+      avisa(e.venceu ? `Ataque repelido!${e.espolio ? ` O bando largou ${e.espolio} de ouro.` : ''} ${dasObras.length ? dasObras[0] : 'O povo comemora, e a galinha desce do telhado.'}` : e.ataque.cobranca ? `A tropa do rei cobrou o imposto à força: levou ${e.ataque.levou} em ouro e mercadoria. O rei se dá por pago.` : `Os invasores fugiram levando ${e.ataque.levou} em ouro e mercadoria.`, e.venceu ? 'bom' : 'ruim');
       salva();
     } else if (t === 'sino') {
       if (e.liga) reage(FALAS.sino, 'medo', 2);
@@ -16171,7 +16207,7 @@ function desenhaCamada(c, vista) {
     alcancesDaMesa(c);
     alcancesDoSitio(c);
     for (const m of soldados()) {
-      if (m.soldado.fora) continue;
+      if (!podeLutar(m)) continue;
       bola(c, (m.soldado.posto.x + 0.5) * CEL, (m.soldado.posto.y + 0.5) * CEL, (m.soldado.postura === 'manter' ? alcanceDe(m) : VISAO_DO_SOLDADO) * CEL);
       c.save(); c.setLineDash([4, 8]); risca(c, 'rgba(120, 180, 255, 0.35)', 1.4); c.restore();
     }
@@ -16229,7 +16265,7 @@ function desenhaMarcasNoChao(c, agora, vista) {
     const s = selecao.setor;
     c.save(); c.setLineDash([12, 8]); c.lineDashOffset = -agora / 40; c.beginPath(); c.rect((s % SETORES_X) * SETOR_L * CEL + 3, Math.floor(s / SETORES_X) * SETOR_A * CEL + 3, SETOR_L * CEL - 6, SETOR_A * CEL - 6); risca(c, '#f0c257', 3); c.restore();
   }
-  if (selecao && selecao.morador && selecao.morador.soldado && !selecao.morador.soldado.fora) {   // o ponto que o soldado guarda
+  if (selecao && selecao.morador && selecao.morador.soldado && podeLutar(selecao.morador)) {   // o ponto que o soldado guarda
     const posto = selecao.morador.soldado.posto;
     celulaArredondada(c, posto.x, posto.y);
     c.save(); c.setLineDash([6, 5]); risca(c, 'rgba(120, 180, 255, 0.9)', 2.2); c.restore();
