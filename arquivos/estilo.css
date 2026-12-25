@@ -240,7 +240,7 @@ a.loja:hover { text-decoration: none; background: #5b4030; }
 .pedido { position: relative; min-height: 172px; padding: 20px 84px 20px 20px; }
 .pedido small { font: 700 16px var(--letra); color: #8a2a1c; }
 .pedido p { margin-top: 8px; font: 600 clamp(17px, 1.7vw, 20px)/1.38 var(--titulo); }
-.pedido .selo { position: absolute; right: 14px; top: 16px; width: 62px; height: 62px; padding: 14px; object-fit: contain; background: var(--lacre) center / 62px 62px no-repeat; filter: drop-shadow(0 3px 0 rgba(20, 11, 5, 0.3)); }
+.pedido .selo { position: absolute; right: 14px; top: 16px; width: 62px; height: 62px; padding: 8px; object-fit: contain; background: var(--lacre) center / 62px 62px no-repeat; filter: drop-shadow(0 3px 0 rgba(20, 11, 5, 0.3)); }
 .balanca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .balanca label { display: grid; gap: 6px; font-size: 16px; color: var(--texto-suave); font-weight: 600; }
 .balanca i { display: block; height: 13px; border: 2px solid var(--traco); border-radius: 7px; background: var(--rebaixo); overflow: hidden; }

@@ -1,13 +1,14 @@
-// A rua do povoado: a gente do jogo passa andando na frente das casas. Tocar em alguém faz a pessoa parar e responder, com
-// as falas do próprio jogo. A folha de figuras (gente.webp) sai de ferramentas/figuras.js: uma linha por pessoa, oito quadros.
+// A rua da vila: a gente do jogo passa andando na frente das casas. Tocar em alguém faz a pessoa parar e responder, com
+// as falas do próprio jogo. A folha de figuras (gente.webp) sai de ferramentas/figuras.js: uma linha por pessoa, seis quadros.
 (() => {
   const rua = document.querySelector('.rua');
   if (!rua) return;
   const tela = rua.querySelector('canvas'), c = tela.getContext('2d'), GENTE = JSON.parse(rua.querySelector('script').textContent);
-  const L = 144, A = 176, QUADROS = 8, PASSO = 26;                    // a medida de um quadro na folha; px andados num passo inteiro
+  const L = 120, A = 150, QUADROS = 6, PASSO = 26;                    // a medida de um quadro na folha; px andados num passo inteiro
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imagem = nome => { const i = new Image(); i.src = 'arquivos/figuras/' + nome + '.webp'; return i; };
-  const folha = imagem('gente'), casas = ['peca-moinho', 'peca-casa', 'peca-armaria', 'peca-armazem', 'peca-forja', 'peca-casa', 'peca-quartel', 'peca-torre'].map(imagem);
+  const folha = imagem('gente'), // cada construção com a altura dela na rua
+    casas = [['moinho', 92], ['casa', 86], ['taverna', 98], ['mercado', 72], ['forja', 84], ['sobrado', 112], ['capela', 98], ['torre', 104]].map(([n, h]) => [imagem('peca-' + n), h]);
   let largura = 0, altura = 0, dpr = 1, povo = [], antes = 0, ligado = false, proximaFala = 2500;
 
   function mede() {
@@ -50,15 +51,15 @@
     c.fillStyle = 'rgba(122, 88, 48, 0.35)';
     for (let k = 0; k < largura / 23; k++) { c.beginPath(); c.ellipse(k * 23 + (k * 41) % 17, altura - 45 + (k * 19) % 29, 3.4, 1.6, 0, 0, 7); c.fill(); }
     const vao = Math.max(104, largura / 9), n = Math.ceil(largura / vao);
-    for (let k = 0; k <= n; k++) { const i = casas[k % casas.length]; if (!i.naturalWidth) continue; const h = [104, 82, 84, 90, 88, 82, 88, 110][k % casas.length]; c.drawImage(i, k * vao - h / 2 + 34, altura - 52 - h, h, h); }
+    for (let k = 0; k <= n; k++) { const [i, h] = casas[k % casas.length]; if (!i.naturalWidth) continue; const l = h * i.naturalWidth / i.naturalHeight; c.drawImage(i, k * vao - l / 2 + 34, altura - 44 - h, l, h); }
     for (const p of povo.slice().sort((a, b) => a.faixa - b.faixa)) {
       if (p.parado > 0 && !p.corre) p.parado -= dt;
       else { p.x += p.lado * p.ritmo * (p.corre > 0 ? 5 : 1) * dt; if (p.corre > 0) p.corre -= dt; }
       if (p.x > largura + 40) p.x = -40; if (p.x < -40) p.x = largura + 40;
       const anda = p.parado <= 0 || p.corre > 0, quadro = anda ? Math.floor((p.x / PASSO % 1 + 1) % 1 * QUADROS) : 0;
       if (!folha.naturalWidth) continue;
-      c.save(); c.translate(p.x, chao(p)); c.scale(p.lado * 0.44, 0.44);
-      c.drawImage(folha, quadro * L, p.linha * A, L, A, -L / 2, -A + 20, L, A);
+      c.save(); c.translate(p.x, chao(p)); c.scale(p.lado * 0.5, 0.5);
+      c.drawImage(folha, quadro * L, p.linha * A, L, A, -L / 2, -A + 14, L, A);
       c.restore();
       poe(p);
     }

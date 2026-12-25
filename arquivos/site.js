@@ -19,7 +19,7 @@
   document.documentElement.dataset.parte = parte;
   if (abertura) {
     const foto = abertura.querySelector('img.fundo'), fundo = abertura.querySelector('video.fundo'), agora = abertura.querySelector('.agora');
-    if (parte !== 'dia') foto.src = `arquivos/horas/${parte}.webp`;
+    if (parte !== 'dia') foto.src = `arquivos/horas/${parte === 'noite' ? 'neve-noite' : 'folha-tarde'}.webp`;   // a mesma estação do filme daquela hora
     agora.textContent = agora.dataset[parte].replace('{hora}', `${h}h${String(relogio.getMinutes()).padStart(2, '0')}`); agora.hidden = false;
     // O filme só é pedido quando a abertura está na tela, e não em conexão econômica; até ele tocar, fica a foto.
     if (!(navigator.connection && navigator.connection.saveData) && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((vistas, olho) => {

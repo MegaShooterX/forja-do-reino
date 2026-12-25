@@ -68,7 +68,7 @@
       calor = Math.max(0.55, calor - dt * 0.03);
       clarao(400, 335, 190, '255, 150, 50', 0.35 * calor);
       emBrasa('item-barra', 400, 330 + golpe * 5, 190 + quanto * 40, 0, calor, 1 - Math.max(0, quanto - 0.35) * 1.5);
-      emBrasa(item, 400, 306, 210 + quanto * 20, p.item === 'escudo' ? 0 : Math.PI / 4, calor * (1 - quanto * 0.25), Math.max(0, quanto * 1.35 - 0.2));
+      emBrasa(item, 400, 306, 210 + quanto * 20, Math.PI / 4, calor * (1 - quanto * 0.25), Math.max(0, quanto * 1.35 - 0.2));
     } else {
       calor = Math.max(0, calor - dt * 1.1); brilho = Math.min(1, brilho + dt * 2);
       const grau = notas.grau || 0;
@@ -130,7 +130,7 @@
   function escolhe(para, grau) {
     const p = B.pedidos[vez];
     feitas.push({ item: p.item, nome: p.nome, grau, para }); balanca();
-    pedido.querySelector('small').textContent = para === 'rei' ? 'Entregue ao rei' : 'Guardada no povoado'; pedido.querySelector('p').textContent = p[para];
+    pedido.querySelector('small').textContent = para === 'rei' ? 'Entregue ao rei' : 'Guardada na vila'; pedido.querySelector('p').textContent = p[para];
     const b = document.createElement('button'); b.className = 'botao ouro grande'; b.textContent = vez < 2 ? 'Próximo pedido' : 'Ver a minha carta';
     b.addEventListener('click', () => { vez++; if (vez < 3) mostraPedido(); else abreCarta(); }); mesa.innerHTML = ''; mesa.append(b);
   }

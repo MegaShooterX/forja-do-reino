@@ -41,7 +41,7 @@
 </header>
 <main class="folha"><div class="miolo">
 <h1>Fale com a gente</h1>
-<p>Achou um problema, tem uma ideia ou quer só contar como foi o seu povoado? Quem lê é quem faz o jogo.</p>
+<p>Achou um problema, tem uma ideia ou quer só contar como ficou a sua vila? Quem lê é quem faz o jogo.</p>
 <form id="fale">
   <label>Sobre o quê<select name="tipo"><option value="problema">Um problema</option><option value="ideia">Uma ideia</option><option value="elogio">Um elogio</option><option value="outro">Outro assunto</option></select></label>
   <label>A sua mensagem<textarea name="texto" minlength="3" maxlength="1000" required></textarea></label>
@@ -63,7 +63,7 @@
     let dito = 'erro';
     try {
       const r = await fetch("https://xibutlplrzfowznidobo.supabase.co/rest/v1/rpc/praiadev_enviar", { method: 'POST', headers: { apikey: "sb_publishable_KzF5fLCwEuRUMD_TJ6MBVA_m0hdXEfC", 'content-type': 'application/json' }, body: JSON.stringify({
-        p_app: 'forja-do-reino', p_aparelho: aparelho, p_tipo: d.get('tipo'), p_texto: texto.slice(0, 1000), p_versao: "1.1.0", p_loja: 'web',
+        p_app: 'forja-do-reino', p_aparelho: aparelho, p_tipo: d.get('tipo'), p_texto: texto.slice(0, 1000), p_versao: "2.0.0", p_loja: 'web',
         p_sistema: ((navigator.userAgent.match(/\(([^)]*)\)/) || [])[1] || '').slice(0, 120), p_lingua: navigator.language, p_minutos: null, p_contato: String(d.get('contato') || '').trim().slice(0, 120) }) });
       if (r.ok) dito = await r.json();
     } catch (erro) { dito = 'erro'; }
@@ -94,7 +94,7 @@
         <li><a href="contato.html">Fale com a gente</a></li><li><a href="imprensa/">Para a imprensa</a></li><li><a href="privacidade.html">Privacidade</a></li>
       </ul></div>
     </div>
-    <p class="fim">© <span data-ano>2026</span> Praia Mar Dev. Feito no Brasil. Versão 1.1.0 do jogo. Google Play e o logotipo do Google Play são marcas da Google LLC.</p>
+    <p class="fim">© <span data-ano>2026</span> Praia Mar Dev. Feito no Brasil. Versão 2.0.0 do jogo. Google Play e o logotipo do Google Play são marcas da Google LLC.</p>
   </div>
 </footer>
 <script src="arquivos/site.js" defer></script><script src="arquivos/rua.js" defer></script><script src="arquivos/bigorna.js" defer></script>

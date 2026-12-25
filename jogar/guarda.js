@@ -4,5 +4,5 @@ addEventListener('install', ev => { skipWaiting(); ev.waitUntil(caches.open(COFR
 addEventListener('activate', ev => ev.waitUntil(clients.claim()));
 addEventListener('fetch', ev => {
   if (ev.request.method !== 'GET' || new URL(ev.request.url).origin !== location.origin) return;
-  ev.respondWith(fetch(ev.request).then(r => { if (r.ok) { const copia = r.clone(); caches.open(COFRE).then(c => c.put(ev.request, copia)); } return r; }).catch(() => caches.match(ev.request, { ignoreSearch: true })));
+  ev.respondWith(fetch(ev.request).then(r => { if (r.ok) { const copia = r.clone(); caches.open(COFRE).then(c => c.put(ev.request, copia)); } return r; }).catch(() => caches.match(/\/index\.html$/.test(new URL(ev.request.url).pathname) ? './' : ev.request, { ignoreSearch: true })));
 });
